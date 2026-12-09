@@ -1,0 +1,9 @@
+<resources>
+    <string name="widget_list_label">Liste</string>
+    <string name="widget_calc_label">Schnellrechner</string>
+    <string name="widget_compact_label">Kompakt</string>
+    <string name="widget_list_desc">2 bis 7 Währungen deiner Liste je nach Höhe, mit großem Aktualisieren-Button.</string>
+    <string name="widget_calc_desc">Deine obersten Währungen (2 bis 7 je nach Höhe) mit vier runden Schnellwahl-Buttons.</string>
+    <string name="widget_compact_desc">Zwei Währungen deiner Liste mit Aktualisieren-Button (am besten 3×1) – höher gezogen bis zu 7.</string>
+    <string name="widget_refresh">Aktualisieren</string>
+</resources>

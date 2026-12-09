@@ -1,0 +1,74 @@
+# ValutaCheck – Währungsrechner für Android
+
+Werbefreier Währungsrechner für Android – Kotlin + Jetpack Compose.
+
+## Funktionen
+- Beliebig viele Währungen in einer Liste (Standard: BTC, EUR, USD, GBP, RUB, CNY, CHF), über 150 Währungen mit Flaggen
+- Zeile antippen → Betrag in dieser Währung eingeben, alle anderen rechnen live um
+- Währungscode antippen → Währung wechseln; **+** oben → Währung hinzufügen
+- Zeile lange drücken → nach oben/unten verschieben, ändern, entfernen
+- Rechnermodus (+ − × ÷, Punkt vor Strich), „=“ übernimmt das Ergebnis
+- Aktualisieren-Taste, Tastatur ausblenden, Löschtaste (lange drücken = alles löschen)
+- Kursverlauf-Diagramm mit festen Zeiträumen bis Max (ab 2000) und eigenem Zeitraum (Von/Bis), Hoch/Tief/Schnitt und Kurs an einem Stichtag – Quellen: fawazahmed0, EZB (Frankfurter), Nationalbank Belarus, für Krypto Binance/Kraken
+- „Vergleichen“: bis zu 6 Währungen als %-Verlauf mit Rangliste, Ergebnis als Bild teilen oder speichern
+- 3 Startbildschirm-Widgets (Liste, Schnellrechner, Kompakt), Aktualisierung etwa alle 30 Minuten
+- Kursquellen:
+  - **Marktkurs** (Mittelkurs) – fawazahmed0 currency-api, Fallback open.er-api.com
+  - **Notenbanken (Auswahlliste)** – offizielle Tageskurse von EZB, NBRB, Bank of Russia, NBP, NBU, ČNB, BNR, TCMB, NBK, NBG, CBU, CBAR, BNM, NBKR, Bank of Canada, Bank of Israel, Bank Negara Malaysia, Reserve Bank of Australia, Bank Indonesia sowie über Frankfurter CFETS (China), FBIL (Indien) und Bank of Thailand; fehlende Währungen per Marktkurs, Fallback auf gespeicherte Notenbankkurse bzw. Marktkurs
+- Offline-Modus mit zuletzt gespeicherten Kursen, Nachkommastellen einstellbar (0/2/3/4/5/6)
+- 4 runde Schnellwahl-Buttons oben (z. B. 10/25/50/100): Antippen übernimmt den Wert in die aktive Währung, lange drücken = Wert ändern
+- Aussehen einstellbar: 8 Akzentfarben, 7 Landschaftsbilder, einfarbig oder eigenes Foto
+- Tastenfeld mit je 5 % Abstand links und rechts
+- Liste herunterziehen = Kurse aktualisieren
+- 30 Kryptowährungen (BTC, ETH, USDT, SOL, XRP, DOGE, TON …) mit Live-Kursen (Powered by CoinGecko, höchstens alle 10 Minuten; Ausweichquelle Binance)
+- Eigene Hex-Farben für Akzent, Hintergrund, Zeilen und Tastenfeld mit Farbwähler (Textfarbe passt sich automatisch an)
+- Deckkraft des Hintergrundbilds und der Schnellwahl-Buttons einstellbar
+- App-Sprache wählbar: 31 Sprachen (Deutsch, English, Русский, Беларуская, Українська, Polski, Lietuvių, Latviešu, Eesti, Français, Español, Italiano, Português, Nederlands, Türkçe, Čeština, Magyar, Română, Български, Ελληνικά, Svenska, Suomi, Қазақша, ქართული, 中文, 日本語, 한국어, العربية, עברית, हिन्दी, Tiếng Việt) – Währungsnamen erscheinen automatisch in der gewählten Sprache
+- Immer 5 Währungen gleichzeitig sichtbar
+- Freiwillige Bitcoin-Spende mit QR-Code, Kopieren und „In Wallet öffnen“ (nur GitHub-Version)
+- Rechtliches in den Einstellungen: Datenquellen mit Namensnennung, Haftungsausschluss, Datenschutz, Impressum/Kontakt (Angaben in `ui/Contact.kt`), Open-Source-Lizenzen
+- Keine Werbung, kein Tracking, keine Google-Dienste
+
+## Zwei Varianten
+| Variante | Spendenbereich | Gedacht für |
+|---|---|---|
+| `github` | ja | direkte APK (GitHub, eigene Webseite) |
+| `play` | nein | Google Play (Zahlungsrichtlinie) |
+
+Der GitHub-Workflow baut beide: Artefakt **ValutaCheck-APK-mit-Spende** und **ValutaCheck-PlayStore-Version** (APK + AAB).
+Datenschutzerklärung: siehe `PRIVACY.md` (vor Veröffentlichung Name/Anschrift/E-Mail eintragen).
+
+## APK bauen
+
+### Variante A – ohne PC, über GitHub (kostenlos)
+1. Neues Repository auf github.com anlegen und den Inhalt dieses Ordners hochladen
+   (inkl. des versteckten Ordners `.github`).
+2. Reiter **Actions** → Workflow „APK bauen“ läuft automatisch (ca. 5 Min.).
+3. Im fertigen Lauf unter **Artifacts** „ValutaCheck-APK-mit-Spende“ herunterladen, entpacken,
+   `ValutaCheck-<Version>-github-release.apk` auf dem Handy installieren („Unbekannte Apps installieren“ erlauben).
+
+### Signieren (Pflicht für Google Play und für Updates)
+Ohne eigenen Schlüssel signiert der Workflow mit einem Debug-Schlüssel, der bei jedem Lauf neu entsteht –
+dann lässt sich keine neue Version über eine alte installieren. Einmalig einrichten:
+
+1. Schlüssel erzeugen (am PC mit Java, z. B. in Android Studio unter *Build → Generate Signed Bundle/APK → Create new*, oder):
+   `keytool -genkeypair -v -keystore valutacheck-release.jks -alias valutacheck -keyalg RSA -keysize 4096 -validity 10000`
+2. Datei und beide Passwörter **sicher aufbewahren** (Passwort-Manager + Backup). Verlust = keine Updates mehr außerhalb von Play.
+3. Datei als Text umwandeln: `base64 -w0 valutacheck-release.jks > keystore.txt` (Windows PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("valutacheck-release.jks")) > keystore.txt`)
+4. Im GitHub-Repository unter *Settings → Secrets and variables → Actions* vier Secrets anlegen:
+   `VC_KEYSTORE_BASE64` (Inhalt von keystore.txt), `VC_KEYSTORE_PASSWORD`, `VC_KEY_ALIAS` (z. B. `valutacheck`), `VC_KEY_PASSWORD`.
+5. Workflow neu starten – im Log steht „Release-Schlüssel gefunden.“
+
+Die `.jks`-Datei nie ins Repository hochladen (steht in `.gitignore`).
+
+### Tests
+`gradle testPlayReleaseUnitTest` – prüft Rechner, Zahlenformat und Datumsangaben; läuft im Workflow automatisch mit.
+
+### Variante B – Android Studio
+1. Ordner in Android Studio öffnen (File → Open), Gradle-Sync abwarten.
+2. Build → Build App Bundle(s)/APK(s) → Build APK(s), oder direkt per ▶ aufs Handy.
+
+Kommandozeile: `./gradlew assembleGithubRelease` → `app/build/outputs/apk/github/release/ValutaCheck-<Version>-github-release.apk`
+
+## Logo
+Punktmatrix-Logo „VC“ (wie eine Börsen-Laufschrift) mit versetzten Wechselpfeilen in Schwarz-Weiß, eigene Gestaltung (keine Schrift-Lizenz nötig). Play-Store-Symbol: `store/ValutaCheck-icon-512.png`.
