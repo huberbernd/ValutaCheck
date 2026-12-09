@@ -12,8 +12,8 @@ android {
         applicationId = "de.waehrungsrechner"
         minSdk = 26
         targetSdk = 36
-        versionCode = 110
-        versionName = "2.09"
+        versionCode = 111
+        versionName = "2.10"
     }
 
     // github = mit freiwilliger Bitcoin-Spende (direkte APK)
