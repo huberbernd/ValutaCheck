@@ -65,6 +65,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -921,6 +922,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                 }
             }
             }
+            UpdateHint()
             Spacer(Modifier.height(40.dp))
         }
     }
@@ -1095,6 +1097,43 @@ private inline fun <T> catchingOrNull(block: () -> T): T? = try {
     throw e
 } catch (e: Exception) {
     null
+}
+
+/** Pillen-Knopf „Update vom … verfügbar“ unter „Über die App“ (nur GitHub-Version, nur wenn neuer) */
+@Composable
+private fun UpdateHint() {
+    val info by de.waehrungsrechner.data.UpdateCheck.info.collectAsState()
+    val u = info ?: return
+    if (BuildConfig.UPDATE_REPO.isEmpty() || u.url.isEmpty()) return
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val fg = AppColors.readableOn(Color.White, AppColors.GreenLight)
+    Spacer(Modifier.height(16.dp))
+    Button(
+        onClick = {
+            runCatching {
+                context.startActivity(
+                    android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(u.url))
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            }
+        },
+        shape = RoundedCornerShape(50),
+        colors = ButtonDefaults.buttonColors(containerColor = AppColors.GreenLight, contentColor = fg),
+        contentPadding = PaddingValues(vertical = 14.dp, horizontal = 20.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Icon(Icons.Filled.Download, null, tint = fg, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(
+            tr(S.UPDATE_AVAILABLE).replace("%s", displayDate(u.date)),
+            color = fg, fontSize = 15.sp, fontWeight = FontWeight.SemiBold
+        )
+    }
+    Text(
+        tr(S.VERSION) + " " + BuildConfig.VERSION_NAME + " · " + tr(S.UPDATE_HINT),
+        color = AppColors.TextGray, fontSize = 12.sp, textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+    )
 }
 
 /** „2026-12-07“ -> „07.12.2026“ (andere Formate bleiben unverändert) */

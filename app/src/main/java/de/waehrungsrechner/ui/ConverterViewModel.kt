@@ -113,6 +113,16 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
             val st = _state.value
             runCatching { repo.prefetch(st.selected, long = st.prefetchWifi && onUnmetered()) }
         }
+        // Update-Hinweis (nur GitHub-Version, höchstens einmal am Tag)
+        if (de.waehrungsrechner.BuildConfig.UPDATE_REPO.isNotEmpty()) viewModelScope.launch {
+            kotlinx.coroutines.delay(6000)
+            runCatching {
+                de.waehrungsrechner.data.UpdateCheck.check(
+                    getApplication(), de.waehrungsrechner.BuildConfig.UPDATE_REPO,
+                    de.waehrungsrechner.BuildConfig.VERSION_NAME
+                )
+            }
+        }
     }
 
     /** WLAN bzw. Verbindung ohne Datenvolumen-Begrenzung */

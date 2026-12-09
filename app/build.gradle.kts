@@ -12,8 +12,8 @@ android {
         applicationId = "de.waehrungsrechner"
         minSdk = 26
         targetSdk = 36
-        versionCode = 109
-        versionName = "2.08"
+        versionCode = 110
+        versionName = "2.09"
     }
 
     // github = mit freiwilliger Bitcoin-Spende (direkte APK)
@@ -23,10 +23,14 @@ android {
         create("github") {
             dimension = "store"
             buildConfigField("boolean", "DONATIONS", "true")
+            // Update-Hinweis: GitHub-Repository "besitzer/name" – in GitHub Actions automatisch das eigene Repo
+            val updateRepo = System.getenv("VC_UPDATE_REPO") ?: System.getenv("GITHUB_REPOSITORY") ?: ""
+            buildConfigField("String", "UPDATE_REPO", "\"$updateRepo\"")
         }
         create("play") {
             dimension = "store"
             buildConfigField("boolean", "DONATIONS", "false")
+            buildConfigField("String", "UPDATE_REPO", "\"\"")   // Google Play aktualisiert selbst
         }
     }
 

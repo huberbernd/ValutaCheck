@@ -61,6 +61,19 @@ dann lässt sich keine neue Version über eine alte installieren. Einmalig einri
 
 Die `.jks`-Datei nie ins Repository hochladen (steht in `.gitignore`).
 
+### Neue Version veröffentlichen (Update-Hinweis in der App)
+Die GitHub-Version der App prüft höchstens einmal am Tag das neueste Release dieses Repositorys
+(`api.github.com/repos/<besitzer>/<repo>/releases/latest`). Ist es neuer als die installierte Version,
+erscheint unter „Über die App“ der Knopf „Update vom <Datum> verfügbar“; Tippen lädt die APK im Browser.
+Das Repository muss **öffentlich** sein, sonst findet die App kein Release. Die Play-Version zeigt nie einen Hinweis.
+
+1. Neuen Code hochladen und warten, bis „APK bauen“ grün ist.
+2. Rechts auf der Repo-Startseite **Releases → Draft a new release** (bzw. *Create a new release*).
+3. **Choose a tag** → genau `v<versionName>` eintippen, z. B. `v2.09` → *Create new tag on publish*.
+4. Titel und Text nach Wunsch, dann **Publish release**.
+5. Der Workflow startet erneut und hängt nach ca. 5 Min. `ValutaCheck-<Version>.apk` an das Release an.
+   Abbruch mit Meldung, wenn kein eigener Signier-Schlüssel eingerichtet ist oder der Tag nicht zur Version passt.
+
 ### Tests
 `gradle testPlayReleaseUnitTest` – prüft Rechner, Zahlenformat und Datumsangaben; läuft im Workflow automatisch mit.
 

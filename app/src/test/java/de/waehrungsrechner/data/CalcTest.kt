@@ -71,4 +71,13 @@ class CalcTest {
         assertEquals("", Fmt.inputPlaceholder("100", 0))
         assertEquals("", Fmt.inputPlaceholder("100" + Expr.PLUS + "5", 3))
     }
+
+    @Test
+    fun updateVersionVergleich() {
+        assertEquals(true, UpdateCheck.isNewer("v2.10", "2.09"))
+        assertEquals(true, UpdateCheck.isNewer("2.09.1", "2.09"))
+        assertEquals(false, UpdateCheck.isNewer("v2.09", "2.09"))
+        assertEquals(false, UpdateCheck.isNewer("v2.08", "2.09"))
+        assertEquals(true, UpdateCheck.isNewer("v3.0", "2.99"))
+    }
 }

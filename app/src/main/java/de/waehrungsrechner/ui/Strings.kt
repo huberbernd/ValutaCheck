@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -253,6 +253,8 @@ object I18n {
         "nicht erreichbar",
         "Impressum / Kontakt",
         "Vollständige Datenschutzerklärung",
+        "Update vom %s verfügbar",
+        "Tippen öffnet die Download-Seite",
     )
 
     private fun en() = arrayOf(
@@ -402,6 +404,8 @@ object I18n {
         "unavailable",
         "Legal notice / Contact",
         "Full privacy policy",
+        "Update from %s available",
+        "Tap to open the download page",
     )
 
     private fun ru() = arrayOf(
@@ -551,6 +555,8 @@ object I18n {
         "недоступен",
         "Выходные данные / Контакт",
         "Полная политика конфиденциальности",
+        "Доступно обновление от %s",
+        "Нажмите, чтобы открыть страницу загрузки",
     )
 
     private fun be() = arrayOf(
@@ -700,6 +706,8 @@ object I18n {
         "недаступны",
         "Выхадныя даныя / Кантакт",
         "Поўная палітыка прыватнасці",
+        "Даступна абнаўленне ад %s",
+        "Націсніце, каб адкрыць старонку спампоўкі",
     )
 
     private fun uk() = arrayOf(
@@ -849,6 +857,8 @@ object I18n {
         "недоступний",
         "Вихідні дані / Контакт",
         "Повна політика конфіденційності",
+        "Доступне оновлення від %s",
+        "Торкніться, щоб відкрити сторінку завантаження",
     )
 
     private fun pl() = arrayOf(
@@ -998,6 +1008,8 @@ object I18n {
         "niedostępny",
         "Nota prawna / Kontakt",
         "Pełna polityka prywatności",
+        "Dostępna aktualizacja z %s",
+        "Dotknij, aby otworzyć stronę pobierania",
     )
 
     private fun lt() = arrayOf(
@@ -1147,6 +1159,8 @@ object I18n {
         "nepasiekiamas",
         "Teisinė informacija / Kontaktai",
         "Visa privatumo politika",
+        "Yra atnaujinimas nuo %s",
+        "Bakstelėkite, kad atidarytumėte atsisiuntimo puslapį",
     )
 
     private fun lv() = arrayOf(
@@ -1296,6 +1310,8 @@ object I18n {
         "nav pieejams",
         "Juridiskā informācija / Kontakti",
         "Pilna privātuma politika",
+        "Pieejams atjauninājums no %s",
+        "Pieskarieties, lai atvērtu lejupielādes lapu",
     )
 
     private fun et() = arrayOf(
@@ -1445,6 +1461,8 @@ object I18n {
         "pole saadaval",
         "Õiguslik teave / Kontakt",
         "Täielik privaatsuspoliitika",
+        "Saadaval uuendus kuupäevaga %s",
+        "Puuduta, et avada allalaadimisleht",
     )
 
     private fun fr() = arrayOf(
@@ -1594,6 +1612,8 @@ object I18n {
         "indisponible",
         "Mentions légales / Contact",
         "Politique de confidentialité complète",
+        "Mise à jour du %s disponible",
+        "Touchez pour ouvrir la page de téléchargement",
     )
 
     private fun es() = arrayOf(
@@ -1743,6 +1763,8 @@ object I18n {
         "no disponible",
         "Aviso legal / Contacto",
         "Política de privacidad completa",
+        "Actualización del %s disponible",
+        "Toca para abrir la página de descarga",
     )
 
     private fun it() = arrayOf(
@@ -1892,6 +1914,8 @@ object I18n {
         "non disponibile",
         "Note legali / Contatto",
         "Informativa sulla privacy completa",
+        "Aggiornamento del %s disponibile",
+        "Tocca per aprire la pagina di download",
     )
 
     private fun pt() = arrayOf(
@@ -2041,6 +2065,8 @@ object I18n {
         "indisponível",
         "Informação legal / Contacto",
         "Política de privacidade completa",
+        "Atualização de %s disponível",
+        "Toque para abrir a página de download",
     )
 
     private fun nl() = arrayOf(
@@ -2190,6 +2216,8 @@ object I18n {
         "niet bereikbaar",
         "Colofon / Contact",
         "Volledige privacyverklaring",
+        "Update van %s beschikbaar",
+        "Tik om de downloadpagina te openen",
     )
 
     private fun tr() = arrayOf(
@@ -2339,6 +2367,8 @@ object I18n {
         "erişilemiyor",
         "Künye / İletişim",
         "Gizlilik politikasının tamamı",
+        "%s tarihli güncelleme mevcut",
+        "İndirme sayfasını açmak için dokunun",
     )
 
     private fun cs() = arrayOf(
@@ -2488,6 +2518,8 @@ object I18n {
         "nedostupné",
         "Tiráž / Kontakt",
         "Úplné zásady ochrany soukromí",
+        "K dispozici aktualizace z %s",
+        "Klepnutím otevřete stránku ke stažení",
     )
 
     private fun hu() = arrayOf(
@@ -2637,6 +2669,8 @@ object I18n {
         "nem elérhető",
         "Impresszum / Kapcsolat",
         "Teljes adatvédelmi nyilatkozat",
+        "Elérhető frissítés: %s",
+        "Koppintson a letöltési oldal megnyitásához",
     )
 
     private fun ro() = arrayOf(
@@ -2786,6 +2820,8 @@ object I18n {
         "indisponibil",
         "Informații legale / Contact",
         "Politica de confidențialitate completă",
+        "Actualizare din %s disponibilă",
+        "Atinge pentru a deschide pagina de descărcare",
     )
 
     private fun bg() = arrayOf(
@@ -2935,6 +2971,8 @@ object I18n {
         "недостъпен",
         "Правна информация / Контакт",
         "Пълна политика за поверителност",
+        "Налична актуализация от %s",
+        "Докоснете, за да отворите страницата за изтегляне",
     )
 
     private fun el() = arrayOf(
@@ -3084,6 +3122,8 @@ object I18n {
         "μη διαθέσιμο",
         "Νομικές πληροφορίες / Επικοινωνία",
         "Πλήρης πολιτική απορρήτου",
+        "Διαθέσιμη ενημέρωση από %s",
+        "Πατήστε για να ανοίξει η σελίδα λήψης",
     )
 
     private fun sv() = arrayOf(
@@ -3233,6 +3273,8 @@ object I18n {
         "ej nåbar",
         "Juridisk information / Kontakt",
         "Fullständig integritetspolicy",
+        "Uppdatering från %s tillgänglig",
+        "Tryck för att öppna nedladdningssidan",
     )
 
     private fun fi() = arrayOf(
@@ -3382,6 +3424,8 @@ object I18n {
         "ei saatavilla",
         "Oikeudelliset tiedot / Yhteystiedot",
         "Koko tietosuojaseloste",
+        "Päivitys %s saatavilla",
+        "Avaa lataussivu napauttamalla",
     )
 
     private fun kk() = arrayOf(
@@ -3531,6 +3575,8 @@ object I18n {
         "қолжетімсіз",
         "Құқықтық ақпарат / Байланыс",
         "Толық құпиялық саясаты",
+        "%s жаңартуы қолжетімді",
+        "Жүктеу бетін ашу үшін түртіңіз",
     )
 
     private fun ka() = arrayOf(
@@ -3680,6 +3726,8 @@ object I18n {
         "მიუწვდომელია",
         "იურიდიული ინფორმაცია / კონტაქტი",
         "კონფიდენციალურობის სრული პოლიტიკა",
+        "ხელმისაწვდომია განახლება %s",
+        "შეეხეთ ჩამოტვირთვის გვერდის გასახსნელად",
     )
 
     private fun zh() = arrayOf(
@@ -3829,6 +3877,8 @@ object I18n {
         "不可用",
         "法律信息 / 联系方式",
         "完整隐私政策",
+        "有 %s 的更新可用",
+        "点按打开下载页面",
     )
 
     private fun ja() = arrayOf(
@@ -3978,6 +4028,8 @@ object I18n {
         "利用不可",
         "運営者情報 / 連絡先",
         "プライバシーポリシー全文",
+        "%s のアップデートがあります",
+        "タップしてダウンロードページを開く",
     )
 
     private fun ko() = arrayOf(
@@ -4127,6 +4179,8 @@ object I18n {
         "사용 불가",
         "법적 고지 / 연락처",
         "전체 개인정보 처리방침",
+        "%s 업데이트 사용 가능",
+        "탭하여 다운로드 페이지 열기",
     )
 
     private fun ar() = arrayOf(
@@ -4276,6 +4330,8 @@ object I18n {
         "غير متاح",
         "معلومات قانونية / اتصال",
         "سياسة الخصوصية الكاملة",
+        "يتوفر تحديث بتاريخ %s",
+        "اضغط لفتح صفحة التنزيل",
     )
 
     private fun he() = arrayOf(
@@ -4425,6 +4481,8 @@ object I18n {
         "לא זמין",
         "מידע משפטי / יצירת קשר",
         "מדיניות הפרטיות המלאה",
+        "קיים עדכון מתאריך %s",
+        "הקש כדי לפתוח את דף ההורדה",
     )
 
     private fun hi() = arrayOf(
@@ -4574,6 +4632,8 @@ object I18n {
         "उपलब्ध नहीं",
         "कानूनी जानकारी / संपर्क",
         "पूर्ण गोपनीयता नीति",
+        "%s का अपडेट उपलब्ध है",
+        "डाउनलोड पेज खोलने के लिए टैप करें",
     )
 
     private fun vi() = arrayOf(
@@ -4723,6 +4783,8 @@ object I18n {
         "không khả dụng",
         "Thông tin pháp lý / Liên hệ",
         "Chính sách quyền riêng tư đầy đủ",
+        "Có bản cập nhật ngày %s",
+        "Chạm để mở trang tải xuống",
     )
 
 }

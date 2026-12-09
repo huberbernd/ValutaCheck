@@ -35,6 +35,9 @@ Dabei werden technisch bedingt die **IP-Adresse** und übliche Verbindungsdaten 
 
 **Server außerhalb der EU:** Einige dieser Anbieter betreiben ihre Server außerhalb der Europäischen Union, unter anderem in den USA (z. B. Cloudflare, jsDelivr, CoinGecko, Kraken) sowie in den Ländern der genannten Notenbanken (u. a. Russland, Belarus, Kasachstan, Usbekistan, Aserbaidschan, Kirgisistan, Georgien, Türkei, Ukraine, Moldau, Kanada, Israel, Malaysia, Australien, Indonesien). Für einige dieser Länder gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Die App baut die Verbindung direkt von deinem Gerät auf; übertragen werden dabei nur die IP-Adresse und die Verbindungsdaten. Notenbank-Server werden nur kontaktiert, wenn du die jeweilige Notenbank als Kursquelle auswählst.
 
+## Update-Prüfung (nur Version außerhalb von Google Play)
+Die direkt installierte Version fragt höchstens einmal am Tag bei GitHub (api.github.com, GitHub Inc., USA) nach, ob eine neuere Version veröffentlicht wurde. Übertragen werden dabei nur die IP-Adresse und die Verbindungsdaten, keine Kennungen oder App-Inhalte. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, auf Sicherheits- und Fehlerbehebungen hinzuweisen). Die Google-Play-Version führt diese Prüfung nicht durch.
+
 ## Startbildschirm-Widgets
 Wenn du ein Widget auf dem Startbildschirm platzierst, lädt die App die Kurse etwa alle 30 Minuten neu, solange das Gerät aktiv ist. Dabei gelten dieselben Angaben wie oben.
 
@@ -63,6 +66,8 @@ The app does **not collect, store or transmit any personal data** to the develop
 **Image export:** a comparison image is only shared via the Android share menu or saved to the gallery (Pictures/ValutaCheck) when you choose to.
 
 **Exchange-rate requests:** to show current and historical rates, the app requests public data from jsDelivr / Cloudflare Pages (fawazahmed0 exchange-api), ExchangeRate-API (open.er-api.com, fallback only), Frankfurter (ECB reference rates), the National Bank of the Republic of Belarus (api.nbrb.by), CoinGecko (crypto prices, at most every 10 minutes), Binance and Kraken (crypto price history; Binance also as fallback for crypto prices) and, only if selected as rate source, the servers of the chosen central bank (ECB, Bank of Russia, NBP, NBU, ČNB, BNR, TCMB, NBK, NBG, CBU, CBAR, BNM, NBKR, Bank of Canada, Bank of Israel, Bank Negara Malaysia, Reserve Bank of Australia, Bank Indonesia) or, for CFETS (China), FBIL (India) and the Bank of Thailand, Frankfurter (api.frankfurter.dev). For technical reasons, these servers receive your IP address and standard connection data. No identifiers, location data or app content are sent. All connections use HTTPS. The providers' own privacy policies apply. Legal basis: Art. 6(1)(f) GDPR.
+
+**Update check (version outside Google Play only):** the directly installed version asks GitHub (api.github.com, GitHub Inc., USA) at most once a day whether a newer version has been published. Only your IP address and standard connection data are transmitted, no identifiers or app content. Legal basis: Art. 6(1)(f) GDPR. The Google Play version does not perform this check.
 
 **Servers outside the EU:** some providers operate servers outside the European Union, including the USA and the countries of the central banks listed (e.g. Russia, Belarus). Some of these countries have no EU adequacy decision. The connection is made directly from your device; only your IP address and connection data are transmitted.
 
