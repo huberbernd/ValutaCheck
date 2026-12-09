@@ -12,8 +12,8 @@ android {
         applicationId = "de.waehrungsrechner"
         minSdk = 26
         targetSdk = 36
-        versionCode = 108
-        versionName = "2.07"
+        versionCode = 109
+        versionName = "2.08"
     }
 
     // github = mit freiwilliger Bitcoin-Spende (direkte APK)
@@ -32,14 +32,20 @@ android {
 
     // Release-Signatur: Schlüssel kommt aus GitHub-Secrets (siehe README, Abschnitt „Signieren“).
     // Ohne Secrets wird wie bisher mit dem Debug-Schlüssel signiert – nur zum Testen, nicht für Google Play.
-    val releaseKeystore = System.getenv("VC_KEYSTORE_FILE")?.let { file(it) }?.takeIf { it.exists() }
+    // Zeilenumbrüche am Ende (häufig beim Einfügen von Secrets) werden entfernt.
+    fun env(name: String) = System.getenv(name)?.trim { it == '\r' || it == '\n' }?.takeIf { it.isNotEmpty() }
+    val releaseKeystore = env("VC_KEYSTORE_FILE")?.let { file(it) }?.takeIf { it.exists() }
     signingConfigs {
         if (releaseKeystore != null) {
             create("release") {
+                val storePw = env("VC_KEYSTORE_PASSWORD")
                 storeFile = releaseKeystore
-                storePassword = System.getenv("VC_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("VC_KEY_ALIAS")
-                keyPassword = System.getenv("VC_KEY_PASSWORD")
+                storePassword = storePw
+                keyAlias = env("VC_KEY_ALIAS")
+                // PKCS12-Schlüsseldateien (Standard bei keytool ab Java 9) kennen kein eigenes
+                // Schlüssel-Passwort: dann gilt das Keystore-Passwort (Workflow setzt VC_KEY_USE_STORE_PW).
+                keyPassword = if (env("VC_KEY_USE_STORE_PW") == "true") storePw
+                              else env("VC_KEY_PASSWORD") ?: storePw
             }
         }
     }
