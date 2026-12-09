@@ -18,17 +18,52 @@ jobs:
           gradle-version: 8.11.1
       # Signier-Schlüssel aus den Repository-Secrets (Settings → Secrets and variables → Actions).
       # Fehlt das Secret VC_KEYSTORE_BASE64, wird wie bisher mit dem Debug-Schlüssel signiert.
-      - name: Signier-Schlüssel vorbereiten
+      # Der Schlüssel wird hier geprüft, damit Fehler (Passwort, Alias, Datei) klar auf Deutsch gemeldet werden.
+      - name: Signier-Schlüssel vorbereiten und prüfen
         env:
           VC_KEYSTORE_BASE64: ${{ secrets.VC_KEYSTORE_BASE64 }}
+          VC_KEYSTORE_PASSWORD: ${{ secrets.VC_KEYSTORE_PASSWORD }}
+          VC_KEY_ALIAS: ${{ secrets.VC_KEY_ALIAS }}
+          VC_KEY_PASSWORD: ${{ secrets.VC_KEY_PASSWORD }}
         run: |
-          if [ -n "$VC_KEYSTORE_BASE64" ]; then
-            echo "$VC_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "VC_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-            echo "Release-Schlüssel gefunden."
-          else
+          if [ -z "$VC_KEYSTORE_BASE64" ]; then
             echo "::warning::Kein Release-Schlüssel (Secret VC_KEYSTORE_BASE64 fehlt) - APKs sind nur mit dem Debug-Schlüssel signiert und nicht für Google Play geeignet."
+            exit 0
           fi
+          KS="$RUNNER_TEMP/release.jks"
+          # Leerzeichen, Zeilenumbrüche und ein evtl. mitkopiertes BOM entfernen, dann dekodieren
+          printf '%s' "$VC_KEYSTORE_BASE64" | tr -d ' \r\n\t' | sed 's/^\xEF\xBB\xBF//' | base64 -d > "$KS" 2>/dev/null || {
+            echo "::error::VC_KEYSTORE_BASE64 ist kein gültiger Base64-Text. Bitte den kompletten Inhalt von keystore.txt neu als Secret einfügen."
+            exit 1; }
+          STORE_PW=$(printf '%s' "$VC_KEYSTORE_PASSWORD" | tr -d '\r\n')
+          ALIAS=$(printf '%s' "$VC_KEY_ALIAS" | tr -d '\r\n')
+          KEY_PW=$(printf '%s' "$VC_KEY_PASSWORD" | tr -d '\r\n')
+          [ -n "$STORE_PW" ] || { echo "::error::Secret VC_KEYSTORE_PASSWORD fehlt oder ist leer."; exit 1; }
+          [ -n "$ALIAS" ]    || { echo "::error::Secret VC_KEY_ALIAS fehlt oder ist leer."; exit 1; }
+          if ! LIST=$(keytool -list -v -keystore "$KS" -storepass "$STORE_PW" 2>&1); then
+            echo "::error::Keystore lässt sich nicht öffnen: Passwort in VC_KEYSTORE_PASSWORD falsch oder VC_KEYSTORE_BASE64 ist nicht die richtige .jks-Datei."
+            echo "$LIST" | grep -iv pass | head -5
+            exit 1
+          fi
+          echo "Keystore geöffnet. Enthaltene Aliase:"
+          echo "$LIST" | grep -E '^(Alias name|Aliasname|Keystore type|Keystore-Typ)' || true
+          if ! keytool -list -keystore "$KS" -storepass "$STORE_PW" -alias "$ALIAS" > /dev/null 2>&1; then
+            echo "::error::Alias '$ALIAS' (Secret VC_KEY_ALIAS) gibt es in der Schlüsseldatei nicht. Richtiger Name steht oben unter 'Alias name' (Groß-/Kleinschreibung beachten)."
+            exit 1
+          fi
+          if echo "$LIST" | grep -qi 'PKCS12'; then
+            # PKCS12 hat kein eigenes Schlüssel-Passwort, es gilt das Keystore-Passwort
+            echo "Schlüsseldatei ist PKCS12: Schlüssel-Passwort = Keystore-Passwort."
+            echo "VC_KEY_USE_STORE_PW=true" >> "$GITHUB_ENV"
+          else
+            [ -n "$KEY_PW" ] || KEY_PW="$STORE_PW"
+            if ! keytool -certreq -keystore "$KS" -storepass "$STORE_PW" -alias "$ALIAS" -keypass "$KEY_PW" > /dev/null 2>&1; then
+              echo "::error::Schlüssel-Passwort in VC_KEY_PASSWORD ist falsch (Keystore und Alias sind in Ordnung)."
+              exit 1
+            fi
+          fi
+          echo "VC_KEYSTORE_FILE=$KS" >> "$GITHUB_ENV"
+          echo "Release-Schlüssel geprüft und in Ordnung."
       - name: Tests und APK bauen
         env:
           VC_KEYSTORE_PASSWORD: ${{ secrets.VC_KEYSTORE_PASSWORD }}
