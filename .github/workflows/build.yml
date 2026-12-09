@@ -2,7 +2,15 @@ name: APK bauen
 
 on:
   push:
+    branches: ['**']        # normale Uploads: nur bauen
+  release:
+    types: [published]      # Release auf GitHub veröffentlicht: bauen + APK anhängen
   workflow_dispatch:
+
+# Neue Version veröffentlichen: auf GitHub unter "Releases" ein Release mit Tag "v<Version>" (z. B. v2.09)
+# veröffentlichen, siehe README. Der Workflow hängt die signierte GitHub-APK an; die App zeigt den Update-Hinweis.
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -88,3 +96,27 @@ jobs:
           path: |
             **/app/build/outputs/apk/play/release/*.apk
             **/app/build/outputs/bundle/playRelease/*.aab
+      # ---------- Nur bei Tag "v…": GitHub-Release mit der signierten APK ----------
+      - name: Release prüfen
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          if [ -z "$VC_KEYSTORE_FILE" ]; then
+            echo "::error::Release abgebrochen: ohne eigenen Signier-Schlüssel ließen sich Updates nicht installieren."
+            exit 1
+          fi
+          APK=$(find . -path "*/app/build/outputs/apk/github/release/*.apk" | head -1)
+          [ -n "$APK" ] || { echo "::error::Keine GitHub-APK gefunden."; exit 1; }
+          VER=$(basename "$APK" | sed -E 's/^ValutaCheck-([0-9.]+)-.*/\1/')
+          if [ "v$VER" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME passt nicht zur App-Version $VER (versionName). Tag muss v$VER heißen."
+            exit 1
+          fi
+          cp "$APK" "$RUNNER_TEMP/ValutaCheck-$VER.apk"
+          echo "RELEASE_APK=$RUNNER_TEMP/ValutaCheck-$VER.apk" >> "$GITHUB_ENV"
+      - name: Release veröffentlichen
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ValutaCheck ${{ github.ref_name }}
+          files: ${{ env.RELEASE_APK }}
+          generate_release_notes: true
