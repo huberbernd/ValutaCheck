@@ -35,6 +35,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Search
@@ -111,11 +115,9 @@ import de.valutacheck.data.RateSources
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.positionChange
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.rememberDatePickerState
@@ -369,10 +371,10 @@ private fun PickerRow(
             .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
             .then(if (canSwipe || swipe.value != 0f) Modifier.background(Color(0xFF5A1D1D)) else Modifier)
             .pointerInput(c.code) {
-                androidx.compose.foundation.gestures.awaitEachGesture {
-                    val down = androidx.compose.foundation.gestures.awaitFirstDown(requireUnconsumed = false)
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
                     if (!canSwipeState.value) return@awaitEachGesture
-                    val start = androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
+                    val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
                         // nur nach links; nach rechts passiert nichts
                         if (over < 0f || swipe.value < 0f) {
                             change.consume()
@@ -380,7 +382,7 @@ private fun PickerRow(
                         }
                     }
                     if (start != null) {
-                        val ok = androidx.compose.foundation.gestures.horizontalDrag(start.id) { change ->
+                        val ok = horizontalDrag(start.id) { change ->
                             val nx = (swipe.value + change.positionChange().x).coerceIn(-widthPx, 0f)
                             change.consume()
                             scope.launch { swipe.snapTo(nx) }
