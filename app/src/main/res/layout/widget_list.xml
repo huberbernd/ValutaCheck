@@ -270,6 +270,6 @@
             android:layout_marginStart="4dp"
             android:padding="6dp"
             android:contentDescription="@string/widget_refresh"
-            android:src="@drawable/ic_widget_refresh" />
+            android:src="@drawable/ic_widget_refresh_thin" />
     </LinearLayout>
 </LinearLayout>
