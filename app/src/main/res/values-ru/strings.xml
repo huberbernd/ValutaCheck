@@ -1,9 +1,0 @@
-<resources>
-    <string name="widget_list_label">Список</string>
-    <string name="widget_calc_label">Быстрый расчёт</string>
-    <string name="widget_compact_label">Компактный</string>
-    <string name="widget_list_desc">От 2 до 7 валют из вашего списка в зависимости от высоты, с большой кнопкой обновления.</string>
-    <string name="widget_calc_desc">Ваши первые валюты (от 2 до 7 в зависимости от высоты) с четырьмя круглыми кнопками быстрого ввода.</string>
-    <string name="widget_compact_desc">Две валюты из вашего списка с кнопкой обновления (лучше 3×1) – при увеличении высоты до 7.</string>
-    <string name="widget_refresh">Обновить</string>
-</resources>
