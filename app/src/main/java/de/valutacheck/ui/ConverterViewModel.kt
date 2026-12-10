@@ -422,6 +422,28 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
         if (code in s.selected) s else s.copy(selected = s.selected + code)
     }
 
+    /**
+     * Mehrfachauswahl übernehmen: [codes] ist die neue Auswahl (bisherige in alter Reihenfolge,
+     * neue in der Reihenfolge des Antippens angehängt). Bleibt die aktive Währung, ändert sich nichts
+     * an Betrag/Zeile; fällt sie weg, wird wie beim Entfernen die erste verbliebene aktiv.
+     */
+    fun setSelection(codes: List<String>) = set { s ->
+        val list = codes.distinct()
+        if (list.size < 2) return@set s.copy(message = S.MSG_MIN_TWO)
+        if (list == s.selected) return@set s
+        val activeNow = list.indexOf(s.activeCode)
+        if (activeNow >= 0) return@set s.copy(selected = list, activeIndex = activeNow, lastRemoved = null)
+        val keepOld = s.selected.indexOfFirst { it in list }
+        if (keepOld < 0) return@set s.copy(selected = list, activeIndex = 0, lastRemoved = null)
+        val v = s.displayValueFor(keepOld)
+        s.copy(
+            selected = list,
+            activeIndex = list.indexOf(s.selected[keepOld]),
+            input = if (v != null) Fmt.plain(v, s.decimals) else "0",
+            lastRemoved = null,
+        )
+    }
+
     fun replaceCurrency(index: Int, code: String) = set { s ->
         val list = s.selected.toMutableList()
         val existing = list.indexOf(code)

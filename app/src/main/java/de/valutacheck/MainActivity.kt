@@ -297,7 +297,12 @@ private fun ScreenContent(
             onPick = { code ->
                 if (s.replaceIndex == null) vm.addCurrency(code) else vm.replaceCurrency(s.replaceIndex, code)
                 go(Screen.Main)
-            }
+            },
+            // über „+“: mehrere Währungen an- und abwählen, „Fertig“ übernimmt
+            onDone = if (s.replaceIndex == null) { codes ->
+                vm.setSelection(codes)
+                go(Screen.Main)
+            } else null,
         )
 
         is Screen.Chart -> ChartScreen(
