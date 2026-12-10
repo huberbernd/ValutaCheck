@@ -40,6 +40,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.gestures.horizontalDrag
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.Delete
@@ -124,9 +125,13 @@ fun MainScreen(
     keypadAnim.targetState = state.keypadVisible
     // v2.18: Langer Druck auf eine Zeile hebt sie sofort an, ziehen verschiebt sie (kein Sortier-Modus mehr)
     var dragCode by remember { mutableStateOf<String?>(null) }
-    var dragY by remember { mutableStateOf(0f) }
+    // v2.19: Fingerposition (Listen-Koordinaten) und Griffpunkt innerhalb der Zeile. Die Zeile wird
+    // aus der echten Listenposition an den Finger gesetzt -> sie bleibt auch beim Auto-Rollen am Finger.
+    var fingerY by remember { mutableStateOf(0f) }
+    var grabY by remember { mutableStateOf(Float.NaN) }
     val dragCodeState = androidx.compose.runtime.rememberUpdatedState(dragCode)
     val haptic = LocalHapticFeedback.current
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     Column(
         Modifier
             .fillMaxSize()
@@ -206,6 +211,55 @@ fun MainScreen(
                     // Größere Schrift -> Zeile wächst mit (dann sind entsprechend weniger Zeilen sichtbar)
                     val rowHeight = if (state.textScale > 1f) baseRow * state.textScale else baseRow
                     val hPx = with(androidx.compose.ui.platform.LocalDensity.current) { rowHeight.toPx() }
+                    // v2.19: Platzwechsel anhand der echten Zeilenpositionen. Nach einem Wechsel erst die
+                    // nächste Messung abwarten (sonst doppelte Sprünge mit veralteten Positionen).
+                    val lastMoveLayout = remember { arrayOfNulls<Any>(1) }
+                    fun checkSwap() {
+                        val code = dragCodeState.value ?: return
+                        val info = listState.layoutInfo
+                        if (info === lastMoveLayout[0] || grabY.isNaN()) return
+                        val items = info.visibleItemsInfo
+                        val me = items.firstOrNull { it.key == code } ?: return
+                        val center = fingerY - grabY + me.size / 2f
+                        val list = vm.state.value.selected
+                        val idx = list.indexOf(code)
+                        if (idx < 0) return
+                        val next = items.firstOrNull { it.index == idx + 1 }
+                        val prev = items.firstOrNull { it.index == idx - 1 }
+                        val target = when {
+                            next != null && center > next.offset + next.size / 2f -> idx + 1
+                            prev != null && center < prev.offset + prev.size / 2f -> idx - 1
+                            else -> return
+                        }
+                        // LazyColumn hält sonst die oberste sichtbare Zeile per Schlüssel fest und
+                        // springt mit, wenn genau diese verschoben wird -> Position per Index halten
+                        val first = listState.firstVisibleItemIndex
+                        val firstOff = listState.firstVisibleItemScrollOffset
+                        vm.moveTo(idx, target)
+                        if (idx == first || target == first) listState.requestScrollToItem(first, firstOff)
+                        lastMoveLayout[0] = info
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    }
+                    // v2.19: Auto-Rollen am oberen/unteren Listenrand, je näher am Rand desto schneller
+                    androidx.compose.runtime.LaunchedEffect(dragCode) {
+                        if (dragCode == null) return@LaunchedEffect
+                        val edge = hPx * 0.9f
+                        val maxStep = hPx * 0.12f
+                        while (dragCodeState.value != null) {
+                            androidx.compose.runtime.withFrameNanos { }
+                            val vh = listState.layoutInfo.viewportSize.height.toFloat()
+                            if (vh <= 0f || grabY.isNaN()) continue
+                            val f = when {
+                                fingerY > vh - edge -> ((fingerY - (vh - edge)) / edge).coerceAtMost(1f)
+                                fingerY < edge -> -((edge - fingerY) / edge).coerceAtMost(1f)
+                                else -> 0f
+                            }
+                            if (f != 0f) {
+                                listState.scrollBy(maxStep * f * kotlin.math.abs(f).coerceAtLeast(0.25f))
+                                checkSwap()
+                            }
+                        }
+                    }
                     LazyColumn(
                         Modifier
                             .fillMaxSize()
@@ -213,33 +267,30 @@ fun MainScreen(
                             // damit weder die Liste scrollt noch Wischen/Seitenwechsel startet
                             .pointerInput(Unit) {
                                 awaitEachGesture {
-                                    awaitFirstDown(requireUnconsumed = false, pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                                    val down = awaitFirstDown(requireUnconsumed = false, pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                                    fingerY = down.position.y
                                     while (true) {
                                         val ev = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
                                         val ch = ev.changes.firstOrNull() ?: break
                                         val code = dragCodeState.value
                                         if (!ch.pressed) {
-                                            if (code != null) { dragCode = null; dragY = 0f; ch.consume() }
+                                            if (code != null) { dragCode = null; grabY = Float.NaN; ch.consume() }
                                             break
                                         }
+                                        fingerY = ch.position.y
                                         if (code != null) {
-                                            dragY += ch.position.y - ch.previousPosition.y
                                             ch.consume()
-                                            // ViewModel-Zustand ist synchron -> aktuelle Position direkt lesen
-                                            val list = vm.state.value.selected
-                                            val idx = list.indexOf(code)
-                                            if (dragY > hPx / 2 && idx in 0 until list.lastIndex) {
-                                                vm.moveTo(idx, idx + 1); dragY -= hPx
-                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                            } else if (dragY < -hPx / 2 && idx > 0) {
-                                                vm.moveTo(idx, idx - 1); dragY += hPx
-                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            if (grabY.isNaN()) {
+                                                val me = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == code }
+                                                grabY = fingerY - (me?.offset ?: 0)
                                             }
+                                            checkSwap()
                                         }
                                     }
-                                    if (dragCodeState.value != null) { dragCode = null; dragY = 0f }
+                                    if (dragCodeState.value != null) { dragCode = null; grabY = Float.NaN }
                                 }
                             },
+                        state = listState,
                         userScrollEnabled = dragCode == null
                     ) {
                         itemsIndexed(state.selected, key = { _, code -> code }) { i, code ->
@@ -254,7 +305,10 @@ fun MainScreen(
                                 Modifier
                                     .zIndex(if (dragging) 1f else 0f)
                                     .graphicsLayer {
-                                        translationY = if (dragging) dragY else 0f
+                                        translationY = if (dragging && !grabY.isNaN()) {
+                                            val me = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == code }
+                                            if (me != null) fingerY - grabY - me.offset else 0f
+                                        } else 0f
                                         val sc = if (dragging) 1.03f else 1f
                                         scaleX = sc; scaleY = sc
                                         shadowElevation = if (dragging) 16f else 0f
@@ -274,7 +328,7 @@ fun MainScreen(
                                 onPick = { onPick(i) },
                                 onChart = { onChart(code) },
                                 // Tastenfeld bleibt sichtbar, Zeile hängt sofort am Finger
-                                onLongPress = { dragCode = code; dragY = 0f },
+                                onLongPress = { grabY = Float.NaN; dragCode = code },
                                 lifted = dragging,
                                 canRemove = state.selected.size > 2,
                                 onRemove = { vm.removeCurrency(i) },
