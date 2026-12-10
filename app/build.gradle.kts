@@ -5,15 +5,15 @@ plugins {
 }
 
 android {
-    namespace = "de.waehrungsrechner"
+    namespace = "de.valutacheck"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "de.waehrungsrechner"
+        applicationId = "de.valutacheck"
         minSdk = 26
         targetSdk = 36
-        versionCode = 111
-        versionName = "2.10"
+        versionCode = 117
+        versionName = "2.16"
     }
 
     // github = mit freiwilliger Bitcoin-Spende (direkte APK)

@@ -3,7 +3,7 @@
 *Stand: Dezember 2026 (App-Version 1.98)*
 
 **Verantwortlich:** [Vor- und Nachname], [Anschrift], [E-Mail-Adresse]
-*(Bitte vor der Veröffentlichung ausfüllen – dieselben Angaben auch in `app/src/main/java/de/waehrungsrechner/ui/Contact.kt` eintragen.)*
+*(Bitte vor der Veröffentlichung ausfüllen – dieselben Angaben auch in `app/src/main/java/de/valutacheck/ui/Contact.kt` eintragen.)*
 
 ## Kurzfassung
 Die App erhebt, speichert und übermittelt **keine personenbezogenen Daten** an den Entwickler. Sie enthält keine Werbung, kein Tracking, keine Analyse-Dienste und keine Konten.

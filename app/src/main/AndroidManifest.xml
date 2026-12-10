@@ -15,7 +15,7 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Waehrungsrechner">
+        android:theme="@style/Theme.ValutaCheck">
         <!-- Android 16 auf Tablets/Foldables: Hochformat beibehalten (vorübergehende Ausnahme von Google) -->
         <property
             android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY"

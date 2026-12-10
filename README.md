@@ -1,6 +1,6 @@
-# ValutaCheck – Währungsrechner für Android
+# ValutaCheck – Währungsumrechner für Android
 
-Werbefreier Währungsrechner für Android – Kotlin + Jetpack Compose.
+Werbefreier Währungsumrechner für Android – Kotlin + Jetpack Compose.
 
 ## Funktionen
 - Beliebig viele Währungen in einer Liste (Standard: BTC, EUR, USD, GBP, RUB, CNY, CHF), über 150 Währungen mit Flaggen
