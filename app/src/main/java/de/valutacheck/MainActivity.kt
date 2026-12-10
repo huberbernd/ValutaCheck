@@ -103,7 +103,7 @@ sealed interface Screen {
     data object Main : Screen
     data object Settings : Screen
     data class Picker(val replaceIndex: Int?) : Screen
-    data class Chart(val base: String, val target: String) : Screen
+    data class Chart(val base: String, val target: String, val compare: Boolean = false) : Screen
 }
 
 /** Speichert den aktuellen Bildschirm als kurzen Text (für rememberSaveable) */
@@ -113,7 +113,7 @@ private val ScreenSaver = androidx.compose.runtime.saveable.Saver<Screen, String
             Screen.Main -> "M"
             Screen.Settings -> "S"
             is Screen.Picker -> "P:" + (it.replaceIndex?.toString() ?: "")
-            is Screen.Chart -> "C:" + it.base + ":" + it.target
+            is Screen.Chart -> "C:" + it.base + ":" + it.target + ":" + (if (it.compare) "1" else "0")
         }
     },
     restore = { s ->
@@ -121,7 +121,7 @@ private val ScreenSaver = androidx.compose.runtime.saveable.Saver<Screen, String
         when (p[0]) {
             "S" -> Screen.Settings
             "P" -> Screen.Picker(p.getOrNull(1)?.toIntOrNull())
-            "C" -> if (p.size >= 3) Screen.Chart(p[1], p[2]) else Screen.Main
+            "C" -> if (p.size >= 3) Screen.Chart(p[1], p[2], p.getOrNull(3) == "1") else Screen.Main
             else -> Screen.Main
         }
     }
@@ -168,7 +168,12 @@ fun App(
         Screen.Main -> if (dir > 0f) Screen.Settings
             else state.selected.firstOrNull { it != state.activeCode }?.let { Screen.Chart(state.activeCode, it) }
         Screen.Settings -> if (dir < 0f) Screen.Main else null
-        is Screen.Chart -> if (dir > 0f) Screen.Main else null
+        // Chart: links wischen -> Vergleich, rechts -> Hauptseite; Vergleich: rechts -> Chart
+        is Screen.Chart -> when {
+            sc.compare -> if (dir > 0f) sc.copy(compare = false) else null
+            dir > 0f -> Screen.Main
+            else -> sc.copy(compare = true)
+        }
         is Screen.Picker -> null
     }
     val peerForState = androidx.compose.runtime.rememberUpdatedState(::peerFor)
@@ -247,7 +252,16 @@ private fun screenKey(sc: Screen): String = when (sc) {
     Screen.Main -> "M"
     Screen.Settings -> "S"
     is Screen.Picker -> "P:" + sc.replaceIndex
-    is Screen.Chart -> "C:" + sc.base + ":" + sc.target
+    is Screen.Chart -> "C:" + sc.base + ":" + sc.target + ":" + sc.compare
+}
+
+/** Ein gemeinsamer Chart-Zustand je Währungspaar, damit Zeitraum und Vergleichswährungen beim
+ *  Wischen zwischen Chart und Vergleich erhalten bleiben (nur das zuletzt geöffnete Paar) */
+private var lastChartShared: Pair<String, de.valutacheck.ui.ChartShared>? = null
+private fun chartShared(base: String, target: String): de.valutacheck.ui.ChartShared {
+    val k = "$base:$target"
+    lastChartShared?.let { if (it.first == k) return it.second }
+    return de.valutacheck.ui.ChartShared().also { lastChartShared = k to it }
 }
 
 @Composable
@@ -292,7 +306,10 @@ private fun ScreenContent(
             rateOn = { b, t, d -> vm.rateOn(b, t, d) },
             myCodes = state.selected,
             onBack = { go(Screen.Main) },
-            onPairChange = { nb, nt -> go(Screen.Chart(nb, nt)) },
+            onPairChange = { nb, nt -> go(Screen.Chart(nb, nt, s.compare)) },
+            compare = s.compare,
+            onCompareChange = { c -> go(s.copy(compare = c)) },
+            shared = chartShared(s.base, s.target),
         )
     }
 }

@@ -78,6 +78,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.shadow
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
@@ -119,9 +122,11 @@ fun MainScreen(
         androidx.compose.animation.core.MutableTransitionState(state.keypadVisible)
     }
     keypadAnim.targetState = state.keypadVisible
-    // Sortier-Modus (nach langem Drücken auf eine Zeile): Zeilen mit Griff ≡ ziehen
-    var sortMode by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    androidx.activity.compose.BackHandler(enabled = sortMode) { sortMode = false }
+    // v2.18: Langer Druck auf eine Zeile hebt sie sofort an, ziehen verschiebt sie (kein Sortier-Modus mehr)
+    var dragCode by remember { mutableStateOf<String?>(null) }
+    var dragY by remember { mutableStateOf(0f) }
+    val dragCodeState = androidx.compose.runtime.rememberUpdatedState(dragCode)
+    val haptic = LocalHapticFeedback.current
     Column(
         Modifier
             .fillMaxSize()
@@ -157,21 +162,17 @@ fun MainScreen(
                     onSave = { i, v -> vm.setQuick(i, v) },
                 )
                 Spacer(Modifier.height(6.dp))
-                if (sortMode) {
-                    SortBar(onDone = { sortMode = false })
-                } else {
-                    // v2.17: Kurs-Blase (links) und Gebühr-Blase direkt daneben, beide 40 dp hoch,
-                    // links bündig mit der Liste (90 % Breite)
-                    Row(
-                        Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .fillMaxWidth(0.90f)
-                            .height(40.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        UpdatedLine(state, vm, Modifier.weight(1f, fill = false))
-                        FeeBadge(state, vm)
-                    }
+                // v2.18: Kurs-Blase und Gebühr-Blase zusammen mittig (gleicher Abstand zu beiden
+                // Bildschirmrändern), beide 40 dp hoch
+                Row(
+                    Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .fillMaxWidth(0.94f)
+                        .height(40.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+                ) {
+                    UpdatedLine(state, vm, Modifier.weight(1f, fill = false))
+                    FeeBadge(state, vm)
                 }
                 Spacer(Modifier.height(8.dp))
                 Box(
@@ -204,16 +205,61 @@ fun MainScreen(
                     }
                     // Größere Schrift -> Zeile wächst mit (dann sind entsprechend weniger Zeilen sichtbar)
                     val rowHeight = if (state.textScale > 1f) baseRow * state.textScale else baseRow
-                    if (sortMode) {
-                        SortList(state = state, vm = vm, rowHeight = rowHeight)
-                    } else LazyColumn(Modifier.fillMaxSize()) {
+                    val hPx = with(androidx.compose.ui.platform.LocalDensity.current) { rowHeight.toPx() }
+                    LazyColumn(
+                        Modifier
+                            .fillMaxSize()
+                            // Ziehen nach langem Druck: Bewegungen schon im ersten Durchlauf abgreifen,
+                            // damit weder die Liste scrollt noch Wischen/Seitenwechsel startet
+                            .pointerInput(Unit) {
+                                awaitEachGesture {
+                                    awaitFirstDown(requireUnconsumed = false, pass = androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                                    while (true) {
+                                        val ev = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                                        val ch = ev.changes.firstOrNull() ?: break
+                                        val code = dragCodeState.value
+                                        if (!ch.pressed) {
+                                            if (code != null) { dragCode = null; dragY = 0f; ch.consume() }
+                                            break
+                                        }
+                                        if (code != null) {
+                                            dragY += ch.position.y - ch.previousPosition.y
+                                            ch.consume()
+                                            // ViewModel-Zustand ist synchron -> aktuelle Position direkt lesen
+                                            val list = vm.state.value.selected
+                                            val idx = list.indexOf(code)
+                                            if (dragY > hPx / 2 && idx in 0 until list.lastIndex) {
+                                                vm.moveTo(idx, idx + 1); dragY -= hPx
+                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            } else if (dragY < -hPx / 2 && idx > 0) {
+                                                vm.moveTo(idx, idx - 1); dragY += hPx
+                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            }
+                                        }
+                                    }
+                                    if (dragCodeState.value != null) { dragCode = null; dragY = 0f }
+                                }
+                            },
+                        userScrollEnabled = dragCode == null
+                    ) {
                         itemsIndexed(state.selected, key = { _, code -> code }) { i, code ->
+                            val dragging = dragCode == code
                             val active = i == state.activeIndex
                             val text = if (active) {
                                 Fmt.input(state.input)
                             } else {
                                 state.displayValueFor(i)?.let { Fmt.number(it, state.decimals, fixed = true) } ?: "—"
                             }
+                            Box(
+                                Modifier
+                                    .zIndex(if (dragging) 1f else 0f)
+                                    .graphicsLayer {
+                                        translationY = if (dragging) dragY else 0f
+                                        val sc = if (dragging) 1.03f else 1f
+                                        scaleX = sc; scaleY = sc
+                                        shadowElevation = if (dragging) 16f else 0f
+                                    }
+                            ) {
                             CurrencyRow(
                                 code = code,
                                 rowHeight = rowHeight,
@@ -227,10 +273,13 @@ fun MainScreen(
                                 onClick = { vm.selectRow(i) },
                                 onPick = { onPick(i) },
                                 onChart = { onChart(code) },
-                                onLongPress = { vm.hideKeypad(); sortMode = true },
+                                // Tastenfeld bleibt sichtbar, Zeile hängt sofort am Finger
+                                onLongPress = { dragCode = code; dragY = 0f },
+                                lifted = dragging,
                                 canRemove = state.selected.size > 2,
                                 onRemove = { vm.removeCurrency(i) },
                             )
+                            }
                         }
                     }
                   }
@@ -303,25 +352,25 @@ private fun UpdatedLine(state: UiState, vm: ConverterViewModel, modifier: Modifi
             .clip(RoundedCornerShape(12.dp))
             .background(Color.Black.copy(alpha = 0.38f))
             .clickable(onClickLabel = tr(S.REFRESH)) { vm.refresh() }
-            .padding(start = 6.dp, end = 10.dp),
+            .padding(start = 7.dp, end = 11.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
             if (state.loading) {
                 CircularProgressIndicator(Modifier.size(19.dp), color = Color.White, strokeWidth = 2.dp)
             } else {
-                Icon(Icons.Filled.Refresh, null, tint = Color.White, modifier = Modifier.size(24.dp))
+                Icon(ThinRefreshIcon, null, tint = Color.White, modifier = Modifier.size(24.dp))
             }
         }
         Spacer(Modifier.width(6.dp))
         Column(verticalArrangement = Arrangement.Center) {
             Text(
-                bold, color = Color.White, fontSize = 13.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold,
+                bold, color = Color.White, fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.Bold,
                 maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
             )
             if (rest.isNotEmpty()) {
                 Text(
-                    rest, color = Color.White.copy(alpha = 0.85f), fontSize = 11.5.sp, lineHeight = 13.sp,
+                    rest, color = Color.White.copy(alpha = 0.85f), fontSize = 9.5.sp, lineHeight = 11.sp,
                     maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
             }
@@ -359,17 +408,38 @@ private fun FeeBadge(state: UiState, vm: ConverterViewModel) {
                 .clip(RoundedCornerShape(12.dp))
                 .background(if (on) AppColors.GreenLight else Color(0xB3333336))
                 .clickable(onClickLabel = tr(S.FEE)) { open = true }
-                .padding(horizontal = 9.dp),
+                .padding(horizontal = 10.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text(
-                (if (on) "−" + Fmt.number(state.effectiveFee.toDouble(), 1) + " % " + tr(S.FEE_SHORT) else tr(S.FEE_OFF)) + " ▾",
-                color = if (on) AppColors.OnAccent else Color.White.copy(alpha = 0.85f),
-                fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false
-            )
+            // Beide Texte (an/aus) liegen übereinander, der unsichtbare hält die Breite fest
+            val onText = "−" + Fmt.number(state.feePercent.toDouble().coerceAtLeast(0.1), 1) + " % " + tr(S.FEE_SHORT) + " ▾"
+            val offText = tr(S.FEE_OFF) + " ▾"
+            for ((txt, visible) in listOf(onText to on, offText to !on)) {
+                Text(
+                    txt,
+                    color = if (on) AppColors.OnAccent else Color.White.copy(alpha = 0.85f),
+                    fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false,
+                    modifier = Modifier.alpha(if (visible) 1f else 0f)
+                )
+            }
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            FeeMenu(state, vm)
+        if (open) {
+            // Menü waagerecht mittig zum Bildschirm, direkt unter der Blase
+            androidx.compose.ui.window.Popup(
+                popupPositionProvider = CenteredBelowProvider,
+                onDismissRequest = { open = false },
+                properties = androidx.compose.ui.window.PopupProperties(focusable = true)
+            ) {
+                Box(
+                    Modifier
+                        .shadow(8.dp, RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .padding(vertical = 8.dp)
+                ) {
+                    FeeMenu(state, vm)
+                }
+            }
         }
     }
 }
@@ -377,26 +447,30 @@ private fun FeeBadge(state: UiState, vm: ConverterViewModel) {
 @Composable
 private fun FeeMenu(state: UiState, vm: ConverterViewModel) {
     val fee = state.effectiveFee
-    Column(Modifier.width(272.dp).padding(horizontal = 14.dp, vertical = 6.dp)) {
-        Text(tr(S.FEE), color = AppColors.TextGray, fontSize = 13.sp)
-        Spacer(Modifier.height(8.dp))
+    Column(
+        Modifier.width(320.dp).padding(horizontal = 12.dp, vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // „Gebühr  1,5 %“ mittig
         Row(verticalAlignment = Alignment.CenterVertically) {
-            FeeStep("−") { vm.setFee(fee - 0.1f) }
+            Text(tr(S.FEE), color = AppColors.OnBg, fontSize = 15.sp)
+            Spacer(Modifier.width(10.dp))
             Text(
                 if (fee <= 0f) "0 %" else Fmt.number(fee.toDouble(), 1) + " %",
-                color = AppColors.GreenLight, fontSize = 24.sp, fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center, modifier = Modifier.weight(1f)
+                color = AppColors.GreenLight, fontSize = 22.sp, fontWeight = FontWeight.Bold
             )
-            FeeStep("+") { vm.setFee(fee + 0.1f) }
         }
         Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // − [0 · 1 · 1,5 · 2 · 3 %] +
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FeeStep("−") { vm.setFee(fee - 0.1f) }
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             listOf(0f, 1f, 1.5f, 2f, 3f).forEach { p ->
                 val sel = kotlin.math.abs(fee - p) < 0.05f
                 Text(
                     Fmt.number(p.toDouble(), 1) + " %",
                     color = if (sel) AppColors.GreenLight else AppColors.OnBg,
-                    fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+                    fontSize = 12.sp, maxLines = 1, softWrap = false, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(8.dp))
@@ -406,9 +480,14 @@ private fun FeeMenu(state: UiState, vm: ConverterViewModel) {
                         .padding(vertical = 8.dp)
                 )
             }
+            }
+            FeeStep("+") { vm.setFee(fee + 0.1f) }
         }
         Spacer(Modifier.height(8.dp))
-        Text(tr(S.FEE_STEP_HINT), color = AppColors.TextGray, fontSize = 11.5.sp)
+        Text(
+            tr(S.FEE_STEP_HINT), color = AppColors.TextGray, fontSize = 11.5.sp,
+            textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 
@@ -423,110 +502,6 @@ private fun FeeStep(label: String, onClick: () -> Unit) {
         contentAlignment = Alignment.Center
     ) {
         Text(label, color = AppColors.GreenLight, fontSize = 24.sp)
-    }
-}
-
-/** Leiste über der Liste im Sortier-Modus */
-@Composable
-private fun SortBar(onDone: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 22.dp).heightIn(min = 40.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            tr(S.SORT_HINT), color = Color.White, fontSize = 13.sp, style = shadowStyle,
-            modifier = Modifier
-                .weight(1f)
-        )
-        Text(
-            tr(S.DONE), color = AppColors.OnAccent, fontSize = 14.sp, fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .clip(RoundedCornerShape(8.dp))
-                .background(AppColors.GreenLight)
-                .clickable(onClick = onDone)
-                .padding(horizontal = 14.dp, vertical = 7.dp)
-        )
-    }
-}
-
-/** Sortier-Modus: alle Zeilen mit Griff ≡, senkrecht ziehen verschiebt die Zeile */
-@Composable
-private fun SortList(state: UiState, vm: ConverterViewModel, rowHeight: Dp) {
-    val haptic = LocalHapticFeedback.current
-    val hPx = with(androidx.compose.ui.platform.LocalDensity.current) { rowHeight.toPx() }
-    var dragCode by remember { mutableStateOf<String?>(null) }
-    var dragY by remember { mutableStateOf(0f) }
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(androidx.compose.foundation.rememberScrollState())
-    ) {
-        state.selected.forEachIndexed { i, code ->
-            androidx.compose.runtime.key(code) {
-                val dragging = dragCode == code
-                Row(
-                    Modifier
-                        .zIndex(if (dragging) 1f else 0f)
-                        .graphicsLayer {
-                            translationY = if (dragging) dragY else 0f
-                            val sc = if (dragging) 1.03f else 1f
-                            scaleX = sc; scaleY = sc
-                            shadowElevation = if (dragging) 16f else 0f
-                        }
-                        .fillMaxWidth()
-                        .height(rowHeight)
-                        .background(
-                            when {
-                                dragging -> AppColors.GreenDark
-                                i == state.activeIndex -> AppColors.RowActive
-                                else -> AppColors.RowDark
-                            }
-                        )
-                        .pointerInput(code) {
-                            detectVerticalDragGestures(
-                                onDragStart = {
-                                    dragCode = code; dragY = 0f
-                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                },
-                                onDragEnd = { dragCode = null; dragY = 0f },
-                                onDragCancel = { dragCode = null; dragY = 0f },
-                                onVerticalDrag = { change, dy ->
-                                    change.consume()
-                                    dragY += dy
-                                    // ViewModel-Zustand ist synchron -> aktuelle Position direkt lesen
-                                    val list = vm.state.value.selected
-                                    val idx = list.indexOf(code)
-                                    if (dragY > hPx / 2 && idx in 0 until list.lastIndex) {
-                                        vm.moveTo(idx, idx + 1); dragY -= hPx
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    } else if (dragY < -hPx / 2 && idx > 0) {
-                                        vm.moveTo(idx, idx - 1); dragY += hPx
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    }
-                                }
-                            )
-                        }
-                        .padding(start = 12.dp, end = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        Icons.Filled.DragHandle, tr(S.SORT_HINT),
-                        tint = if (dragging) AppColors.GreenLight else AppColors.TextGray,
-                        modifier = Modifier.size(26.dp)
-                    )
-                    Spacer(Modifier.width(10.dp))
-                    CurrencyIcon(code, 30.sp * state.textScale)
-                    Spacer(Modifier.width(12.dp))
-                    Text(code, color = AppColors.RowText, fontSize = 22.sp * state.textScale, fontWeight = FontWeight.Bold)
-                    val v = if (i == state.activeIndex) Fmt.input(state.input)
-                        else state.displayValueFor(i)?.let { Fmt.number(it, state.decimals, fixed = true) } ?: "—"
-                    Text(
-                        v, color = AppColors.RowText, fontSize = 19.sp * state.textScale, fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.End, maxLines = 1, modifier = Modifier.weight(1f)
-                    )
-                }
-            }
-        }
     }
 }
 
@@ -592,6 +567,8 @@ private fun CurrencyRow(
     onPick: () -> Unit,
     onChart: () -> Unit,
     onLongPress: () -> Unit,
+    /** Zeile wird gerade gezogen (hervorgehoben) */
+    lifted: Boolean = false,
     canRemove: Boolean,
     onRemove: () -> Unit,
 ) {
@@ -653,7 +630,7 @@ private fun CurrencyRow(
         Row(
             Modifier
                 .fillMaxSize()
-                .background(if (active) AppColors.RowActive else AppColors.RowDark)
+                .background(if (lifted) AppColors.GreenDark else if (active) AppColors.RowActive else AppColors.RowDark)
                 .combinedClickable(onClick = onClick, onLongClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onLongPress()
@@ -961,4 +938,48 @@ fun QuickEditDialog(initial: String, onDismiss: () -> Unit, onSave: (String) -> 
         confirmButton = { TextButton(onClick = { onSave(text) }) { Text(tr(S.SAVE)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(tr(S.CANCEL)) } }
     )
+}
+
+
+/** Popup waagerecht mittig im Fenster, direkt unter dem Auslöser (passt sonst darüber) */
+private object CenteredBelowProvider : androidx.compose.ui.window.PopupPositionProvider {
+    override fun calculatePosition(
+        anchorBounds: androidx.compose.ui.unit.IntRect,
+        windowSize: androidx.compose.ui.unit.IntSize,
+        layoutDirection: androidx.compose.ui.unit.LayoutDirection,
+        popupContentSize: androidx.compose.ui.unit.IntSize
+    ): androidx.compose.ui.unit.IntOffset {
+        val x = ((windowSize.width - popupContentSize.width) / 2).coerceAtLeast(0)
+        val gap = (anchorBounds.height / 6)
+        val below = anchorBounds.bottom + gap
+        val y = if (below + popupContentSize.height <= windowSize.height) below
+            else (anchorBounds.top - gap - popupContentSize.height).coerceAtLeast(0)
+        return androidx.compose.ui.unit.IntOffset(x, y)
+    }
+}
+
+/** Aktualisieren-Pfeil als dünne Linie (1,5 dp bei 24 dp), statt des gefüllten Material-Symbols */
+private val ThinRefreshIcon: androidx.compose.ui.graphics.vector.ImageVector by lazy {
+    androidx.compose.ui.graphics.vector.ImageVector.Builder(
+        name = "ThinRefresh", defaultWidth = 24.dp, defaultHeight = 24.dp,
+        viewportWidth = 24f, viewportHeight = 24f
+    ).apply {
+        val stroke = androidx.compose.ui.graphics.SolidColor(Color.White)
+        // Kreisbogen (315°) von rechts über unten, links und oben bis rechts oben
+        addPath(
+            pathData = androidx.compose.ui.graphics.vector.PathParser()
+                .parsePathString("M19 12a7 7 0 1 1-2.05-4.95").toNodes(),
+            fill = null, stroke = stroke, strokeLineWidth = 1.5f,
+            strokeLineCap = androidx.compose.ui.graphics.StrokeCap.Round,
+            strokeLineJoin = androidx.compose.ui.graphics.StrokeJoin.Round
+        )
+        // Pfeilspitze
+        addPath(
+            pathData = androidx.compose.ui.graphics.vector.PathParser()
+                .parsePathString("M17.3 3.6v3.9h-3.9").toNodes(),
+            fill = null, stroke = stroke, strokeLineWidth = 1.5f,
+            strokeLineCap = androidx.compose.ui.graphics.StrokeCap.Round,
+            strokeLineJoin = androidx.compose.ui.graphics.StrokeJoin.Round
+        )
+    }.build()
 }
