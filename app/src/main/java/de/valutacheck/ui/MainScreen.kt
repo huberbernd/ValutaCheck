@@ -160,9 +160,18 @@ fun MainScreen(
                 if (sortMode) {
                     SortBar(onDone = { sortMode = false })
                 } else {
-                    UpdatedLine(state, vm)
-                    Spacer(Modifier.height(4.dp))
-                    FeeBadge(state, vm)
+                    // v2.17: Kurs-Blase (links) und Gebühr-Blase direkt daneben, beide 40 dp hoch,
+                    // links bündig mit der Liste (90 % Breite)
+                    Row(
+                        Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .fillMaxWidth(0.90f)
+                            .height(40.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        UpdatedLine(state, vm, Modifier.weight(1f, fill = false))
+                        FeeBadge(state, vm)
+                    }
                 }
                 Spacer(Modifier.height(8.dp))
                 Box(
@@ -268,9 +277,9 @@ private fun TopBar(onSettings: () -> Unit, onAdd: () -> Unit) {
     }
 }
 
-/** „Kurse vom 08.12. · vor 3 Min. geprüft“ – die ganze Zeile ist antippbar (aktualisieren) */
+/** Kurs-Blase: „Kurse vom 08.12.“ / darunter „vor 3 Min. geprüft“ – ganz antippbar (aktualisieren) */
 @Composable
-private fun UpdatedLine(state: UiState, vm: ConverterViewModel) {
+private fun UpdatedLine(state: UiState, vm: ConverterViewModel, modifier: Modifier = Modifier) {
     val snap = state.snapshot
     // relative Zeitangabe regelmäßig neu berechnen
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
@@ -289,36 +298,33 @@ private fun UpdatedLine(state: UiState, vm: ConverterViewModel) {
         else -> tr(S.NO_RATES) to ""
     }
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.Center
+        modifier
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color.Black.copy(alpha = 0.38f))
+            .clickable(onClickLabel = tr(S.REFRESH)) { vm.refresh() }
+            .padding(start = 6.dp, end = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            Modifier
-                .clip(RoundedCornerShape(50))
-                .background(Color.Black.copy(alpha = 0.38f))
-                .clickable(onClickLabel = tr(S.REFRESH)) { vm.refresh() }
-                .heightIn(min = 40.dp)
-                .padding(start = 8.dp, end = 14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(Modifier.size(26.dp), contentAlignment = Alignment.Center) {
-                if (state.loading) {
-                    CircularProgressIndicator(Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
-                } else {
-                    Icon(Icons.Filled.Refresh, null, tint = Color.White, modifier = Modifier.size(26.dp))
-                }
+        Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+            if (state.loading) {
+                CircularProgressIndicator(Modifier.size(19.dp), color = Color.White, strokeWidth = 2.dp)
+            } else {
+                Icon(Icons.Filled.Refresh, null, tint = Color.White, modifier = Modifier.size(24.dp))
             }
-            Spacer(Modifier.width(7.dp))
+        }
+        Spacer(Modifier.width(6.dp))
+        Column(verticalArrangement = Arrangement.Center) {
             Text(
-                androidx.compose.ui.text.buildAnnotatedString {
-                    pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold))
-                    append(bold)
-                    pop()
-                    if (rest.isNotEmpty()) append(" · $rest")
-                },
-                color = Color.White, fontSize = 13.sp, style = shadowStyle,
+                bold, color = Color.White, fontSize = 13.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold,
                 maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
             )
+            if (rest.isNotEmpty()) {
+                Text(
+                    rest, color = Color.White.copy(alpha = 0.85f), fontSize = 11.5.sp, lineHeight = 13.sp,
+                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
@@ -345,21 +351,25 @@ private fun checkedAgo(ms: Long): String {
 private fun FeeBadge(state: UiState, vm: ConverterViewModel) {
     var open by remember { mutableStateOf(false) }
     val on = state.effectiveFee > 0f
-    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Box {
+    // gleich hoch wie die Kurs-Blase (Höhe kommt von der umgebenden Zeile)
+    Box(Modifier.fillMaxHeight()) {
+        Box(
+            Modifier
+                .fillMaxHeight()
+                .clip(RoundedCornerShape(12.dp))
+                .background(if (on) AppColors.GreenLight else Color(0xB3333336))
+                .clickable(onClickLabel = tr(S.FEE)) { open = true }
+                .padding(horizontal = 9.dp),
+            contentAlignment = Alignment.Center
+        ) {
             Text(
                 (if (on) "−" + Fmt.number(state.effectiveFee.toDouble(), 1) + " % " + tr(S.FEE_SHORT) else tr(S.FEE_OFF)) + " ▾",
-                color = if (on) AppColors.OnAccent else Color.White.copy(alpha = 0.8f),
-                fontSize = 12.sp, fontWeight = FontWeight.Bold,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(if (on) AppColors.GreenLight else Color(0xB3333336))
-                    .clickable(onClickLabel = tr(S.FEE)) { open = true }
-                    .padding(horizontal = 8.dp, vertical = 3.dp)
+                color = if (on) AppColors.OnAccent else Color.White.copy(alpha = 0.85f),
+                fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false
             )
-            DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                FeeMenu(state, vm)
-            }
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            FeeMenu(state, vm)
         }
     }
 }

@@ -1575,7 +1575,7 @@ fun ChartScreen(
                             .clip(RoundedCornerShape(12.dp))
                             .background(if (sel) AppColors.GreenDark else AppColors.RowActive)
                             .clickable { custom = null; days = d }
-                            .padding(vertical = 9.dp),
+                            .height(38.dp),   // v2.17: alle Zeitraum-Felder exakt gleich hoch
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -1590,10 +1590,15 @@ fun ChartScreen(
                         .clip(RoundedCornerShape(12.dp))
                         .background(if (custom != null) AppColors.GreenDark else AppColors.RowActive)
                         .clickable(onClickLabel = tr(S.CUSTOM)) { showRangeDialog = true }
-                        .padding(vertical = 7.dp),
+                        .height(38.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Filled.CalendarMonth, tr(S.CUSTOM), tint = AppColors.GreenLight, modifier = Modifier.size(21.dp))
+                    // v2.17: weiß wie die Text-Felder, erst bei Auswahl in der Akzentfarbe
+                    Icon(
+                        Icons.Filled.CalendarMonth, tr(S.CUSTOM),
+                        tint = if (custom != null) AppColors.GreenLight else AppColors.OnRow,
+                        modifier = Modifier.size(21.dp)
+                    )
                 }
             }
             custom?.let { c ->
