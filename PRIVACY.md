@@ -38,11 +38,14 @@ Dabei werden technisch bedingt die **IP-Adresse** und übliche Verbindungsdaten 
 ## Update-Prüfung (nur Version außerhalb von Google Play)
 Die direkt installierte Version fragt höchstens einmal am Tag bei GitHub (api.github.com, GitHub Inc., USA) nach, ob eine neuere Version veröffentlicht wurde. Übertragen werden dabei nur die IP-Adresse und die Verbindungsdaten, keine Kennungen oder App-Inhalte. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, auf Sicherheits- und Fehlerbehebungen hinzuweisen). Die Google-Play-Version führt diese Prüfung nicht durch.
 
+Tippst du auf die Update-Karte, lädt die App die neue Version (APK-Datei) direkt von GitHub (github.com und der Dateiserver von GitHub, GitHub Inc., USA) in ihren eigenen Zwischenspeicher und öffnet dann das Installationsfenster von Android. Übertragen werden dabei ebenfalls nur IP-Adresse und Verbindungsdaten. Die Datei wird nach dem Update automatisch gelöscht.
+
 ## Startbildschirm-Widgets
 Wenn du ein Widget auf dem Startbildschirm platzierst, lädt die App die Kurse etwa alle 30 Minuten neu, solange das Gerät aktiv ist. Dabei gelten dieselben Angaben wie oben.
 
 ## Berechtigungen
 - **Internet** und **Netzwerkstatus** – zum Laden der Kurse und um große Downloads nur im WLAN zu starten
+- **Apps installieren** (nur Version außerhalb von Google Play) – um ein Update, das du antippst, selbst zu installieren. Android fragt dafür einmalig nach der Erlaubnis „Unbekannte Apps installieren“
 - **Speicher schreiben** – nur unter Android 8 und 9 und nur, wenn du ein Vergleichsbild in die Galerie speicherst (ab Android 10 ohne Berechtigung)
 
 ## Freiwillige Spende (nur Version außerhalb von Google Play)
@@ -67,13 +70,13 @@ The app does **not collect, store or transmit any personal data** to the develop
 
 **Exchange-rate requests:** to show current and historical rates, the app requests public data from jsDelivr / Cloudflare Pages (fawazahmed0 exchange-api), ExchangeRate-API (open.er-api.com, fallback only), Frankfurter (ECB reference rates), the National Bank of the Republic of Belarus (api.nbrb.by), CoinGecko (crypto prices, at most every 10 minutes), Binance and Kraken (crypto price history; Binance also as fallback for crypto prices) and, only if selected as rate source, the servers of the chosen central bank (ECB, Bank of Russia, NBP, NBU, ČNB, BNR, TCMB, NBK, NBG, CBU, CBAR, BNM, NBKR, Bank of Canada, Bank of Israel, Bank Negara Malaysia, Reserve Bank of Australia, Bank Indonesia) or, for CFETS (China), FBIL (India) and the Bank of Thailand, Frankfurter (api.frankfurter.dev). For technical reasons, these servers receive your IP address and standard connection data. No identifiers, location data or app content are sent. All connections use HTTPS. The providers' own privacy policies apply. Legal basis: Art. 6(1)(f) GDPR.
 
-**Update check (version outside Google Play only):** the directly installed version asks GitHub (api.github.com, GitHub Inc., USA) at most once a day whether a newer version has been published. Only your IP address and standard connection data are transmitted, no identifiers or app content. Legal basis: Art. 6(1)(f) GDPR. The Google Play version does not perform this check.
+**Update check (version outside Google Play only):** the directly installed version asks GitHub (api.github.com, GitHub Inc., USA) at most once a day whether a newer version has been published. Only your IP address and standard connection data are transmitted, no identifiers or app content. Legal basis: Art. 6(1)(f) GDPR. The Google Play version does not perform this check. If you tap the update card, the app downloads the new version (APK file) directly from GitHub (github.com and GitHub's file server, GitHub Inc., USA) into its own cache and then opens the Android installer; again only your IP address and connection data are transmitted. The file is deleted automatically after the update.
 
 **Servers outside the EU:** some providers operate servers outside the European Union, including the USA and the countries of the central banks listed (e.g. Russia, Belarus). Some of these countries have no EU adequacy decision. The connection is made directly from your device; only your IP address and connection data are transmitted.
 
 **Widgets:** home-screen widgets reload rates about every 30 minutes while the device is active.
 
-**Permissions:** Internet and network state; write storage only on Android 8/9 when saving a comparison image.
+**Permissions:** Internet and network state; install apps (non-Google-Play version only, to install an update you tap; Android asks once for "Install unknown apps"); write storage only on Android 8/9 when saving a comparison image.
 
 **Voluntary donation (non-Google-Play version only):** the app displays a Bitcoin address. Any donation happens outside the app in a wallet of your choice; the app processes no payment data.
 

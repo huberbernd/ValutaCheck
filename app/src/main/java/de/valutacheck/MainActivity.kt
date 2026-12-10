@@ -60,6 +60,12 @@ class MainActivity : ComponentActivity() {
         setContent { AppTheme { App(shortcut = pendingShortcut) } }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // v2.21: nach „Unbekannte Apps installieren“ zurück in der App -> Update-Installation fortsetzen
+        if (de.valutacheck.BuildConfig.UPDATE_REPO.isNotEmpty()) de.valutacheck.data.UpdateInstaller.onResume(this)
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         intent.getStringExtra(EXTRA_SHORTCUT)?.let { pendingShortcut.value = it }

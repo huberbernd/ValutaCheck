@@ -64,7 +64,9 @@ Die `.jks`-Datei nie ins Repository hochladen (steht in `.gitignore`).
 ### Neue Version veröffentlichen (Update-Hinweis in der App)
 Die GitHub-Version der App prüft höchstens einmal am Tag das neueste Release dieses Repositorys
 (`api.github.com/repos/<besitzer>/<repo>/releases/latest`). Ist es neuer als die installierte Version,
-erscheint unter „Über die App“ der Knopf „Update vom <Datum> verfügbar“; Tippen lädt die APK im Browser.
+erscheint in den Einstellungen die Karte „Update auf vX.YY verfügbar“. Ab v2.21 lädt Tippen die APK direkt in der App
+(Fortschritt auf der Karte) und öffnet dann das Installationsfenster von Android (einmalig Erlaubnis „Unbekannte Apps installieren“,
+Berechtigung `REQUEST_INSTALL_PACKAGES` nur im Flavor `github`). Nach dem Update die App neu öffnen, ein automatischer Neustart ist nicht möglich.
 Das Repository muss **öffentlich** sein, sonst findet die App kein Release. Die Play-Version zeigt nie einen Hinweis.
 
 1. Neuen Code hochladen und warten, bis „APK bauen“ grün ist.
