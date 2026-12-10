@@ -409,11 +409,12 @@ private fun UpdatedLine(state: UiState, vm: ConverterViewModel, modifier: Modifi
             .padding(start = 7.dp, end = 11.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+        // v2.24: Pfeil 4 dp größer (28 statt 24 dp)
+        Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
             if (state.loading) {
-                CircularProgressIndicator(Modifier.size(19.dp), color = Color.White, strokeWidth = 2.dp)
+                CircularProgressIndicator(Modifier.size(23.dp), color = Color.White, strokeWidth = 2.dp)
             } else {
-                Icon(ThinRefreshIcon, null, tint = Color.White, modifier = Modifier.size(24.dp))
+                Icon(ThinRefreshIcon, null, tint = Color.White, modifier = Modifier.size(28.dp))
             }
         }
         Spacer(Modifier.width(6.dp))
