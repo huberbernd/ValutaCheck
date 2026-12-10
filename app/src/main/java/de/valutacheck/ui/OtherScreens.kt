@@ -35,6 +35,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.horizontalDrag
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SwapHoriz
@@ -110,9 +115,9 @@ import de.valutacheck.data.RateSources
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.rememberDatePickerState
@@ -351,9 +356,67 @@ private fun PickerRow(
     val loc = I18n.locale
     val missing = available != null && c.code !in available
     val isSel = c.code in selected
+    // v2.24: Mehrfachauswahl – vorhandene (angehakte) Währungen mit Wisch nach links entfernen
+    val canSwipe = multi && isSel
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val swipe = remember(c.code) { androidx.compose.animation.core.Animatable(0f) }
+    var widthPx by remember { mutableStateOf(1f) }
+    val canSwipeState = androidx.compose.runtime.rememberUpdatedState(canSwipe)
+    val onPickState = androidx.compose.runtime.rememberUpdatedState(onPick)
+    LaunchedEffect(isSel) { if (!isSel) swipe.snapTo(0f) }
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
+            .then(if (canSwipe || swipe.value != 0f) Modifier.background(Color(0xFF5A1D1D)) else Modifier)
+            .pointerInput(c.code) {
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    if (!canSwipeState.value) return@awaitEachGesture
+                    val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
+                        // nur nach links; nach rechts passiert nichts
+                        if (over < 0f || swipe.value < 0f) {
+                            change.consume()
+                            scope.launch { swipe.snapTo((swipe.value + over).coerceAtMost(0f)) }
+                        }
+                    }
+                    if (start != null) {
+                        val ok = horizontalDrag(start.id) { change ->
+                            val nx = (swipe.value + change.positionChange().x).coerceIn(-widthPx, 0f)
+                            change.consume()
+                            scope.launch { swipe.snapTo(nx) }
+                        }
+                        val remove = ok && swipe.value < -widthPx * 0.35f
+                        scope.launch {
+                            if (remove) {
+                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                swipe.animateTo(-widthPx, androidx.compose.animation.core.tween(150))
+                                onPickState.value(c.code)   // hakt ab = entfernt aus der Auswahl
+                            } else {
+                                swipe.animateTo(0f)
+                            }
+                        }
+                    }
+                }
+            }
+    ) {
+    if (canSwipe || swipe.value != 0f) {
+        // rote Fläche „Entfernen 🗑“ hinter der Zeile
+        Row(
+            Modifier.align(Alignment.CenterEnd).padding(end = 18.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(tr(S.REMOVE), color = Color(0xFFFFB3B3), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.width(6.dp))
+            Icon(Icons.Filled.Delete, null, tint = Color(0xFFFFB3B3), modifier = Modifier.size(20.dp))
+        }
+    }
     Row(
         Modifier
             .fillMaxWidth()
+            .graphicsLayer { translationX = swipe.value }
+            .background(AppColors.Bg)
             .then(if (multi && isSel) Modifier.background(AppColors.GreenLight.copy(alpha = 0.10f)) else Modifier)
             .clickable { onPick(c.code) }
             .padding(horizontal = 16.dp, vertical = 10.3.dp),   // 5 % geringerer Zeilenabstand
@@ -383,6 +446,7 @@ private fun PickerRow(
         } else if (isSel) {
             Icon(Icons.Filled.Check, null, tint = AppColors.GreenLight)
         }
+    }
     }
     HorizontalDivider(color = Color(0xFF2C2C2E))
 }
@@ -1931,28 +1995,33 @@ fun ChartScreen(
                 pickedLoading = false
             }
             Spacer(Modifier.height(20.dp))
-            Text(tr(S.RATE_ON_DATE), color = AppColors.GreenLight, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(8.dp))
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(AppColors.RowActive)
-                    .clickable { showDatePicker = true }
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(Icons.Filled.CalendarMonth, null, tint = AppColors.GreenLight, modifier = Modifier.size(22.dp))
-                Spacer(Modifier.width(12.dp))
+            // v2.24: Datum nur über den Kalender-Knopf (gleich wie oben beim eigenen Zeitraum)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    pickedDate?.format(dateFmt) ?: tr(S.PICK_DATE),
-                    color = if (pickedDate == null) AppColors.TextGray else AppColors.OnRow,
-                    fontSize = 17.sp, modifier = Modifier.weight(1f)
+                    tr(S.RATE_ON_DATE), color = AppColors.GreenLight, fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
                 )
-                Icon(Icons.Filled.ArrowDropDown, null, tint = AppColors.TextGray)
+                Spacer(Modifier.width(10.dp))
+                Box(
+                    Modifier
+                        .width(58.dp)
+                        .height(38.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (pickedDate != null) AppColors.GreenDark else AppColors.RowActive)
+                        .clickable(onClickLabel = tr(S.PICK_DATE)) { showDatePicker = true },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Filled.CalendarMonth, tr(S.PICK_DATE),
+                        tint = if (pickedDate != null) AppColors.GreenLight else AppColors.OnRow,
+                        modifier = Modifier.size(21.dp)
+                    )
+                }
             }
             pickedDate?.let { d ->
                 Spacer(Modifier.height(10.dp))
+                Text(d.format(dateFmt), color = AppColors.TextGray, fontSize = 14.sp)
+                Spacer(Modifier.height(2.dp))
                 when {
                     pickedLoading -> CircularProgressIndicator(color = AppColors.GreenLight, modifier = Modifier.size(24.dp))
                     pickedRate != null -> Text(
