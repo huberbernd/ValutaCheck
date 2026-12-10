@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -283,6 +283,7 @@ object I18n {
         "%s bereit · Jetzt installieren",
         "Download fehlgeschlagen · Tippen zum Wiederholen",
         "Bitte „Dieser Quelle vertrauen“ einschalten und zurückkehren",
+        "Zurück-Pfeil bricht ab, nichts wird geändert",
     )
 
     private fun en() = arrayOf(
@@ -462,6 +463,7 @@ object I18n {
         "%s ready · Install now",
         "Download failed · Tap to retry",
         "Please enable “Allow from this source” and come back",
+        "Back arrow cancels, nothing is changed",
     )
 
     private fun ru() = arrayOf(
@@ -641,6 +643,7 @@ object I18n {
         "%s готово · Установить",
         "Ошибка загрузки · Нажмите, чтобы повторить",
         "Включите «Разрешить установку из этого источника» и вернитесь",
+        "Стрелка «назад» отменяет, ничего не меняется",
     )
 
     private fun be() = arrayOf(
@@ -820,6 +823,7 @@ object I18n {
         "%s гатова · Усталяваць",
         "Памылка загрузкі · Націсніце, каб паўтарыць",
         "Уключыце «Дазволіць з гэтай крыніцы» і вярніцеся",
+        "Стрэлка «назад» адмяняе, нічога не мяняецца",
     )
 
     private fun uk() = arrayOf(
@@ -999,6 +1003,7 @@ object I18n {
         "%s готово · Установити",
         "Помилка завантаження · Торкніться, щоб повторити",
         "Увімкніть «Дозволити з цього джерела» і поверніться",
+        "Стрілка «назад» скасовує, нічого не змінюється",
     )
 
     private fun pl() = arrayOf(
@@ -1178,6 +1183,7 @@ object I18n {
         "%s gotowa · Zainstaluj teraz",
         "Pobieranie nie powiodło się · Dotknij, aby ponowić",
         "Włącz „Zezwalaj z tego źródła” i wróć",
+        "Strzałka wstecz anuluje, nic się nie zmienia",
     )
 
     private fun lt() = arrayOf(
@@ -1357,6 +1363,7 @@ object I18n {
         "%s paruošta · Įdiegti dabar",
         "Atsisiųsti nepavyko · Palieskite, kad bandytumėte dar kartą",
         "Įjunkite „Leisti iš šio šaltinio“ ir grįžkite",
+        "Rodyklė atgal atšaukia, niekas nekeičiama",
     )
 
     private fun lv() = arrayOf(
@@ -1536,6 +1543,7 @@ object I18n {
         "%s gatava · Instalēt tagad",
         "Lejupielāde neizdevās · Pieskarieties, lai mēģinātu vēlreiz",
         "Ieslēdziet “Atļaut no šī avota” un atgriezieties",
+        "Bultiņa atpakaļ atceļ, nekas netiek mainīts",
     )
 
     private fun et() = arrayOf(
@@ -1715,6 +1723,7 @@ object I18n {
         "%s valmis · Installi kohe",
         "Allalaadimine ebaõnnestus · Puuduta uuesti proovimiseks",
         "Lülita sisse „Luba sellest allikast” ja tule tagasi",
+        "Tagasinool tühistab, midagi ei muudeta",
     )
 
     private fun fr() = arrayOf(
@@ -1894,6 +1903,7 @@ object I18n {
         "%s prête · Installer",
         "Échec du téléchargement · Touchez pour réessayer",
         "Activez « Autoriser cette source » puis revenez",
+        "La flèche retour annule, rien n’est modifié",
     )
 
     private fun es() = arrayOf(
@@ -2073,6 +2083,7 @@ object I18n {
         "%s lista · Instalar ahora",
         "Error en la descarga · Toca para reintentar",
         "Activa «Permitir de esta fuente» y vuelve",
+        "La flecha atrás cancela, no se cambia nada",
     )
 
     private fun it() = arrayOf(
@@ -2252,6 +2263,7 @@ object I18n {
         "%s pronta · Installa ora",
         "Download non riuscito · Tocca per riprovare",
         "Attiva «Consenti da questa origine» e torna indietro",
+        "La freccia indietro annulla, nulla viene modificato",
     )
 
     private fun pt() = arrayOf(
@@ -2431,6 +2443,7 @@ object I18n {
         "%s pronta · Instalar agora",
         "Falha no download · Toque para tentar de novo",
         "Ative “Permitir desta fonte” e volte",
+        "A seta voltar cancela, nada é alterado",
     )
 
     private fun nl() = arrayOf(
@@ -2610,6 +2623,7 @@ object I18n {
         "%s klaar · Nu installeren",
         "Download mislukt · Tik om opnieuw te proberen",
         "Zet ‘Toestaan van deze bron’ aan en kom terug",
+        "Terugpijl annuleert, er verandert niets",
     )
 
     private fun tr() = arrayOf(
@@ -2789,6 +2803,7 @@ object I18n {
         "%s hazır · Şimdi yükle",
         "İndirme başarısız · Yeniden denemek için dokunun",
         "“Bu kaynaktan izin ver” seçeneğini açıp geri dönün",
+        "Geri oku iptal eder, hiçbir şey değişmez",
     )
 
     private fun cs() = arrayOf(
@@ -2968,6 +2983,7 @@ object I18n {
         "%s připravena · Instalovat",
         "Stahování selhalo · Klepnutím zkusíte znovu",
         "Zapněte „Povolit z tohoto zdroje“ a vraťte se",
+        "Šipka zpět zruší, nic se nezmění",
     )
 
     private fun hu() = arrayOf(
@@ -3147,6 +3163,7 @@ object I18n {
         "%s kész · Telepítés most",
         "Sikertelen letöltés · Koppintson az újrapróbáláshoz",
         "Kapcsolja be az „Engedélyezés ebből a forrásból” opciót, majd térjen vissza",
+        "A vissza nyíl megszakítja, semmi sem változik",
     )
 
     private fun ro() = arrayOf(
@@ -3326,6 +3343,7 @@ object I18n {
         "%s gata · Instalați acum",
         "Descărcare eșuată · Atingeți pentru a reîncerca",
         "Activați „Permiteți din această sursă” și reveniți",
+        "Săgeata înapoi anulează, nu se schimbă nimic",
     )
 
     private fun bg() = arrayOf(
@@ -3505,6 +3523,7 @@ object I18n {
         "%s е готова · Инсталиране",
         "Неуспешно изтегляне · Докоснете за нов опит",
         "Включете „Разрешаване от този източник“ и се върнете",
+        "Стрелката „назад“ отменя, нищо не се променя",
     )
 
     private fun el() = arrayOf(
@@ -3684,6 +3703,7 @@ object I18n {
         "%s έτοιμη · Εγκατάσταση τώρα",
         "Η λήψη απέτυχε · Πατήστε για νέα προσπάθεια",
         "Ενεργοποιήστε «Να επιτρέπεται από αυτήν την πηγή» και επιστρέψτε",
+        "Το βέλος πίσω ακυρώνει, τίποτα δεν αλλάζει",
     )
 
     private fun sv() = arrayOf(
@@ -3863,6 +3883,7 @@ object I18n {
         "%s klar · Installera nu",
         "Nedladdningen misslyckades · Tryck för att försöka igen",
         "Aktivera ”Tillåt från den här källan” och gå tillbaka",
+        "Bakåtpilen avbryter, inget ändras",
     )
 
     private fun fi() = arrayOf(
@@ -4042,6 +4063,7 @@ object I18n {
         "%s valmis · Asenna nyt",
         "Lataus epäonnistui · Yritä uudelleen napauttamalla",
         "Ota käyttöön ”Salli tästä lähteestä” ja palaa takaisin",
+        "Takaisin-nuoli peruuttaa, mitään ei muuteta",
     )
 
     private fun kk() = arrayOf(
@@ -4221,6 +4243,7 @@ object I18n {
         "%s дайын · Қазір орнату",
         "Жүктеу сәтсіз · Қайталау үшін түртіңіз",
         "«Осы көзден рұқсат ету» опциясын қосып, қайтып оралыңыз",
+        "«Артқа» көрсеткісі болдырмайды, ештеңе өзгермейді",
     )
 
     private fun ka() = arrayOf(
@@ -4400,6 +4423,7 @@ object I18n {
         "%s მზადაა · დაინსტალირება",
         "ჩამოტვირთვა ვერ მოხერხდა · შეეხეთ ხელახლა ცდისთვის",
         "ჩართეთ „ამ წყაროდან დაშვება“ და დაბრუნდით",
+        "უკან ისარი აუქმებს, არაფერი იცვლება",
     )
 
     private fun zh() = arrayOf(
@@ -4579,6 +4603,7 @@ object I18n {
         "%s 已就绪 · 立即安装",
         "下载失败 · 点按重试",
         "请开启“允许来自此来源的应用”后返回",
+        "返回箭头取消，不做任何更改",
     )
 
     private fun ja() = arrayOf(
@@ -4758,6 +4783,7 @@ object I18n {
         "%s 準備完了 · 今すぐインストール",
         "ダウンロード失敗 · タップして再試行",
         "「この提供元のアプリを許可」をオンにして戻ってください",
+        "戻る矢印でキャンセル（変更なし）",
     )
 
     private fun ko() = arrayOf(
@@ -4937,6 +4963,7 @@ object I18n {
         "%s 준비됨 · 지금 설치",
         "다운로드 실패 · 탭하여 다시 시도",
         "‘이 출처 허용’을 켠 후 돌아오세요",
+        "뒤로 화살표는 취소, 아무것도 변경되지 않음",
     )
 
     private fun ar() = arrayOf(
@@ -5116,6 +5143,7 @@ object I18n {
         "%s جاهز · ثبّت الآن",
         "فشل التنزيل · اضغط لإعادة المحاولة",
         "فعّل «السماح من هذا المصدر» ثم عُد",
+        "سهم الرجوع يلغي، لا يتغير شيء",
     )
 
     private fun he() = arrayOf(
@@ -5295,6 +5323,7 @@ object I18n {
         "%s מוכנה · התקן עכשיו",
         "ההורדה נכשלה · הקש לניסיון חוזר",
         "הפעל את „אישור ממקור זה” וחזור",
+        "חץ חזרה מבטל, שום דבר לא משתנה",
     )
 
     private fun hi() = arrayOf(
@@ -5474,6 +5503,7 @@ object I18n {
         "%s तैयार · अभी इंस्टॉल करें",
         "डाउनलोड विफल · फिर से कोशिश करने के लिए टैप करें",
         "“इस स्रोत से अनुमति दें” चालू करें और वापस आएँ",
+        "पीछे का तीर रद्द करता है, कुछ नहीं बदलता",
     )
 
     private fun vi() = arrayOf(
@@ -5653,6 +5683,7 @@ object I18n {
         "%s đã sẵn sàng · Cài ngay",
         "Tải xuống thất bại · Chạm để thử lại",
         "Hãy bật “Cho phép từ nguồn này” rồi quay lại",
+        "Mũi tên quay lại để hủy, không thay đổi gì",
     )
 
 }

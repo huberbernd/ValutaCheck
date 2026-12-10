@@ -198,8 +198,20 @@ fun PickerScreen(
     pinned: List<String> = emptyList(),
     /** Diese Codes werden nicht angeboten */
     exclude: Set<String> = emptySet(),
+    /**
+     * Mehrfachauswahl: gesetzt = Antippen hakt an/ab, das Fenster bleibt offen,
+     * „Fertig · n Währungen“ unten übernimmt die Auswahl (Zurück bricht ab).
+     */
+    onDone: ((List<String>) -> Unit)? = null,
 ) {
     var query by remember { mutableStateOf("") }
+    val multi = onDone != null
+    // Entwurf der Auswahl: bisherige in alter Reihenfolge, neue werden hinten angehängt
+    val draft = remember { androidx.compose.runtime.mutableStateListOf<String>().apply { addAll(selected) } }
+    val rowSelected: List<String> = if (multi) draft else selected
+    val rowClick: (String) -> Unit = if (multi) { code ->
+        if (code in draft) draft.remove(code) else draft.add(code)
+    } else onPick
     var tab by remember { mutableIntStateOf(0) }   // 0 = Währungen, 1 = Krypto
     Scaffold(
         containerColor = AppColors.Bg,
@@ -263,11 +275,11 @@ fun PickerScreen(
                 (Currencies.isCrypto(it.code) != (tab == 1)) && matches(it)
             }.filter { it.code !in exclude })
             LazyColumn(
-                Modifier.fillMaxSize(),
+                Modifier.fillMaxWidth().weight(1f),
                 contentPadding = PaddingValues(bottom = 24.dp)
             ) {
                 items(list, key = { it.code }) { c ->
-                    PickerRow(c, available, selected, onPick)
+                    PickerRow(c, available, rowSelected, rowClick, multi)
                 }
                 if (others.isNotEmpty()) {
                     item(key = "other_header") {
@@ -279,8 +291,41 @@ fun PickerScreen(
                         )
                     }
                     items(others, key = { "o_" + it.code }) { c ->
-                        PickerRow(c, available, selected, onPick)
+                        PickerRow(c, available, rowSelected, rowClick, multi)
                     }
+                }
+            }
+            if (onDone != null) {
+                val enough = draft.size >= 2
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .background(AppColors.RowActive)
+                        .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 10.dp)
+                ) {
+                    Button(
+                        onClick = { onDone(draft.toList()) },
+                        enabled = enough,
+                        modifier = Modifier.fillMaxWidth().height(50.dp),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = AppColors.GreenLight,
+                            contentColor = AppColors.OnAccent,
+                            disabledContainerColor = AppColors.GreenLight.copy(alpha = 0.35f),
+                            disabledContentColor = AppColors.OnAccent.copy(alpha = 0.7f),
+                        )
+                    ) {
+                        Text(
+                            tr(S.DONE) + " · " + draft.size + " " + tr(S.CURRENCIES),
+                            fontSize = 16.sp, fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Text(
+                        tr(if (enough) S.PICK_CANCEL_HINT else S.MSG_MIN_TWO),
+                        color = AppColors.TextGray, fontSize = 12.sp,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
+                    )
                 }
             }
         }
@@ -293,12 +338,15 @@ private fun PickerRow(
     available: Set<String>?,
     selected: List<String>,
     onPick: (String) -> Unit,
+    multi: Boolean = false,
 ) {
     val loc = I18n.locale
     val missing = available != null && c.code !in available
+    val isSel = c.code in selected
     Row(
         Modifier
             .fillMaxWidth()
+            .then(if (multi && isSel) Modifier.background(AppColors.GreenLight.copy(alpha = 0.10f)) else Modifier)
             .clickable { onPick(c.code) }
             .padding(horizontal = 16.dp, vertical = 10.3.dp),   // 5 % geringerer Zeilenabstand
         verticalAlignment = Alignment.CenterVertically
@@ -312,7 +360,19 @@ private fun PickerRow(
                 color = AppColors.TextGray, fontSize = 14.sp
             )
         }
-        if (c.code in selected) {
+        if (multi) {
+            // Kreis zum Abhaken: leer = nicht gewählt, gefüllt mit Haken = gewählt
+            if (isSel) {
+                Icon(Icons.Filled.CheckCircle, null, tint = AppColors.GreenLight, modifier = Modifier.size(26.dp))
+            } else {
+                Box(
+                    Modifier
+                        .size(26.dp)
+                        .padding(2.dp)
+                        .border(2.dp, AppColors.TextGray.copy(alpha = 0.7f), CircleShape)
+                )
+            }
+        } else if (isSel) {
             Icon(Icons.Filled.Check, null, tint = AppColors.GreenLight)
         }
     }
