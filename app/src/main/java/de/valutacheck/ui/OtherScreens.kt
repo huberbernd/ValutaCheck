@@ -234,7 +234,13 @@ fun PickerScreen(
                 },
                 divider = { HorizontalDivider(color = AppColors.TextGray.copy(alpha = 0.3f)) }
             ) {
-                listOf(tr(S.CURRENCIES), tr(S.CRYPTO)).forEachIndexed { i, label ->
+                // Mehrfachauswahl: Anzahl der Gewählten je Reiter, z. B. „Währungen (4)“
+                val nCrypto = if (multi) draft.count { Currencies.isCrypto(it) } else 0
+                val nFiat = if (multi) draft.size - nCrypto else 0
+                listOf(
+                    tr(S.CURRENCIES) + if (multi) " ($nFiat)" else "",
+                    tr(S.CRYPTO) + if (multi) " ($nCrypto)" else "",
+                ).forEachIndexed { i, label ->
                     Tab(
                         selected = tab == i,
                         onClick = { tab = i },
@@ -264,9 +270,11 @@ fun PickerScreen(
                 q.isEmpty() || c.code.contains(q, ignoreCase = true) ||
                     c.name.contains(q, ignoreCase = true) ||
                     Currencies.displayName(c.code, loc).contains(q, ignoreCase = true)
+            // Mehrfachauswahl: Gewählte rücken nach oben (in Reihenfolge der Auswahl), sonst die angehefteten
+            val top = if (multi) draft.toList() else pinned
             fun sortPinned(l: List<de.valutacheck.data.CurrencyInfo>) =
-                if (pinned.isEmpty()) l
-                else l.sortedBy { c -> pinned.indexOf(c.code).let { i -> if (i < 0) Int.MAX_VALUE else i } }
+                if (top.isEmpty()) l
+                else l.sortedBy { c -> top.indexOf(c.code).let { i -> if (i < 0) Int.MAX_VALUE else i } }
             val list = sortPinned(Currencies.all.filter {
                 (Currencies.isCrypto(it.code) == (tab == 1)) && matches(it)
             }.filter { it.code !in exclude })
@@ -279,7 +287,7 @@ fun PickerScreen(
                 contentPadding = PaddingValues(bottom = 24.dp)
             ) {
                 items(list, key = { it.code }) { c ->
-                    PickerRow(c, available, rowSelected, rowClick, multi)
+                    Box(Modifier.animateItem()) { Column { PickerRow(c, available, rowSelected, rowClick, multi) } }
                 }
                 if (others.isNotEmpty()) {
                     item(key = "other_header") {
@@ -291,7 +299,7 @@ fun PickerScreen(
                         )
                     }
                     items(others, key = { "o_" + it.code }) { c ->
-                        PickerRow(c, available, rowSelected, rowClick, multi)
+                        Box(Modifier.animateItem()) { Column { PickerRow(c, available, rowSelected, rowClick, multi) } }
                     }
                 }
             }
@@ -316,7 +324,7 @@ fun PickerScreen(
                         )
                     ) {
                         Text(
-                            tr(S.DONE) + " · " + draft.size + " " + tr(S.CURRENCIES),
+                            tr(S.DONE),
                             fontSize = 16.sp, fontWeight = FontWeight.Bold
                         )
                     }
