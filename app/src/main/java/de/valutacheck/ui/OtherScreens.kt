@@ -1174,16 +1174,31 @@ private inline fun <T> catchingOrNull(block: () -> T): T? = try {
 
 /**
  * v2.18: Update-Karte (nur GitHub-Version), immer sichtbar, gleiche Form wie „Hilfe & Über die App“.
- * Update da: „Update auf v2.19 verfügbar“, antippen öffnet den Download.
  * Kein Update: „Neueste Version installiert“, antippen sieht sofort nach.
+ * v2.21: Update da -> antippen lädt die APK in der App (Fortschritt auf der Karte, erneut tippen bricht ab),
+ * danach öffnet sich das Installationsfenster von Android („Aktualisieren“).
+ * Ist im Release keine APK angehängt, öffnet die Karte wie bisher die Release-Seite im Browser.
  */
 @Composable
 private fun UpdateCard(vm: ConverterViewModel) {
     if (BuildConfig.UPDATE_REPO.isEmpty()) return
     val info by de.valutacheck.data.UpdateCheck.info.collectAsState()
     val checking by de.valutacheck.data.UpdateCheck.checking.collectAsState()
+    val install by de.valutacheck.data.UpdateInstaller.state.collectAsState()
     val u = info?.takeIf { it.url.isNotEmpty() }
     val context = androidx.compose.ui.platform.LocalContext.current
+    val inApp = u != null && de.valutacheck.data.UpdateInstaller.isApkUrl(u.url)
+    LaunchedEffect(u?.version, u?.url) {
+        de.valutacheck.data.UpdateInstaller.refresh(context, u?.takeIf { inApp }, BuildConfig.VERSION_NAME)
+    }
+    // Zustand gehört nur zur aktuell angebotenen Version
+    val st = when (val s = install) {
+        is de.valutacheck.data.InstallState.Loading -> s.takeIf { inApp && it.version == u?.version }
+        is de.valutacheck.data.InstallState.Ready -> s.takeIf { inApp && it.version == u?.version }
+        is de.valutacheck.data.InstallState.Failed -> s.takeIf { inApp && it.version == u?.version }
+        else -> null
+    }
+    val vText = u?.let { "v" + it.version.trim().trimStart('v', 'V') } ?: ""
     // Akzentfarbe, bei zu wenig Kontrast zur Karte weiß/fast schwarz
     val accent = AppColors.readableOn(AppColors.GreenLight, AppColors.CardBg)
     // so viel Abstand, als stünde noch eine Karte dazwischen (16 + 56 + 16 dp)
@@ -1194,32 +1209,79 @@ private fun UpdateCard(vm: ConverterViewModel) {
             .clip(RoundedCornerShape(16.dp))
             .background(AppColors.CardBg)
             .clickable {
-                if (u != null) {
-                    runCatching {
+                when {
+                    u == null -> vm.checkUpdateNow()
+                    !inApp -> runCatching {
                         context.startActivity(
                             android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(u.url))
                                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                         )
                     }
-                } else vm.checkUpdateNow()
+                    st is de.valutacheck.data.InstallState.Loading -> de.valutacheck.data.UpdateInstaller.cancel()
+                    st is de.valutacheck.data.InstallState.Ready ->
+                        de.valutacheck.data.UpdateInstaller.install(context, tr(S.UPDATE_ALLOW))
+                    else -> de.valutacheck.data.UpdateInstaller.start(
+                        context, u, BuildConfig.VERSION_CODE.toLong(), tr(S.UPDATE_ALLOW)
+                    )
+                }
             }
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
             when {
+                st is de.valutacheck.data.InstallState.Loading ->
+                    if (st.total > 0) CircularProgressIndicator(
+                        progress = { (st.done.toFloat() / st.total).coerceIn(0f, 1f) },
+                        modifier = Modifier.size(20.dp), color = accent, strokeWidth = 2.dp,
+                        trackColor = AppColors.TextGray.copy(alpha = 0.3f)
+                    ) else CircularProgressIndicator(Modifier.size(20.dp), color = accent, strokeWidth = 2.dp)
+                st is de.valutacheck.data.InstallState.Ready -> Icon(Icons.Filled.CheckCircle, null, tint = accent)
                 checking -> CircularProgressIndicator(Modifier.size(20.dp), color = accent, strokeWidth = 2.dp)
                 u != null -> Icon(Icons.Filled.Download, null, tint = accent)
                 else -> Icon(Icons.Filled.CheckCircle, null, tint = AppColors.GreenLight)
             }
         }
         Spacer(Modifier.width(12.dp))
-        Text(
-            if (u != null) tr(S.UPDATE_TO).replace("%s", "v" + u.version.trim().trimStart('v', 'V'))
-            else tr(S.UP_TO_DATE),
-            color = if (u != null) accent else AppColors.OnRow, fontSize = 17.sp,
-            maxLines = 2, modifier = Modifier.weight(1f)
-        )
+        Column(Modifier.weight(1f)) {
+            when {
+                st is de.valutacheck.data.InstallState.Loading -> {
+                    val pct = if (st.total > 0) (st.done * 100 / st.total).toInt().coerceIn(0, 100) else 0
+                    Text(
+                        tr(S.UPDATE_LOADING).replace("%s", vText).replace("%d", pct.toString()),
+                        color = AppColors.OnRow, fontSize = 17.sp, maxLines = 2
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    if (st.total > 0) androidx.compose.material3.LinearProgressIndicator(
+                        progress = { (st.done.toFloat() / st.total).coerceIn(0f, 1f) },
+                        modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
+                        color = accent, trackColor = AppColors.TextGray.copy(alpha = 0.3f)
+                    ) else androidx.compose.material3.LinearProgressIndicator(
+                        modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
+                        color = accent, trackColor = AppColors.TextGray.copy(alpha = 0.3f)
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    fun mb(b: Long) = String.format(I18n.numberLocale, "%.1f", b / 1_048_576.0)
+                    val size = if (st.total > 0) mb(st.done) + " / " + mb(st.total) + " MB" else mb(st.done) + " MB"
+                    Text(size + " · " + tr(S.UPDATE_CANCEL_HINT), color = AppColors.TextGray, fontSize = 13.sp)
+                }
+                st is de.valutacheck.data.InstallState.Ready -> Text(
+                    tr(S.UPDATE_READY).replace("%s", vText),
+                    color = accent, fontSize = 17.sp, maxLines = 2
+                )
+                u != null -> {
+                    Text(
+                        tr(S.UPDATE_TO).replace("%s", vText),
+                        color = accent, fontSize = 17.sp, maxLines = 2
+                    )
+                    if (inApp) Text(
+                        tr(if (st is de.valutacheck.data.InstallState.Failed) S.UPDATE_FAILED else S.UPDATE_TAP_INSTALL),
+                        color = AppColors.TextGray, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp)
+                    )
+                }
+                else -> Text(tr(S.UP_TO_DATE), color = AppColors.OnRow, fontSize = 17.sp, maxLines = 2)
+            }
+        }
     }
 }
 

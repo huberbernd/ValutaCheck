@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nur GitHub-Version: Update direkt in der App installieren (v2.21).
+     Google Play erlaubt diese Berechtigung nicht, dort aktualisiert der Play Store. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+</manifest>

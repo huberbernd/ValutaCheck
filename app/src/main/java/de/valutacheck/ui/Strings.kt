@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -277,6 +277,12 @@ object I18n {
         "− / + in Schritten von 0,1 %. 0 % = aus.",
         "Update auf %s verfügbar",
         "Neueste Version installiert",
+        "Tippen zum Installieren",
+        "Lädt %s … %d %",
+        "Tippen bricht ab",
+        "%s bereit · Jetzt installieren",
+        "Download fehlgeschlagen · Tippen zum Wiederholen",
+        "Bitte „Dieser Quelle vertrauen“ einschalten und zurückkehren",
     )
 
     private fun en() = arrayOf(
@@ -450,6 +456,12 @@ object I18n {
         "− / + in steps of 0.1 %. 0 % = off.",
         "Update to %s available",
         "Latest version installed",
+        "Tap to install",
+        "Downloading %s … %d %",
+        "Tap to cancel",
+        "%s ready · Install now",
+        "Download failed · Tap to retry",
+        "Please enable “Allow from this source” and come back",
     )
 
     private fun ru() = arrayOf(
@@ -623,6 +635,12 @@ object I18n {
         "− / + с шагом 0,1 %. 0 % = выкл.",
         "Доступно обновление до %s",
         "Установлена последняя версия",
+        "Нажмите, чтобы установить",
+        "Загрузка %s … %d %",
+        "Нажмите для отмены",
+        "%s готово · Установить",
+        "Ошибка загрузки · Нажмите, чтобы повторить",
+        "Включите «Разрешить установку из этого источника» и вернитесь",
     )
 
     private fun be() = arrayOf(
@@ -796,6 +814,12 @@ object I18n {
         "− / + з крокам 0,1 %. 0 % = выкл.",
         "Даступна абнаўленне да %s",
         "Усталявана апошняя версія",
+        "Націсніце, каб усталяваць",
+        "Загрузка %s … %d %",
+        "Націсніце для адмены",
+        "%s гатова · Усталяваць",
+        "Памылка загрузкі · Націсніце, каб паўтарыць",
+        "Уключыце «Дазволіць з гэтай крыніцы» і вярніцеся",
     )
 
     private fun uk() = arrayOf(
@@ -969,6 +993,12 @@ object I18n {
         "− / + з кроком 0,1 %. 0 % = вимк.",
         "Доступне оновлення до %s",
         "Встановлено найновішу версію",
+        "Торкніться, щоб установити",
+        "Завантаження %s … %d %",
+        "Торкніться, щоб скасувати",
+        "%s готово · Установити",
+        "Помилка завантаження · Торкніться, щоб повторити",
+        "Увімкніть «Дозволити з цього джерела» і поверніться",
     )
 
     private fun pl() = arrayOf(
@@ -1142,6 +1172,12 @@ object I18n {
         "− / + co 0,1 %. 0 % = wył.",
         "Dostępna aktualizacja do %s",
         "Zainstalowano najnowszą wersję",
+        "Dotknij, aby zainstalować",
+        "Pobieranie %s … %d %",
+        "Dotknij, aby anulować",
+        "%s gotowa · Zainstaluj teraz",
+        "Pobieranie nie powiodło się · Dotknij, aby ponowić",
+        "Włącz „Zezwalaj z tego źródła” i wróć",
     )
 
     private fun lt() = arrayOf(
@@ -1315,6 +1351,12 @@ object I18n {
         "− / + po 0,1 %. 0 % = išj.",
         "Galimas atnaujinimas į %s",
         "Įdiegta naujausia versija",
+        "Palieskite, kad įdiegtumėte",
+        "Atsisiunčiama %s … %d %",
+        "Palieskite, kad atšauktumėte",
+        "%s paruošta · Įdiegti dabar",
+        "Atsisiųsti nepavyko · Palieskite, kad bandytumėte dar kartą",
+        "Įjunkite „Leisti iš šio šaltinio“ ir grįžkite",
     )
 
     private fun lv() = arrayOf(
@@ -1488,6 +1530,12 @@ object I18n {
         "− / + ar soli 0,1 %. 0 % = izsl.",
         "Pieejams atjauninājums uz %s",
         "Instalēta jaunākā versija",
+        "Pieskarieties, lai instalētu",
+        "Lejupielādē %s … %d %",
+        "Pieskarieties, lai atceltu",
+        "%s gatava · Instalēt tagad",
+        "Lejupielāde neizdevās · Pieskarieties, lai mēģinātu vēlreiz",
+        "Ieslēdziet “Atļaut no šī avota” un atgriezieties",
     )
 
     private fun et() = arrayOf(
@@ -1661,6 +1709,12 @@ object I18n {
         "− / + sammuga 0,1 %. 0 % = väljas.",
         "Saadaval uuendus: %s",
         "Uusim versioon on paigaldatud",
+        "Puuduta installimiseks",
+        "Laadin %s … %d %",
+        "Puuduta tühistamiseks",
+        "%s valmis · Installi kohe",
+        "Allalaadimine ebaõnnestus · Puuduta uuesti proovimiseks",
+        "Lülita sisse „Luba sellest allikast” ja tule tagasi",
     )
 
     private fun fr() = arrayOf(
@@ -1834,6 +1888,12 @@ object I18n {
         "− / + par pas de 0,1 %. 0 % = désactivé.",
         "Mise à jour vers %s disponible",
         "Dernière version installée",
+        "Touchez pour installer",
+        "Téléchargement %s … %d %",
+        "Touchez pour annuler",
+        "%s prête · Installer",
+        "Échec du téléchargement · Touchez pour réessayer",
+        "Activez « Autoriser cette source » puis revenez",
     )
 
     private fun es() = arrayOf(
@@ -2007,6 +2067,12 @@ object I18n {
         "− / + en pasos de 0,1 %. 0 % = desactivada.",
         "Actualización a %s disponible",
         "Última versión instalada",
+        "Toca para instalar",
+        "Descargando %s … %d %",
+        "Toca para cancelar",
+        "%s lista · Instalar ahora",
+        "Error en la descarga · Toca para reintentar",
+        "Activa «Permitir de esta fuente» y vuelve",
     )
 
     private fun it() = arrayOf(
@@ -2180,6 +2246,12 @@ object I18n {
         "− / + a passi di 0,1 %. 0 % = disattivata.",
         "Aggiornamento a %s disponibile",
         "Ultima versione installata",
+        "Tocca per installare",
+        "Download %s … %d %",
+        "Tocca per annullare",
+        "%s pronta · Installa ora",
+        "Download non riuscito · Tocca per riprovare",
+        "Attiva «Consenti da questa origine» e torna indietro",
     )
 
     private fun pt() = arrayOf(
@@ -2353,6 +2425,12 @@ object I18n {
         "− / + em passos de 0,1 %. 0 % = desligada.",
         "Atualização para %s disponível",
         "Versão mais recente instalada",
+        "Toque para instalar",
+        "Baixando %s … %d %",
+        "Toque para cancelar",
+        "%s pronta · Instalar agora",
+        "Falha no download · Toque para tentar de novo",
+        "Ative “Permitir desta fonte” e volte",
     )
 
     private fun nl() = arrayOf(
@@ -2526,6 +2604,12 @@ object I18n {
         "− / + in stappen van 0,1 %. 0 % = uit.",
         "Update naar %s beschikbaar",
         "Nieuwste versie geïnstalleerd",
+        "Tik om te installeren",
+        "%s downloaden … %d %",
+        "Tik om te annuleren",
+        "%s klaar · Nu installeren",
+        "Download mislukt · Tik om opnieuw te proberen",
+        "Zet ‘Toestaan van deze bron’ aan en kom terug",
     )
 
     private fun tr() = arrayOf(
@@ -2699,6 +2783,12 @@ object I18n {
         "− / + 0,1 % adımlarla. %0 = kapalı.",
         "%s güncellemesi mevcut",
         "En son sürüm yüklü",
+        "Yüklemek için dokunun",
+        "%s indiriliyor … %d %",
+        "İptal için dokunun",
+        "%s hazır · Şimdi yükle",
+        "İndirme başarısız · Yeniden denemek için dokunun",
+        "“Bu kaynaktan izin ver” seçeneğini açıp geri dönün",
     )
 
     private fun cs() = arrayOf(
@@ -2872,6 +2962,12 @@ object I18n {
         "− / + po 0,1 %. 0 % = vyp.",
         "K dispozici aktualizace na %s",
         "Nainstalována nejnovější verze",
+        "Klepnutím nainstalujete",
+        "Stahuji %s … %d %",
+        "Klepnutím zrušíte",
+        "%s připravena · Instalovat",
+        "Stahování selhalo · Klepnutím zkusíte znovu",
+        "Zapněte „Povolit z tohoto zdroje“ a vraťte se",
     )
 
     private fun hu() = arrayOf(
@@ -3045,6 +3141,12 @@ object I18n {
         "− / + 0,1 %-os lépésekben. 0 % = ki.",
         "Elérhető frissítés: %s",
         "A legújabb verzió van telepítve",
+        "Koppintson a telepítéshez",
+        "%s letöltése … %d %",
+        "Koppintson a megszakításhoz",
+        "%s kész · Telepítés most",
+        "Sikertelen letöltés · Koppintson az újrapróbáláshoz",
+        "Kapcsolja be az „Engedélyezés ebből a forrásból” opciót, majd térjen vissza",
     )
 
     private fun ro() = arrayOf(
@@ -3218,6 +3320,12 @@ object I18n {
         "− / + în pași de 0,1 %. 0 % = oprit.",
         "Actualizare la %s disponibilă",
         "Cea mai nouă versiune instalată",
+        "Atingeți pentru instalare",
+        "Se descarcă %s … %d %",
+        "Atingeți pentru anulare",
+        "%s gata · Instalați acum",
+        "Descărcare eșuată · Atingeți pentru a reîncerca",
+        "Activați „Permiteți din această sursă” și reveniți",
     )
 
     private fun bg() = arrayOf(
@@ -3391,6 +3499,12 @@ object I18n {
         "− / + през 0,1 %. 0 % = изкл.",
         "Налична е актуализация до %s",
         "Инсталирана е най-новата версия",
+        "Докоснете, за да инсталирате",
+        "Изтегляне на %s … %d %",
+        "Докоснете за отказ",
+        "%s е готова · Инсталиране",
+        "Неуспешно изтегляне · Докоснете за нов опит",
+        "Включете „Разрешаване от този източник“ и се върнете",
     )
 
     private fun el() = arrayOf(
@@ -3564,6 +3678,12 @@ object I18n {
         "− / + ανά 0,1 %. 0 % = ανενεργή.",
         "Διαθέσιμη ενημέρωση σε %s",
         "Εγκατεστημένη η νεότερη έκδοση",
+        "Πατήστε για εγκατάσταση",
+        "Λήψη %s … %d %",
+        "Πατήστε για ακύρωση",
+        "%s έτοιμη · Εγκατάσταση τώρα",
+        "Η λήψη απέτυχε · Πατήστε για νέα προσπάθεια",
+        "Ενεργοποιήστε «Να επιτρέπεται από αυτήν την πηγή» και επιστρέψτε",
     )
 
     private fun sv() = arrayOf(
@@ -3737,6 +3857,12 @@ object I18n {
         "− / + i steg om 0,1 %. 0 % = av.",
         "Uppdatering till %s finns",
         "Senaste versionen installerad",
+        "Tryck för att installera",
+        "Laddar ned %s … %d %",
+        "Tryck för att avbryta",
+        "%s klar · Installera nu",
+        "Nedladdningen misslyckades · Tryck för att försöka igen",
+        "Aktivera ”Tillåt från den här källan” och gå tillbaka",
     )
 
     private fun fi() = arrayOf(
@@ -3910,6 +4036,12 @@ object I18n {
         "− / + 0,1 %:n välein. 0 % = pois.",
         "Päivitys versioon %s saatavilla",
         "Uusin versio asennettu",
+        "Asenna napauttamalla",
+        "Ladataan %s … %d %",
+        "Peruuta napauttamalla",
+        "%s valmis · Asenna nyt",
+        "Lataus epäonnistui · Yritä uudelleen napauttamalla",
+        "Ota käyttöön ”Salli tästä lähteestä” ja palaa takaisin",
     )
 
     private fun kk() = arrayOf(
@@ -4083,6 +4215,12 @@ object I18n {
         "− / + 0,1 % қадаммен. 0 % = өшірулі.",
         "%s нұсқасына жаңарту бар",
         "Соңғы нұсқа орнатылған",
+        "Орнату үшін түртіңіз",
+        "%s жүктелуде … %d %",
+        "Бас тарту үшін түртіңіз",
+        "%s дайын · Қазір орнату",
+        "Жүктеу сәтсіз · Қайталау үшін түртіңіз",
+        "«Осы көзден рұқсат ету» опциясын қосып, қайтып оралыңыз",
     )
 
     private fun ka() = arrayOf(
@@ -4256,6 +4394,12 @@ object I18n {
         "− / + 0,1 %-იანი ნაბიჯით. 0 % = გამორთ.",
         "ხელმისაწვდომია განახლება: %s",
         "დაინსტალირებულია უახლესი ვერსია",
+        "შეეხეთ ინსტალაციისთვის",
+        "იტვირთება %s … %d %",
+        "შეეხეთ გასაუქმებლად",
+        "%s მზადაა · დაინსტალირება",
+        "ჩამოტვირთვა ვერ მოხერხდა · შეეხეთ ხელახლა ცდისთვის",
+        "ჩართეთ „ამ წყაროდან დაშვება“ და დაბრუნდით",
     )
 
     private fun zh() = arrayOf(
@@ -4429,6 +4573,12 @@ object I18n {
         "− / + 每次 0.1 %。0 % = 关闭。",
         "可更新到 %s",
         "已安装最新版本",
+        "点按以安装",
+        "正在下载 %s … %d %",
+        "点按以取消",
+        "%s 已就绪 · 立即安装",
+        "下载失败 · 点按重试",
+        "请开启“允许来自此来源的应用”后返回",
     )
 
     private fun ja() = arrayOf(
@@ -4602,6 +4752,12 @@ object I18n {
         "− / + は 0.1 % ずつ。0 % = オフ。",
         "%s へのアップデートがあります",
         "最新バージョンです",
+        "タップしてインストール",
+        "%s をダウンロード中 … %d %",
+        "タップでキャンセル",
+        "%s 準備完了 · 今すぐインストール",
+        "ダウンロード失敗 · タップして再試行",
+        "「この提供元のアプリを許可」をオンにして戻ってください",
     )
 
     private fun ko() = arrayOf(
@@ -4775,6 +4931,12 @@ object I18n {
         "− / + 0.1 % 단위. 0 % = 끔.",
         "%s 업데이트 가능",
         "최신 버전 설치됨",
+        "탭하여 설치",
+        "%s 다운로드 중 … %d %",
+        "탭하여 취소",
+        "%s 준비됨 · 지금 설치",
+        "다운로드 실패 · 탭하여 다시 시도",
+        "‘이 출처 허용’을 켠 후 돌아오세요",
     )
 
     private fun ar() = arrayOf(
@@ -4948,6 +5110,12 @@ object I18n {
         "− / + بخطوات 0.1 %. 0 % = إيقاف.",
         "يتوفر تحديث إلى %s",
         "تم تثبيت أحدث إصدار",
+        "اضغط للتثبيت",
+        "جارٍ تنزيل %s … %d %",
+        "اضغط للإلغاء",
+        "%s جاهز · ثبّت الآن",
+        "فشل التنزيل · اضغط لإعادة المحاولة",
+        "فعّل «السماح من هذا المصدر» ثم عُد",
     )
 
     private fun he() = arrayOf(
@@ -5121,6 +5289,12 @@ object I18n {
         "− / + בצעדים של 0.1 %. 0 % = כבוי.",
         "עדכון ל־%s זמין",
         "הגרסה העדכנית מותקנת",
+        "הקש להתקנה",
+        "מוריד %s … %d %",
+        "הקש לביטול",
+        "%s מוכנה · התקן עכשיו",
+        "ההורדה נכשלה · הקש לניסיון חוזר",
+        "הפעל את „אישור ממקור זה” וחזור",
     )
 
     private fun hi() = arrayOf(
@@ -5294,6 +5468,12 @@ object I18n {
         "− / + 0.1 % के चरणों में। 0 % = बंद।",
         "%s का अपडेट उपलब्ध है",
         "नवीनतम संस्करण इंस्टॉल है",
+        "इंस्टॉल करने के लिए टैप करें",
+        "%s डाउनलोड हो रहा है … %d %",
+        "रद्द करने के लिए टैप करें",
+        "%s तैयार · अभी इंस्टॉल करें",
+        "डाउनलोड विफल · फिर से कोशिश करने के लिए टैप करें",
+        "“इस स्रोत से अनुमति दें” चालू करें और वापस आएँ",
     )
 
     private fun vi() = arrayOf(
@@ -5467,6 +5647,12 @@ object I18n {
         "− / + mỗi bước 0,1 %. 0 % = tắt.",
         "Có bản cập nhật %s",
         "Đã cài phiên bản mới nhất",
+        "Chạm để cài đặt",
+        "Đang tải %s … %d %",
+        "Chạm để hủy",
+        "%s đã sẵn sàng · Cài ngay",
+        "Tải xuống thất bại · Chạm để thử lại",
+        "Hãy bật “Cho phép từ nguồn này” rồi quay lại",
     )
 
 }
