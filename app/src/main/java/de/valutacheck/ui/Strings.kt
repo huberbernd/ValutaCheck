@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -161,7 +161,7 @@ object I18n {
         "Jetzt aktualisieren",
         "Wird aktualisiert …",
         "Bedienung",
-        "• Zeile antippen: Betrag eingeben\n• Währungscode antippen: Währung wechseln\n• Zeile lange drücken: am ≡ ziehen zum Sortieren\n• Zeile nach links wischen: entfernen (mit Rückgängig)\n• Löschtaste lange drücken: alles löschen\n• %-Taste: Gebühr an/aus",
+        "• Zeile antippen: Betrag eingeben\n• Währungscode antippen: Währung wechseln\n• Zeile lange drücken und ziehen: sortieren\n• Zeile nach links wischen: entfernen (mit Rückgängig)\n• Löschtaste lange drücken: alles löschen\n• %-Taste: Gebühr an/aus",
         "Keine Werbung, kein Tracking. Offline werden die zuletzt geladenen Kurse verwendet.",
         "Richtung tauschen",
         "Tage",
@@ -275,6 +275,8 @@ object I18n {
         "Alle …",
         "Nach",
         "− / + in Schritten von 0,1 %. 0 % = aus.",
+        "Update auf %s verfügbar",
+        "Neueste Version installiert",
     )
 
     private fun en() = arrayOf(
@@ -332,7 +334,7 @@ object I18n {
         "Update now",
         "Updating …",
         "How to use",
-        "• Tap a row: enter amount\n• Tap currency code: change currency\n• Long-press a row: drag ≡ to reorder\n• Swipe a row left: remove (with undo)\n• Long-press delete key: clear all\n• % key: fee on/off",
+        "• Tap a row: enter amount\n• Tap currency code: change currency\n• Long-press a row and drag: reorder\n• Swipe a row left: remove (with undo)\n• Long-press delete key: clear all\n• % key: fee on/off",
         "No ads, no tracking. Offline, the last loaded rates are used.",
         "Swap direction",
         "days",
@@ -446,6 +448,8 @@ object I18n {
         "All …",
         "To",
         "− / + in steps of 0.1 %. 0 % = off.",
+        "Update to %s available",
+        "Latest version installed",
     )
 
     private fun ru() = arrayOf(
@@ -617,6 +621,8 @@ object I18n {
         "Все …",
         "В",
         "− / + с шагом 0,1 %. 0 % = выкл.",
+        "Доступно обновление до %s",
+        "Установлена последняя версия",
     )
 
     private fun be() = arrayOf(
@@ -788,6 +794,8 @@ object I18n {
         "Усе …",
         "У",
         "− / + з крокам 0,1 %. 0 % = выкл.",
+        "Даступна абнаўленне да %s",
+        "Усталявана апошняя версія",
     )
 
     private fun uk() = arrayOf(
@@ -959,6 +967,8 @@ object I18n {
         "Усі …",
         "У",
         "− / + з кроком 0,1 %. 0 % = вимк.",
+        "Доступне оновлення до %s",
+        "Встановлено найновішу версію",
     )
 
     private fun pl() = arrayOf(
@@ -1130,6 +1140,8 @@ object I18n {
         "Wszystkie …",
         "Na",
         "− / + co 0,1 %. 0 % = wył.",
+        "Dostępna aktualizacja do %s",
+        "Zainstalowano najnowszą wersję",
     )
 
     private fun lt() = arrayOf(
@@ -1301,6 +1313,8 @@ object I18n {
         "Visos …",
         "Į",
         "− / + po 0,1 %. 0 % = išj.",
+        "Galimas atnaujinimas į %s",
+        "Įdiegta naujausia versija",
     )
 
     private fun lv() = arrayOf(
@@ -1472,6 +1486,8 @@ object I18n {
         "Visas …",
         "Uz",
         "− / + ar soli 0,1 %. 0 % = izsl.",
+        "Pieejams atjauninājums uz %s",
+        "Instalēta jaunākā versija",
     )
 
     private fun et() = arrayOf(
@@ -1643,6 +1659,8 @@ object I18n {
         "Kõik …",
         "Kuhu",
         "− / + sammuga 0,1 %. 0 % = väljas.",
+        "Saadaval uuendus: %s",
+        "Uusim versioon on paigaldatud",
     )
 
     private fun fr() = arrayOf(
@@ -1814,6 +1832,8 @@ object I18n {
         "Toutes …",
         "Vers",
         "− / + par pas de 0,1 %. 0 % = désactivé.",
+        "Mise à jour vers %s disponible",
+        "Dernière version installée",
     )
 
     private fun es() = arrayOf(
@@ -1985,6 +2005,8 @@ object I18n {
         "Todas …",
         "A",
         "− / + en pasos de 0,1 %. 0 % = desactivada.",
+        "Actualización a %s disponible",
+        "Última versión instalada",
     )
 
     private fun it() = arrayOf(
@@ -2156,6 +2178,8 @@ object I18n {
         "Tutte …",
         "A",
         "− / + a passi di 0,1 %. 0 % = disattivata.",
+        "Aggiornamento a %s disponibile",
+        "Ultima versione installata",
     )
 
     private fun pt() = arrayOf(
@@ -2327,6 +2351,8 @@ object I18n {
         "Todas …",
         "Para",
         "− / + em passos de 0,1 %. 0 % = desligada.",
+        "Atualização para %s disponível",
+        "Versão mais recente instalada",
     )
 
     private fun nl() = arrayOf(
@@ -2498,6 +2524,8 @@ object I18n {
         "Alle …",
         "Naar",
         "− / + in stappen van 0,1 %. 0 % = uit.",
+        "Update naar %s beschikbaar",
+        "Nieuwste versie geïnstalleerd",
     )
 
     private fun tr() = arrayOf(
@@ -2669,6 +2697,8 @@ object I18n {
         "Tümü …",
         "Hedef",
         "− / + 0,1 % adımlarla. %0 = kapalı.",
+        "%s güncellemesi mevcut",
+        "En son sürüm yüklü",
     )
 
     private fun cs() = arrayOf(
@@ -2840,6 +2870,8 @@ object I18n {
         "Všechny …",
         "Na",
         "− / + po 0,1 %. 0 % = vyp.",
+        "K dispozici aktualizace na %s",
+        "Nainstalována nejnovější verze",
     )
 
     private fun hu() = arrayOf(
@@ -3011,6 +3043,8 @@ object I18n {
         "Összes …",
         "Erre",
         "− / + 0,1 %-os lépésekben. 0 % = ki.",
+        "Elérhető frissítés: %s",
+        "A legújabb verzió van telepítve",
     )
 
     private fun ro() = arrayOf(
@@ -3182,6 +3216,8 @@ object I18n {
         "Toate …",
         "În",
         "− / + în pași de 0,1 %. 0 % = oprit.",
+        "Actualizare la %s disponibilă",
+        "Cea mai nouă versiune instalată",
     )
 
     private fun bg() = arrayOf(
@@ -3353,6 +3389,8 @@ object I18n {
         "Всички …",
         "Към",
         "− / + през 0,1 %. 0 % = изкл.",
+        "Налична е актуализация до %s",
+        "Инсталирана е най-новата версия",
     )
 
     private fun el() = arrayOf(
@@ -3524,6 +3562,8 @@ object I18n {
         "Όλα …",
         "Προς",
         "− / + ανά 0,1 %. 0 % = ανενεργή.",
+        "Διαθέσιμη ενημέρωση σε %s",
+        "Εγκατεστημένη η νεότερη έκδοση",
     )
 
     private fun sv() = arrayOf(
@@ -3695,6 +3735,8 @@ object I18n {
         "Alla …",
         "Till",
         "− / + i steg om 0,1 %. 0 % = av.",
+        "Uppdatering till %s finns",
+        "Senaste versionen installerad",
     )
 
     private fun fi() = arrayOf(
@@ -3866,6 +3908,8 @@ object I18n {
         "Kaikki …",
         "Kohde",
         "− / + 0,1 %:n välein. 0 % = pois.",
+        "Päivitys versioon %s saatavilla",
+        "Uusin versio asennettu",
     )
 
     private fun kk() = arrayOf(
@@ -4037,6 +4081,8 @@ object I18n {
         "Барлығы …",
         "Қайда",
         "− / + 0,1 % қадаммен. 0 % = өшірулі.",
+        "%s нұсқасына жаңарту бар",
+        "Соңғы нұсқа орнатылған",
     )
 
     private fun ka() = arrayOf(
@@ -4208,6 +4254,8 @@ object I18n {
         "ყველა …",
         "სად",
         "− / + 0,1 %-იანი ნაბიჯით. 0 % = გამორთ.",
+        "ხელმისაწვდომია განახლება: %s",
+        "დაინსტალირებულია უახლესი ვერსია",
     )
 
     private fun zh() = arrayOf(
@@ -4379,6 +4427,8 @@ object I18n {
         "全部 …",
         "到",
         "− / + 每次 0.1 %。0 % = 关闭。",
+        "可更新到 %s",
+        "已安装最新版本",
     )
 
     private fun ja() = arrayOf(
@@ -4550,6 +4600,8 @@ object I18n {
         "すべて …",
         "変換先",
         "− / + は 0.1 % ずつ。0 % = オフ。",
+        "%s へのアップデートがあります",
+        "最新バージョンです",
     )
 
     private fun ko() = arrayOf(
@@ -4721,6 +4773,8 @@ object I18n {
         "전체 …",
         "대상",
         "− / + 0.1 % 단위. 0 % = 끔.",
+        "%s 업데이트 가능",
+        "최신 버전 설치됨",
     )
 
     private fun ar() = arrayOf(
@@ -4892,6 +4946,8 @@ object I18n {
         "الكل …",
         "إلى",
         "− / + بخطوات 0.1 %. 0 % = إيقاف.",
+        "يتوفر تحديث إلى %s",
+        "تم تثبيت أحدث إصدار",
     )
 
     private fun he() = arrayOf(
@@ -5063,6 +5119,8 @@ object I18n {
         "הכול …",
         "אל",
         "− / + בצעדים של 0.1 %. 0 % = כבוי.",
+        "עדכון ל־%s זמין",
+        "הגרסה העדכנית מותקנת",
     )
 
     private fun hi() = arrayOf(
@@ -5234,6 +5292,8 @@ object I18n {
         "सभी …",
         "में",
         "− / + 0.1 % के चरणों में। 0 % = बंद।",
+        "%s का अपडेट उपलब्ध है",
+        "नवीनतम संस्करण इंस्टॉल है",
     )
 
     private fun vi() = arrayOf(
@@ -5405,6 +5465,8 @@ object I18n {
         "Tất cả …",
         "Sang",
         "− / + mỗi bước 0,1 %. 0 % = tắt.",
+        "Có bản cập nhật %s",
+        "Đã cài phiên bản mới nhất",
     )
 
 }

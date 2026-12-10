@@ -24,6 +24,10 @@ object UpdateCheck {
     private val _info = MutableStateFlow<UpdateInfo?>(null)
     val info: StateFlow<UpdateInfo?> = _info
 
+    /** true, solange gerade nachgesehen wird (Karte zeigt dann einen Ladekreis) */
+    private val _checking = MutableStateFlow(false)
+    val checking: StateFlow<Boolean> = _checking
+
     /** true, wenn [tag] (z. B. "v2.10") neuer ist als [current] (z. B. "2.09") */
     fun isNewer(tag: String, current: String): Boolean {
         fun parts(v: String) = v.trim().trimStart('v', 'V').split('.', '-', '_')
@@ -39,8 +43,18 @@ object UpdateCheck {
     }
 
     /** [repo] im Format "besitzer/name", [current] = eigene versionName */
-    suspend fun check(context: Context, repo: String, current: String) {
+    suspend fun check(context: Context, repo: String, current: String, force: Boolean = false) {
         if (repo.isBlank()) return
+        if (_checking.value) return
+        _checking.value = true
+        try {
+            checkInner(context, repo, current, force)
+        } finally {
+            _checking.value = false
+        }
+    }
+
+    private suspend fun checkInner(context: Context, repo: String, current: String, force: Boolean) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         // zuletzt gefundenes Ergebnis sofort zeigen (auch offline)
         fun fromCache(): UpdateInfo? {
@@ -51,7 +65,8 @@ object UpdateCheck {
         _info.value = fromCache()
 
         val now = System.currentTimeMillis()
-        if (now - prefs.getLong("last", 0L) in 0 until DAY_MS) return
+        // sonst höchstens einmal am Tag; Antippen der Karte („force“) sieht sofort nach
+        if (!force && now - prefs.getLong("last", 0L) in 0 until DAY_MS) return
 
         val fetched = withContext(Dispatchers.IO) {
             runCatching {

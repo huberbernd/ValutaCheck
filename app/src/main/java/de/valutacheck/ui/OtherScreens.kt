@@ -35,6 +35,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -968,7 +969,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                 }
             }
             }
-            UpdateHint()
+            UpdateCard(vm)
             Spacer(Modifier.height(40.dp))
         }
     }
@@ -1171,44 +1172,55 @@ private inline fun <T> catchingOrNull(block: () -> T): T? = try {
     null
 }
 
-/** Pillen-Knopf „Update vom … verfügbar“ unter „Über die App“ (nur GitHub-Version, nur wenn neuer) */
+/**
+ * v2.18: Update-Karte (nur GitHub-Version), immer sichtbar, gleiche Form wie „Hilfe & Über die App“.
+ * Update da: „Update auf v2.19 verfügbar“, antippen öffnet den Download.
+ * Kein Update: „Neueste Version installiert“, antippen sieht sofort nach.
+ */
 @Composable
-private fun UpdateHint() {
+private fun UpdateCard(vm: ConverterViewModel) {
+    if (BuildConfig.UPDATE_REPO.isEmpty()) return
     val info by de.valutacheck.data.UpdateCheck.info.collectAsState()
-    val u = info ?: return
-    if (BuildConfig.UPDATE_REPO.isEmpty() || u.url.isEmpty()) return
+    val checking by de.valutacheck.data.UpdateCheck.checking.collectAsState()
+    val u = info?.takeIf { it.url.isNotEmpty() }
     val context = androidx.compose.ui.platform.LocalContext.current
-    // Akzentfarbe, bei zu wenig Kontrast zum Hintergrund weiß/fast schwarz
-    val fg = AppColors.readableOn(AppColors.GreenLight, AppColors.Bg)
-    Spacer(Modifier.height(60.dp))
-    OutlinedButton(
-        onClick = {
-            runCatching {
-                context.startActivity(
-                    android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(u.url))
-                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
+    // Akzentfarbe, bei zu wenig Kontrast zur Karte weiß/fast schwarz
+    val accent = AppColors.readableOn(AppColors.GreenLight, AppColors.CardBg)
+    // so viel Abstand, als stünde noch eine Karte dazwischen (16 + 56 + 16 dp)
+    Spacer(Modifier.height(88.dp))
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(AppColors.CardBg)
+            .clickable {
+                if (u != null) {
+                    runCatching {
+                        context.startActivity(
+                            android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(u.url))
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    }
+                } else vm.checkUpdateNow()
             }
-        },
-        shape = RoundedCornerShape(50),
-        // dezent: nur dünner Rand und Schrift in der Akzentfarbe, keine Füllung
-        border = androidx.compose.foundation.BorderStroke(1.dp, fg.copy(alpha = 0.55f)),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = fg),
-        contentPadding = PaddingValues(vertical = 10.dp, horizontal = 20.dp),
-        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(Icons.Filled.Download, null, tint = fg, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(8.dp))
+        Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+            when {
+                checking -> CircularProgressIndicator(Modifier.size(20.dp), color = accent, strokeWidth = 2.dp)
+                u != null -> Icon(Icons.Filled.Download, null, tint = accent)
+                else -> Icon(Icons.Filled.CheckCircle, null, tint = AppColors.GreenLight)
+            }
+        }
+        Spacer(Modifier.width(12.dp))
         Text(
-            tr(S.UPDATE_AVAILABLE).replace("%s", displayDate(u.date)),
-            color = fg, fontSize = 14.sp, fontWeight = FontWeight.Medium
+            if (u != null) tr(S.UPDATE_TO).replace("%s", "v" + u.version.trim().trimStart('v', 'V'))
+            else tr(S.UP_TO_DATE),
+            color = if (u != null) accent else AppColors.OnRow, fontSize = 17.sp,
+            maxLines = 2, modifier = Modifier.weight(1f)
         )
     }
-    Text(
-        tr(S.VERSION) + " " + BuildConfig.VERSION_NAME + " · " + tr(S.UPDATE_HINT),
-        color = AppColors.TextGray, fontSize = 12.sp, textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
-    )
 }
 
 /** „2026-12-07“ -> „07.12.2026“ (andere Formate bleiben unverändert) */
@@ -1338,6 +1350,14 @@ private fun RadioRow(selected: Boolean, title: String, subtitle: String, onClick
 
 // ---------------- Kursverlauf ----------------
 
+/** Gemeinsamer Zustand von Chart- und Vergleichsseite eines Währungspaars (bleibt beim Wischen erhalten) */
+class ChartShared {
+    val inverted = mutableStateOf(false)
+    val days = mutableIntStateOf(30)
+    val custom = mutableStateOf<Pair<LocalDate, LocalDate>?>(null)
+    val compareCodes = mutableStateListOf<String>()
+}
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ChartScreen(
@@ -1354,6 +1374,11 @@ fun ChartScreen(
     onBack: () -> Unit,
     /** Anderes Währungspaar gewählt (Titel antippen) */
     onPairChange: (String, String) -> Unit = { _, _ -> },
+    /** v2.18: Vergleich ist eine eigene Seite rechts neben dem Chart (nach links wischen) */
+    compare: Boolean = false,
+    onCompareChange: (Boolean) -> Unit = {},
+    /** Zeitraum, Umkehrung und Vergleichswährungen – gemeinsam für Chart- und Vergleichsseite */
+    shared: ChartShared = remember { ChartShared() },
 ) {
     var showPairSheet by remember { mutableStateOf(false) }
     // Kurs an einem frei gewählten Datum
@@ -1361,17 +1386,16 @@ fun ChartScreen(
     var pickedRate by remember { mutableStateOf<Double?>(null) }
     var pickedLoading by remember { mutableStateOf(false) }
     var showDatePicker by remember { mutableStateOf(false) }
-    var inverted by rememberSaveable { mutableStateOf(false) }
-    var days by rememberSaveable { mutableIntStateOf(30) }
+    var inverted by shared.inverted
+    var days by shared.days
     // Eigener Zeitraum (Von/Bis), darf ganz in der Vergangenheit liegen; null = feste Zeiträume
-    var custom by remember { mutableStateOf<Pair<LocalDate, LocalDate>?>(null) }
+    var custom by shared.custom
     var showRangeDialog by remember { mutableStateOf(false) }
     var points by remember { mutableStateOf<List<Pair<LocalDate, Double>>?>(null) }
     var failed by remember { mutableStateOf(false) }
 
     // Vergleich mehrerer Währungen gegenüber der Zielwährung
-    var compare by rememberSaveable { mutableStateOf(false) }
-    val compareCodes = remember { mutableStateListOf<String>() }
+    val compareCodes = shared.compareCodes
     var compareData by remember { mutableStateOf<Map<String, List<Pair<LocalDate, Double>>>>(emptyMap()) }
     var compareLoading by remember { mutableStateOf(false) }
     var showAddDialog by remember { mutableStateOf(false) }
@@ -1405,6 +1429,10 @@ fun ChartScreen(
         }
     }
 
+    // Beim ersten Öffnen des Vergleichs die Ausgangswährung schon eintragen
+    LaunchedEffect(compare, b, t) {
+        if (compare && compareCodes.isEmpty() && b != t) compareCodes.add(b)
+    }
     val codesKey = compareCodes.toList()
     LaunchedEffect(compare, t, days, custom, codesKey) {
         if (!compare) return@LaunchedEffect
@@ -1491,8 +1519,7 @@ fun ChartScreen(
         topBar = {
             AppTopBar("$b → $t", onBack, onTitleClick = { showPairSheet = true }) {
                 IconButton(onClick = {
-                    compare = !compare
-                    if (compare && compareCodes.isEmpty() && b != t) compareCodes.add(b)
+                    onCompareChange(!compare)
                 }) {
                     Box(
                         Modifier

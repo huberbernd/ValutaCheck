@@ -140,6 +140,19 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Update-Karte angetippt, ohne dass ein Update bekannt ist: sofort bei GitHub nachsehen */
+    fun checkUpdateNow() {
+        if (de.valutacheck.BuildConfig.UPDATE_REPO.isEmpty()) return
+        viewModelScope.launch {
+            runCatching {
+                de.valutacheck.data.UpdateCheck.check(
+                    getApplication(), de.valutacheck.BuildConfig.UPDATE_REPO,
+                    de.valutacheck.BuildConfig.VERSION_NAME, force = true
+                )
+            }
+        }
+    }
+
     /** WLAN bzw. Verbindung ohne Datenvolumen-Begrenzung */
     private var prefetchJob: kotlinx.coroutines.Job? = null
 
