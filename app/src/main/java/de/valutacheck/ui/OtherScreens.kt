@@ -1758,18 +1758,12 @@ fun ChartScreen(
         containerColor = AppColors.Bg,
         topBar = {
             AppTopBar("$b → $t", onBack, onTitleClick = { showPairSheet = true }) {
-                // v2.35: Reihenfolge von rechts: Vergleich ganz rechts, links daneben Teilen/Speichern,
+                // v2.36: Teilen/Speichern ganz rechts, links daneben Vergleich,
                 // nur im normalen Chart weiter links das Wechsel-Symbol
                 if (!compare) {
                     IconButton(onClick = { inverted = !inverted }) {
                         Icon(Icons.Filled.SwapHoriz, tr(S.SWAP))
                     }
-                }
-                IconButton(
-                    onClick = { showExport = true },
-                    enabled = if (compare) compareData.isNotEmpty() else (points?.size ?: 0) >= 2
-                ) {
-                    Icon(Icons.Filled.Share, tr(S.EXPORT_TITLE))
                 }
                 IconButton(onClick = {
                     onCompareChange(!compare)
@@ -1785,6 +1779,12 @@ fun ChartScreen(
                             tint = if (compare) AppColors.GreenLight else AppColors.OnBg
                         )
                     }
+                }
+                IconButton(
+                    onClick = { showExport = true },
+                    enabled = if (compare) compareData.isNotEmpty() else (points?.size ?: 0) >= 2
+                ) {
+                    Icon(Icons.Filled.Share, tr(S.EXPORT_TITLE))
                 }
             }
         }
