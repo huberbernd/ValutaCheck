@@ -298,7 +298,7 @@ fun MainScreen(
                         }
                     }
                     // v2.37: Papierkorb unter der Liste (liegt hinter den Zeilen, die gezogene Zeile bleibt sichtbar)
-                    AnimatedVisibility(
+                    androidx.compose.animation.AnimatedVisibility(
                         visible = trashShown,
                         modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp),
                         enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.6f),
