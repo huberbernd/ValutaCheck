@@ -214,6 +214,7 @@ object Widgets {
                 .let { if (it.size == 4) it else de.valutacheck.ui.DEFAULT_QUICK }
             val accent = accentColor(prefs)
             val textCol = textColor(prefs)
+            val showIcons = prefs.getBoolean("widgetIcons", true)
             val snap = RatesRepository(ctx).loadCached()
             val rates = snap?.rates
 
@@ -254,7 +255,9 @@ object Widgets {
                         continue
                     }
                     v.setViewVisibility(rowIds[i], android.view.View.VISIBLE)
-                    v.setImageViewBitmap(iconIds[i], icon(code))
+                    // v2.55: Icons lassen sich in Theme bearbeiten ausblenden
+                    v.setViewVisibility(iconIds[i], if (showIcons) android.view.View.VISIBLE else android.view.View.GONE)
+                    if (showIcons) v.setImageViewBitmap(iconIds[i], icon(code))
                     v.setTextViewText(codeIds[i], code)
                     v.setTextColor(codeIds[i], textCol)
                     v.setTextViewText(valueIds[i], convert(amount, selected[active], code))
@@ -333,6 +336,19 @@ object Widgets {
     private fun textColor(prefs: android.content.SharedPreferences): Int {
         if (ownAccentOn(prefs)) AppColors.parseHex(prefs.getString("widgetText", "") ?: "")?.let { return it.toArgbInt() }
         return 0xFFFFFFFF.toInt()
+    }
+
+    /** v2.55: Standard-Akzentfarbe der Widgets beim Einschalten/Zurücksetzen (Blau) */
+    const val DEFAULT_WIDGET_ACCENT = "#0083BD"
+
+    /** v2.55: „Theme zurücksetzen“ – Widget-Farben und Icons auf Standard */
+    fun resetPrefs(prefs: android.content.SharedPreferences) {
+        prefs.edit()
+            .putBoolean("widgetAccentOn", false)
+            .putString("widgetAccent", DEFAULT_WIDGET_ACCENT)
+            .putString("widgetText", "#FFFFFF")
+            .putBoolean("widgetIcons", true)
+            .apply()
     }
 
     /** v2.53: Schalter „Eigene Widget-Farben“; ohne gespeicherten Schalter gilt: an, falls in v2.52 schon eine Farbe gewählt war */
