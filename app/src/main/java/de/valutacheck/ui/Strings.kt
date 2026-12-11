@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -155,7 +155,7 @@ object I18n {
         "Die vier runden Buttons oben übernehmen ihren Wert in die aktive Währung. Antippen zum Ändern.",
         "Datenstand",
         "Quelle",
-        "Kursdatum",
+        "Währungen vom",
         "Abgerufen",
         "Währungen",
         "Jetzt aktualisieren",
@@ -289,6 +289,7 @@ object I18n {
         "vor %d Min.",
         "vor %d Std.",
         "vor %d Tg.",
+        "Livekurse",
     )
 
     private fun en() = arrayOf(
@@ -340,7 +341,7 @@ object I18n {
         "The four round buttons at the top put their value into the active currency. Tap to change.",
         "Data status",
         "Source",
-        "Rate date",
+        "Currencies as of",
         "Fetched",
         "Currencies",
         "Update now",
@@ -474,6 +475,7 @@ object I18n {
         "%d min ago",
         "%d h ago",
         "%d d ago",
+        "Live rates",
     )
 
     private fun ru() = arrayOf(
@@ -525,7 +527,7 @@ object I18n {
         "Четыре круглые кнопки вверху вводят своё значение в активную валюту. Нажмите, чтобы изменить.",
         "Данные",
         "Источник",
-        "Дата курса",
+        "Валюты на",
         "Получено",
         "Валют",
         "Обновить сейчас",
@@ -659,6 +661,7 @@ object I18n {
         "%d мин. назад",
         "%d ч назад",
         "%d дн. назад",
+        "Онлайн-курсы",
     )
 
     private fun be() = arrayOf(
@@ -710,7 +713,7 @@ object I18n {
         "Чатыры круглыя кнопкі ўверсе ўводзяць сваё значэнне ў актыўную валюту. Націсніце, каб змяніць.",
         "Даныя",
         "Крыніца",
-        "Дата курсу",
+        "Валюты на",
         "Атрымана",
         "Валют",
         "Абнавіць зараз",
@@ -844,6 +847,7 @@ object I18n {
         "%d хв таму",
         "%d гадз таму",
         "%d дз таму",
+        "Анлайн-курсы",
     )
 
     private fun uk() = arrayOf(
@@ -895,7 +899,7 @@ object I18n {
         "Чотири круглі кнопки вгорі вводять своє значення в активну валюту. Натисніть, щоб змінити.",
         "Дані",
         "Джерело",
-        "Дата курсу",
+        "Валюти на",
         "Отримано",
         "Валют",
         "Оновити зараз",
@@ -1029,6 +1033,7 @@ object I18n {
         "%d хв тому",
         "%d год тому",
         "%d дн. тому",
+        "Онлайн-курси",
     )
 
     private fun pl() = arrayOf(
@@ -1080,7 +1085,7 @@ object I18n {
         "Cztery okrągłe przyciski u góry wpisują swoją wartość do aktywnej waluty. Dotknij, aby zmienić.",
         "Stan danych",
         "Źródło",
-        "Data kursu",
+        "Waluty z dnia",
         "Pobrano",
         "Waluty",
         "Aktualizuj teraz",
@@ -1214,6 +1219,7 @@ object I18n {
         "%d min temu",
         "%d godz. temu",
         "%d dni temu",
+        "Kursy na żywo",
     )
 
     private fun lt() = arrayOf(
@@ -1265,7 +1271,7 @@ object I18n {
         "Keturi apvalūs mygtukai viršuje įrašo savo reikšmę į aktyvią valiutą. Palieskite, kad pakeistumėte.",
         "Duomenys",
         "Šaltinis",
-        "Kurso data",
+        "Valiutos (data)",
         "Gauta",
         "Valiutos",
         "Atnaujinti dabar",
@@ -1399,6 +1405,7 @@ object I18n {
         "prieš %d min.",
         "prieš %d val.",
         "prieš %d d.",
+        "Kursai realiu laiku",
     )
 
     private fun lv() = arrayOf(
@@ -1450,7 +1457,7 @@ object I18n {
         "Četras apaļās pogas augšā ievada savu vērtību aktīvajā valūtā. Pieskarieties, lai mainītu.",
         "Datu stāvoklis",
         "Avots",
-        "Kursa datums",
+        "Valūtas uz",
         "Iegūts",
         "Valūtas",
         "Atjaunināt tagad",
@@ -1584,6 +1591,7 @@ object I18n {
         "pirms %d min.",
         "pirms %d st.",
         "pirms %d d.",
+        "Tiešsaistes kursi",
     )
 
     private fun et() = arrayOf(
@@ -1635,7 +1643,7 @@ object I18n {
         "Neli ümmargust nuppu üleval sisestavad oma väärtuse aktiivsesse valuutasse. Puuduta muutmiseks.",
         "Andmete seis",
         "Allikas",
-        "Kursi kuupäev",
+        "Valuutad seisuga",
         "Laaditud",
         "Valuutad",
         "Uuenda kohe",
@@ -1769,6 +1777,7 @@ object I18n {
         "%d min tagasi",
         "%d h tagasi",
         "%d p tagasi",
+        "Reaalajas kursid",
     )
 
     private fun fr() = arrayOf(
@@ -1820,7 +1829,7 @@ object I18n {
         "Les quatre boutons ronds en haut insèrent leur valeur dans la devise active. Appuyez pour modifier.",
         "Données",
         "Source",
-        "Date du taux",
+        "Devises du",
         "Récupéré",
         "Devises",
         "Actualiser maintenant",
@@ -1954,6 +1963,7 @@ object I18n {
         "il y a %d min",
         "il y a %d h",
         "il y a %d j",
+        "Cours en direct",
     )
 
     private fun es() = arrayOf(
@@ -2005,7 +2015,7 @@ object I18n {
         "Los cuatro botones redondos de arriba pasan su valor a la moneda activa. Toca para cambiar.",
         "Datos",
         "Fuente",
-        "Fecha del tipo",
+        "Monedas del",
         "Obtenido",
         "Monedas",
         "Actualizar ahora",
@@ -2139,6 +2149,7 @@ object I18n {
         "hace %d min",
         "hace %d h",
         "hace %d d",
+        "Tipos en vivo",
     )
 
     private fun it() = arrayOf(
@@ -2190,7 +2201,7 @@ object I18n {
         "I quattro pulsanti rotondi in alto inseriscono il loro valore nella valuta attiva. Tocca per modificare.",
         "Stato dei dati",
         "Fonte",
-        "Data del cambio",
+        "Valute del",
         "Scaricato",
         "Valute",
         "Aggiorna ora",
@@ -2324,6 +2335,7 @@ object I18n {
         "%d min fa",
         "%d h fa",
         "%d g fa",
+        "Cambi in tempo reale",
     )
 
     private fun pt() = arrayOf(
@@ -2375,7 +2387,7 @@ object I18n {
         "Os quatro botões redondos no topo colocam o seu valor na moeda ativa. Toque para alterar.",
         "Estado dos dados",
         "Fonte",
-        "Data da taxa",
+        "Moedas de",
         "Obtido",
         "Moedas",
         "Atualizar agora",
@@ -2509,6 +2521,7 @@ object I18n {
         "há %d min",
         "há %d h",
         "há %d d",
+        "Cotações ao vivo",
     )
 
     private fun nl() = arrayOf(
@@ -2560,7 +2573,7 @@ object I18n {
         "De vier ronde knoppen bovenaan zetten hun waarde in de actieve valuta. Tik om te wijzigen.",
         "Gegevens",
         "Bron",
-        "Koersdatum",
+        "Valuta van",
         "Opgehaald",
         "Valuta's",
         "Nu bijwerken",
@@ -2694,6 +2707,7 @@ object I18n {
         "%d min geleden",
         "%d u geleden",
         "%d d geleden",
+        "Livekoersen",
     )
 
     private fun tr() = arrayOf(
@@ -2745,7 +2759,7 @@ object I18n {
         "Üstteki dört yuvarlak düğme değerini etkin para birimine girer. Değiştirmek için dokunun.",
         "Veri durumu",
         "Kaynak",
-        "Kur tarihi",
+        "Para birimleri tarihi",
         "Alındı",
         "Para birimleri",
         "Şimdi güncelle",
@@ -2879,6 +2893,7 @@ object I18n {
         "%d dk önce",
         "%d sa önce",
         "%d g önce",
+        "Canlı kurlar",
     )
 
     private fun cs() = arrayOf(
@@ -2930,7 +2945,7 @@ object I18n {
         "Čtyři kulatá tlačítka nahoře vloží svou hodnotu do aktivní měny. Klepnutím změníte.",
         "Stav dat",
         "Zdroj",
-        "Datum kurzu",
+        "Měny k",
         "Staženo",
         "Měny",
         "Aktualizovat nyní",
@@ -3064,6 +3079,7 @@ object I18n {
         "před %d min",
         "před %d h",
         "před %d d",
+        "Živé kurzy",
     )
 
     private fun hu() = arrayOf(
@@ -3115,7 +3131,7 @@ object I18n {
         "A fenti négy kerek gomb az értékét az aktív pénznembe írja. Koppints a módosításhoz.",
         "Adatok",
         "Forrás",
-        "Árfolyam dátuma",
+        "Pénznemek dátuma",
         "Lekérve",
         "Pénznemek",
         "Frissítés most",
@@ -3249,6 +3265,7 @@ object I18n {
         "%d perce",
         "%d órája",
         "%d napja",
+        "Élő árfolyamok",
     )
 
     private fun ro() = arrayOf(
@@ -3300,7 +3317,7 @@ object I18n {
         "Cele patru butoane rotunde de sus introduc valoarea lor în moneda activă. Atinge pentru a modifica.",
         "Starea datelor",
         "Sursă",
-        "Data cursului",
+        "Monede din",
         "Preluat",
         "Monede",
         "Actualizează acum",
@@ -3434,6 +3451,7 @@ object I18n {
         "acum %d min",
         "acum %d h",
         "acum %d z",
+        "Cursuri live",
     )
 
     private fun bg() = arrayOf(
@@ -3485,7 +3503,7 @@ object I18n {
         "Четирите кръгли бутона горе въвеждат стойността си в активната валута. Докоснете за промяна.",
         "Данни",
         "Източник",
-        "Дата на курса",
+        "Валути към",
         "Изтеглено",
         "Валути",
         "Обнови сега",
@@ -3619,6 +3637,7 @@ object I18n {
         "преди %d мин",
         "преди %d ч",
         "преди %d дни",
+        "Курсове на живо",
     )
 
     private fun el() = arrayOf(
@@ -3670,7 +3689,7 @@ object I18n {
         "Τα τέσσερα στρογγυλά κουμπιά επάνω βάζουν την τιμή τους στο ενεργό νόμισμα. Πατήστε για αλλαγή.",
         "Δεδομένα",
         "Πηγή",
-        "Ημερομηνία ισοτιμίας",
+        "Νομίσματα στις",
         "Λήψη",
         "Νομίσματα",
         "Ενημέρωση τώρα",
@@ -3804,6 +3823,7 @@ object I18n {
         "πριν %d λ.",
         "πριν %d ώ.",
         "πριν %d ημ.",
+        "Ζωντανές τιμές",
     )
 
     private fun sv() = arrayOf(
@@ -3855,7 +3875,7 @@ object I18n {
         "De fyra runda knapparna överst för in sitt värde i den aktiva valutan. Tryck för att ändra.",
         "Datastatus",
         "Källa",
-        "Kursdatum",
+        "Valutor från",
         "Hämtad",
         "Valutor",
         "Uppdatera nu",
@@ -3989,6 +4009,7 @@ object I18n {
         "för %d min sedan",
         "för %d tim sedan",
         "för %d d sedan",
+        "Livekurser",
     )
 
     private fun fi() = arrayOf(
@@ -4040,7 +4061,7 @@ object I18n {
         "Neljä pyöreää painiketta ylhäällä syöttävät arvonsa aktiiviseen valuuttaan. Muuta napauttamalla.",
         "Tietojen tila",
         "Lähde",
-        "Kurssin päivä",
+        "Valuutat päivältä",
         "Haettu",
         "Valuutat",
         "Päivitä nyt",
@@ -4174,6 +4195,7 @@ object I18n {
         "%d min sitten",
         "%d t sitten",
         "%d pv sitten",
+        "Reaaliaikaiset kurssit",
     )
 
     private fun kk() = arrayOf(
@@ -4225,7 +4247,7 @@ object I18n {
         "Жоғарғы төрт дөңгелек түйме мәнін белсенді валютаға енгізеді. Өзгерту үшін басыңыз.",
         "Деректер",
         "Дереккөз",
-        "Бағам күні",
+        "Валюталар күні",
         "Алынды",
         "Валюталар",
         "Қазір жаңарту",
@@ -4359,6 +4381,7 @@ object I18n {
         "%d мин бұрын",
         "%d сағ бұрын",
         "%d күн бұрын",
+        "Тікелей бағамдар",
     )
 
     private fun ka() = arrayOf(
@@ -4410,7 +4433,7 @@ object I18n {
         "ზედა ოთხი მრგვალი ღილაკი თავის მნიშვნელობას აქტიურ ვალუტაში წერს. შესაცვლელად შეეხეთ.",
         "მონაცემები",
         "წყარო",
-        "კურსის თარიღი",
+        "ვალუტები თარიღით",
         "მიღებულია",
         "ვალუტები",
         "ახლავე განახლება",
@@ -4544,6 +4567,7 @@ object I18n {
         "%d წთ წინ",
         "%d სთ წინ",
         "%d დღის წინ",
+        "ცოცხალი კურსები",
     )
 
     private fun zh() = arrayOf(
@@ -4595,7 +4619,7 @@ object I18n {
         "顶部四个圆形按钮会将其数值输入到当前货币。点按可修改。",
         "数据状态",
         "来源",
-        "汇率日期",
+        "货币汇率日期",
         "获取时间",
         "货币数量",
         "立即更新",
@@ -4729,6 +4753,7 @@ object I18n {
         "%d 分钟前",
         "%d 小时前",
         "%d 天前",
+        "实时汇率",
     )
 
     private fun ja() = arrayOf(
@@ -4780,7 +4805,7 @@ object I18n {
         "上部の4つの丸いボタンは、その値を選択中の通貨に入力します。タップして変更。",
         "データの状態",
         "取得元",
-        "レートの日付",
+        "通貨の基準日",
         "取得日時",
         "通貨数",
         "今すぐ更新",
@@ -4914,6 +4939,7 @@ object I18n {
         "%d分前",
         "%d時間前",
         "%d日前",
+        "リアルタイム",
     )
 
     private fun ko() = arrayOf(
@@ -4965,7 +4991,7 @@ object I18n {
         "상단의 둥근 버튼 4개는 값을 활성 통화에 입력합니다. 눌러서 변경하세요.",
         "데이터 상태",
         "출처",
-        "환율 날짜",
+        "통화 기준일",
         "가져온 시간",
         "통화 수",
         "지금 업데이트",
@@ -5099,6 +5125,7 @@ object I18n {
         "%d분 전",
         "%d시간 전",
         "%d일 전",
+        "실시간 환율",
     )
 
     private fun ar() = arrayOf(
@@ -5150,7 +5177,7 @@ object I18n {
         "الأزرار الدائرية الأربعة في الأعلى تُدخل قيمتها في العملة النشطة. المس للتغيير.",
         "حالة البيانات",
         "المصدر",
-        "تاريخ السعر",
+        "العملات بتاريخ",
         "وقت الجلب",
         "العملات",
         "تحديث الآن",
@@ -5284,6 +5311,7 @@ object I18n {
         "قبل %d د",
         "قبل %d س",
         "قبل %d يوم",
+        "أسعار مباشرة",
     )
 
     private fun he() = arrayOf(
@@ -5335,7 +5363,7 @@ object I18n {
         "ארבעת הכפתורים העגולים למעלה מזינים את ערכם למטבע הפעיל. הקש כדי לשנות.",
         "מצב הנתונים",
         "מקור",
-        "תאריך השער",
+        "מטבעות מתאריך",
         "התקבל",
         "מטבעות",
         "עדכן עכשיו",
@@ -5469,6 +5497,7 @@ object I18n {
         "לפני %d דק'",
         "לפני %d שע'",
         "לפני %d ימים",
+        "שערים חיים",
     )
 
     private fun hi() = arrayOf(
@@ -5520,7 +5549,7 @@ object I18n {
         "ऊपर के चार गोल बटन अपना मान सक्रिय मुद्रा में डालते हैं। बदलने के लिए टैप करें।",
         "डेटा स्थिति",
         "स्रोत",
-        "दर की तारीख",
+        "मुद्राएँ तिथि",
         "प्राप्त",
         "मुद्राएँ",
         "अभी अपडेट करें",
@@ -5654,6 +5683,7 @@ object I18n {
         "%d मिनट पहले",
         "%d घंटे पहले",
         "%d दिन पहले",
+        "लाइव दरें",
     )
 
     private fun vi() = arrayOf(
@@ -5705,7 +5735,7 @@ object I18n {
         "Bốn nút tròn phía trên nhập giá trị của chúng vào tiền tệ đang chọn. Chạm để thay đổi.",
         "Trạng thái dữ liệu",
         "Nguồn",
-        "Ngày tỷ giá",
+        "Tiền tệ ngày",
         "Đã lấy",
         "Tiền tệ",
         "Cập nhật ngay",
@@ -5839,6 +5869,7 @@ object I18n {
         "%d phút trước",
         "%d giờ trước",
         "%d ngày trước",
+        "Giá trực tiếp",
     )
 
 }

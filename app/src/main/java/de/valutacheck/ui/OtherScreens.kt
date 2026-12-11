@@ -648,8 +648,13 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                         if (snap == null) {
                             Text(tr(S.NO_RATES), color = AppColors.TextGray)
                         } else {
-                            InfoLine(tr(S.SOURCE), friendlySource(snap.sourceLabel))
+                            // v2.29: Quelle nur Notenbank/Markt, Krypto als eigene Zeile (mit Pflicht-Namensnennung)
+                            val (fiatSource, cryptoSource) = splitSource(snap.sourceLabel)
+                            InfoLine(tr(S.SOURCE), friendlySource(fiatSource))
                             InfoLine(tr(S.RATE_DATE), displayDate(snap.dataDate))
+                            if (cryptoSource != null) {
+                                InfoLine(tr(S.CRYPTO), tr(S.LIVE_RATES) + " · " + cryptoSource)
+                            }
                             InfoLine(
                                 tr(S.FETCHED),
                                 SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.ROOT).format(Date(snap.fetchedAt))
@@ -1361,6 +1366,16 @@ private fun displayDate(raw: String): String {
 }
 
 /** Interne Quellnamen für Nutzer lesbar machen (Anzeige im Bereich „Datenstand“) */
+/** Trennt „EZB · Powered by CoinGecko (Cache)“ in („EZB (Cache)“, „Powered by CoinGecko“) */
+private fun splitSource(label: String): Pair<String, String?> {
+    val idx = label.lastIndexOf(" · ")
+    if (idx < 0) return label to null
+    val tail = label.substring(idx + 3)
+    val crypto = listOf(de.valutacheck.data.RatesRepository.COINGECKO_LABEL, "Binance")
+        .firstOrNull { tail.startsWith(it) } ?: return label to null
+    return (label.substring(0, idx) + tail.removePrefix(crypto)) to crypto
+}
+
 private fun friendlySource(label: String): String =
     label.replace("fawazahmed0 currency-api", tr(S.MARKET))
         .replace("open.er-api.com", tr(S.MARKET))
