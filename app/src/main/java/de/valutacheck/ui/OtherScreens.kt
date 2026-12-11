@@ -1101,9 +1101,11 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
 private fun WidgetTextColorSection() {
     val context = androidx.compose.ui.platform.LocalContext.current
     val prefs = remember { context.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE) }
-    var accentHex by remember { mutableStateOf(prefs.getString("widgetAccent", "") ?: "") }
-    var textHex by remember { mutableStateOf(prefs.getString("widgetText", "") ?: "") }
-    var on by remember { mutableStateOf(de.valutacheck.widget.Widgets.ownAccentOn(prefs)) }
+    // v2.55: nach „Theme zurücksetzen“ (widgetResetVersion) die Werte neu aus den Prefs lesen
+    val rv = AppColors.widgetResetVersion
+    var accentHex by remember(rv) { mutableStateOf(prefs.getString("widgetAccent", "") ?: "") }
+    var textHex by remember(rv) { mutableStateOf(prefs.getString("widgetText", "") ?: "") }
+    var on by remember(rv) { mutableStateOf(de.valutacheck.widget.Widgets.ownAccentOn(prefs)) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     fun refresh() {
         scope.launch(kotlinx.coroutines.Dispatchers.Default) { de.valutacheck.widget.Widgets.render(context.applicationContext) }
@@ -1126,8 +1128,8 @@ private fun WidgetTextColorSection() {
             onCheckedChange = { v ->
                 on = v
                 val e = prefs.edit().putBoolean("widgetAccentOn", v)
-                // erstes Einschalten: mit App-Akzentfarbe und weißem Text beginnen
-                if (v && ownAccent == null) { accentHex = AppColors.GreenLight.toHex(); e.putString("widgetAccent", accentHex) }
+                // erstes Einschalten: Standard Blau als Akzent und weißer Text (v2.55)
+                if (v && ownAccent == null) { accentHex = de.valutacheck.widget.Widgets.DEFAULT_WIDGET_ACCENT; e.putString("widgetAccent", accentHex) }
                 if (v && ownText == null) { textHex = "#FFFFFF"; e.putString("widgetText", textHex) }
                 e.apply()
                 refresh()
@@ -1166,6 +1168,21 @@ private fun WidgetTextColorSection() {
         HexColorRow(tr(S.WIDGET_TEXT_COLOR), textHex, ownText ?: Color.White) { storeText(clean(it)) }
         HexColorRow(tr(S.WIDGET_ACCENT_COLOR), accentHex, ownAccent ?: AppColors.GreenLight) { storeAccent(clean(it)) }
     }
+    // v2.55: Flaggen/Krypto-Symbole in den Widgets an/aus (gilt immer, Standard an)
+    var icons by remember(rv) { mutableStateOf(prefs.getBoolean("widgetIcons", true)) }
+    Spacer(Modifier.height(22.dp))
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(tr(S.WIDGET_ICONS), color = AppColors.GreenLight, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        Switch(
+            checked = icons,
+            onCheckedChange = { v -> icons = v; prefs.edit().putBoolean("widgetIcons", v).apply(); refresh() },
+            modifier = Modifier.semantics { contentDescription = tr(S.WIDGET_ICONS) }
+        )
+    }
+    Text(
+        tr(S.WIDGET_ICONS_HINT),
+        color = AppColors.readableOn(AppColors.TextGray, AppColors.CardBg, AppColors.CardHint), fontSize = 13.sp
+    )
 }
 
 @Composable

@@ -122,6 +122,8 @@ object AppColors {
      * Wird in App() vor dem Zeichnen des Bildschirms gesetzt.
      */
     var fixedBg: Boolean = false
+    /** v2.55: wird bei „Theme zurücksetzen“ erhöht, damit die Widget-Farben-Einstellung neu liest */
+    var widgetResetVersion by mutableIntStateOf(0)
     /** v2.47: Schriftgröße relativ zur Voreinstellung (1 = 85 %), auch für die Währungsauswahl */
     var textFactor: Float = 1f
 

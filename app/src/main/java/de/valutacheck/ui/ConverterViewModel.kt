@@ -637,6 +637,10 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
 
     fun resetLayout() {
         resetHex()
+        // v2.55: auch die Widget-Farben und Icons zurücksetzen
+        de.valutacheck.widget.Widgets.resetPrefs(prefs)
+        AppColors.widgetResetVersion++
+        updateWidgets()
         set { it.copy(header = DEFAULT_HEADER, headerAlpha = DEFAULT_HEADER_ALPHA, quickAlpha = DEFAULT_QUICK_ALPHA, textScale = DEFAULT_TEXT_SCALE) }
     }
 
