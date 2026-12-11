@@ -82,6 +82,7 @@ object Widgets {
     private const val INTERVAL = 30 * 60 * 1000L
     /** Spätestens nach dieser Zeit wird der Broadcast beendet (Android erlaubt im Hintergrund nicht beliebig lange) */
     private const val MAX_REFRESH_MS = 25_000L
+    private const val MIN_SPIN_MS = 1_000L
     @Volatile private var running = false
 
     private fun ids(ctx: Context, cls: Class<*>): IntArray =
@@ -150,11 +151,16 @@ object Widgets {
         // Den Broadcast genau einmal beenden: wenn das Laden fertig ist oder spätestens nach MAX_REFRESH_MS.
         // (Blockierende Netzwerkaufrufe lassen sich nicht zuverlässig abbrechen, daher eine feste Obergrenze.)
         val finished = java.util.concurrent.atomic.AtomicBoolean(false)
+        val startedAt = android.os.SystemClock.uptimeMillis()
         fun finishOnce() {
             if (finished.compareAndSet(false, true)) {
-                running = false
-                render(ctx)
-                pending?.finish()
+                // v2.28: der Pfeil dreht sich mindestens MIN_SPIN_MS, damit das Tippen sichtbar ist
+                val wait = (MIN_SPIN_MS - (android.os.SystemClock.uptimeMillis() - startedAt)).coerceAtLeast(0L)
+                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                    running = false
+                    render(ctx)
+                    pending?.finish()
+                }, wait)
             }
         }
         android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ finishOnce() }, MAX_REFRESH_MS)
@@ -170,6 +176,15 @@ object Widgets {
             } finally {
                 finishOnce()
             }
+        }
+    }
+
+    /** v2.28: beim Laden statt des Pfeils den drehenden Pfeil (ProgressBar) zeigen */
+    private fun spinner(v: RemoteViews, loading: Boolean, accent: Int) {
+        v.setViewVisibility(R.id.refresh, if (loading) android.view.View.INVISIBLE else android.view.View.VISIBLE)
+        v.setViewVisibility(R.id.refresh_spin, if (loading) android.view.View.VISIBLE else android.view.View.GONE)
+        if (loading && android.os.Build.VERSION.SDK_INT >= 31) {
+            v.setColorStateList(R.id.refresh_spin, "setIndeterminateTintList", android.content.res.ColorStateList.valueOf(accent))
         }
     }
 
@@ -244,6 +259,7 @@ object Widgets {
                 v.setOnClickPendingIntent(R.id.root, openAppIntent(ctx))
                 v.setOnClickPendingIntent(R.id.refresh, refreshIntent(ctx))
                 v.setInt(R.id.refresh, "setColorFilter", accent)
+                spinner(v, loading, accent)
             }
 
             // Liste: 2–5 Zeilen je nach Höhe
@@ -277,6 +293,7 @@ object Widgets {
                 v.setOnClickPendingIntent(R.id.root, openAppIntent(ctx))
                 v.setOnClickPendingIntent(R.id.refresh, refreshIntent(ctx))
                 v.setInt(R.id.refresh, "setColorFilter", accent)
+                spinner(v, loading, accent)
                 manager.updateAppWidget(id, v)
             }
 
@@ -291,6 +308,7 @@ object Widgets {
                 v.setOnClickPendingIntent(R.id.root, openAppIntent(ctx))
                 v.setOnClickPendingIntent(R.id.refresh, refreshIntent(ctx))
                 v.setInt(R.id.refresh, "setColorFilter", accent)
+                spinner(v, loading, accent)
                 manager.updateAppWidget(id, v)
             }
         } catch (_: Exception) {

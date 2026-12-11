@@ -263,13 +263,27 @@
             android:maxLines="1"
             android:textColor="#FF9A9A9E"
             android:textSize="11sp" />
-        <ImageView
-            android:id="@+id/refresh"
+        <FrameLayout
+            android:id="@+id/refresh_box"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_marginStart="4dp"
-            android:padding="6dp"
-            android:contentDescription="@string/widget_refresh"
-            android:src="@drawable/ic_widget_refresh_thin" />
+            android:layout_marginStart="4dp">
+            <ImageView
+                android:id="@+id/refresh"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="6dp"
+                android:contentDescription="@string/widget_refresh"
+                android:src="@drawable/ic_widget_refresh_thin" />
+            <ProgressBar
+                android:id="@+id/refresh_spin"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="6dp"
+                android:indeterminate="true"
+                android:indeterminateDrawable="@drawable/widget_refresh_spin"
+                android:indeterminateDuration="900"
+                android:visibility="gone" />
+        </FrameLayout>
     </LinearLayout>
 </LinearLayout>

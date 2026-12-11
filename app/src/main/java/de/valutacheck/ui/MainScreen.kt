@@ -189,10 +189,22 @@ fun MainScreen(
                         .clip(RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp))
                         .background(AppColors.RowDark)
                 ) {
+                  // v2.28: beim Laden dreht sich nur der Pfeil in der Blase; der Kreis erscheint nur beim Ziehen
+                  val pullState = androidx.compose.material3.pulltorefresh.rememberPullToRefreshState()
                   PullToRefreshBox(
                     isRefreshing = state.loading,
                     onRefresh = { vm.refresh() },
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
+                    state = pullState,
+                    indicator = {
+                        if (!state.loading) {
+                            androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator(
+                                state = pullState,
+                                isRefreshing = false,
+                                modifier = Modifier.align(Alignment.TopCenter)
+                            )
+                        }
+                    }
                   ) {
                   BoxWithConstraints(Modifier.fillMaxSize()) {
                     // Immer 5 Währungen gleichzeitig sichtbar – Zeilenhöhe wird mit sichtbarem
@@ -415,11 +427,23 @@ private fun UpdatedLine(state: UiState, vm: ConverterViewModel, modifier: Modifi
     ) {
         // v2.24: Pfeil 4 dp größer (28 statt 24 dp)
         Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
-            if (state.loading) {
-                CircularProgressIndicator(Modifier.size(23.dp), color = Color.White, strokeWidth = 2.dp)
-            } else {
-                Icon(ThinRefreshIcon, null, tint = Color.White, modifier = Modifier.size(28.dp))
+            // v2.28: der Pfeil selbst dreht sich während des Ladens
+            val spin = remember { androidx.compose.animation.core.Animatable(0f) }
+            androidx.compose.runtime.LaunchedEffect(state.loading) {
+                if (state.loading) {
+                    while (true) {
+                        spin.animateTo(spin.value + 360f, androidx.compose.animation.core.tween(800, easing = androidx.compose.animation.core.LinearEasing))
+                    }
+                } else if (spin.value % 360f != 0f) {
+                    // Drehung sauber zu Ende bringen
+                    spin.animateTo(spin.value + (360f - spin.value % 360f), androidx.compose.animation.core.tween(300))
+                    spin.snapTo(0f)
+                }
             }
+            Icon(
+                ThinRefreshIcon, null, tint = Color.White,
+                modifier = Modifier.size(28.dp).graphicsLayer { rotationZ = spin.value }
+            )
         }
         Spacer(Modifier.width(6.dp))
         Column(verticalArrangement = Arrangement.Center) {
