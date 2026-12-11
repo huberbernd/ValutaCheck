@@ -66,6 +66,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlin.math.abs
+import kotlinx.coroutines.launch
 
 /** v2.38: Farbe für aktive Kursalarme (Glocke im Chart, Zielkurs-Linie) */
 val AlertYellow = Color(0xFFF0B429)
@@ -167,6 +168,8 @@ fun AlertSheet(
     // v2.50: ganz offen und scrollbar. Vorher wurde der Inhalt beim Öffnen der Tastatur zusammengedrückt:
     // das Eingabefeld war nur wenige Pixel hoch (Zahl unsichtbar) und der Schalter lag über den −/+-Knöpfen.
     // Im scrollbaren Inhalt rückt das Feld beim Fokussieren automatisch über die Tastatur.
+    val sheetScroll = androidx.compose.foundation.rememberScrollState()
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         containerColor = AppColors.RowActive,
@@ -175,7 +178,7 @@ fun AlertSheet(
         Column(
             Modifier
                 .fillMaxWidth()
-                .verticalScroll(androidx.compose.foundation.rememberScrollState())
+                .verticalScroll(sheetScroll)
                 .padding(start = 20.dp, end = 20.dp, bottom = 28.dp)
         ) {
             Text(
@@ -188,43 +191,8 @@ fun AlertSheet(
                     color = AppColors.TextGray, fontSize = 13.sp
                 )
             }
-            // v2.49: vorhandene Alarme des Paares; antippen = unten bearbeiten
+            // v2.51: oben immer die Eingabe (neuer Alarm bzw. Bearbeiten), die vorhandenen Alarme stehen unten
             if (pairAlerts.isNotEmpty()) {
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    tr(S.ALERT_EXISTING) + " (" + pairAlerts.size + ")",
-                    color = AppColors.TextGray, fontSize = 13.sp
-                )
-                pairAlerts.forEach { a ->
-                    val sel = a.id == existing?.id
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (sel) AppColors.GreenDark else Color.Transparent)
-                            .clickable { editingId = if (sel) null else a.id }
-                            .padding(start = 8.dp, top = 4.dp, bottom = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                RateAlerts.condition(a),
-                                color = if (a.enabled) AppColors.OnRow else AppColors.TextGray,
-                                fontSize = 14.sp, fontWeight = FontWeight.SemiBold
-                            )
-                            Text(alertStatus(a), color = AppColors.TextGray, fontSize = 12.sp)
-                        }
-                        Switch(checked = a.enabled, onCheckedChange = { RateAlerts.setEnabled(context, a.id, it) })
-                        IconButton(onClick = {
-                            if (a.id == editingId) editingId = null
-                            RateAlerts.remove(context, a.id)
-                        }) {
-                            Icon(Icons.Filled.Delete, tr(S.ALERT_DELETE), tint = AppColors.TextGray)
-                        }
-                    }
-                }
-                Spacer(Modifier.height(8.dp))
-                androidx.compose.material3.HorizontalDivider(color = AppColors.RowDark)
                 Spacer(Modifier.height(12.dp))
                 Text(
                     tr(if (existing != null) S.ALERT_EDIT else S.ALERT_NEW),
@@ -384,6 +352,48 @@ fun AlertSheet(
                 if (pairList) {
                     TextButton(onClick = { editingId = null }, modifier = Modifier.fillMaxWidth()) {
                         Text(tr(S.ALERT_NEW_INSTEAD), color = AppColors.GreenLight)
+                    }
+                }
+            }
+            // v2.51: vorhandene Alarme des Paares unter „Nur einmal melden“ und dem Knopf; antippen = oben bearbeiten
+            if (pairAlerts.isNotEmpty()) {
+                Spacer(Modifier.height(12.dp))
+                androidx.compose.material3.HorizontalDivider(color = AppColors.RowDark)
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    tr(S.ALERT_EXISTING) + " (" + pairAlerts.size + ")",
+                    color = AppColors.TextGray, fontSize = 13.sp
+                )
+                pairAlerts.forEach { a ->
+                    val sel = a.id == existing?.id
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (sel) AppColors.GreenDark else Color.Transparent)
+                            .clickable {
+                                editingId = if (sel) null else a.id
+                                // oben steht die Eingabe: dorthin scrollen
+                                scope.launch { sheetScroll.animateScrollTo(0) }
+                            }
+                            .padding(start = 8.dp, top = 4.dp, bottom = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                RateAlerts.condition(a),
+                                color = if (a.enabled) AppColors.OnRow else AppColors.TextGray,
+                                fontSize = 14.sp, fontWeight = FontWeight.SemiBold
+                            )
+                            Text(alertStatus(a), color = AppColors.TextGray, fontSize = 12.sp)
+                        }
+                        Switch(checked = a.enabled, onCheckedChange = { RateAlerts.setEnabled(context, a.id, it) })
+                        IconButton(onClick = {
+                            if (a.id == editingId) editingId = null
+                            RateAlerts.remove(context, a.id)
+                        }) {
+                            Icon(Icons.Filled.Delete, tr(S.ALERT_DELETE), tint = AppColors.TextGray)
+                        }
                     }
                 }
             }
