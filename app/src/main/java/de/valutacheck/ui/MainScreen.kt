@@ -189,22 +189,23 @@ fun MainScreen(
                         .clip(RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp))
                         .background(AppColors.RowDark)
                 ) {
-                  // v2.30: beim Laden dreht sich nur der Pfeil in der Blase. Der Kasten selbst gilt nie als
-                  // „lädt“, so bleibt der Kreis nicht stehen und läuft auch nach dem Laden nicht sichtbar zurück;
-                  // er erscheint nur, solange man zieht.
+                  // v2.31: Herunterziehen aktualisiert weiter, aber es erscheint kein eigener Kreis mehr –
+                  // nur der Pfeil in der Blase dreht sich. pullKick wechselt kurz auf true und zurück,
+                  // damit der Zieh-Zustand nach dem Loslassen sicher wieder auf 0 geht (v2.30 blieb hängen).
                   val pullState = androidx.compose.material3.pulltorefresh.rememberPullToRefreshState()
+                  var pullKick by remember { mutableStateOf(false) }
+                  androidx.compose.runtime.LaunchedEffect(pullKick) {
+                      if (pullKick) {
+                          kotlinx.coroutines.delay(150)
+                          pullKick = false
+                      }
+                  }
                   PullToRefreshBox(
-                    isRefreshing = false,
-                    onRefresh = { vm.refresh() },
+                    isRefreshing = pullKick,
+                    onRefresh = { pullKick = true; vm.refresh() },
                     modifier = Modifier.fillMaxSize(),
                     state = pullState,
-                    indicator = {
-                        androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator(
-                            state = pullState,
-                            isRefreshing = false,
-                            modifier = Modifier.align(Alignment.TopCenter)
-                        )
-                    }
+                    indicator = {}
                   ) {
                   BoxWithConstraints(Modifier.fillMaxSize()) {
                     // Immer 5 Währungen gleichzeitig sichtbar – Zeilenhöhe wird mit sichtbarem
