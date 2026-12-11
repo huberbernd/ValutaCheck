@@ -457,11 +457,11 @@ fun MainScreen(
     }
 }
 
-/** v2.37: Papierkorb unter der Liste; [hot] = Zeile liegt darüber (rot, etwas größer) */
+/** v2.37: Papierkorb unter der Liste (v2.48: 10 % größer); [hot] = Zeile liegt darüber (rot, etwas größer) */
 @Composable
 private fun TrashTarget(hot: Boolean, modifier: Modifier = Modifier) {
     val red = Color(0xFFFF6B6B)
-    val size = androidx.compose.animation.core.animateDpAsState(if (hot) 84.dp else 72.dp, label = "trash").value
+    val size = androidx.compose.animation.core.animateDpAsState(if (hot) 92.dp else 79.dp, label = "trash").value
     Box(
         modifier
             .size(size)
@@ -474,7 +474,7 @@ private fun TrashTarget(hot: Boolean, modifier: Modifier = Modifier) {
         Icon(
             Icons.Filled.Delete, null,
             tint = if (hot) red else Color(0xFF9A9A9E),
-            modifier = Modifier.size(if (hot) 40.dp else 34.dp)
+            modifier = Modifier.size(if (hot) 44.dp else 37.dp)
         )
     }
 }
