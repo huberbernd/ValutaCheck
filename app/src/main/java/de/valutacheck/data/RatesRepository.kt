@@ -104,6 +104,8 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
             snap.copy(rates = snap.rates + crypto.first, sourceLabel = snap.sourceLabel + " · " + crypto.second)
         } else snap
         save(result)
+        // v2.38: Kursalarme mit den neuen Kursen prüfen (App, Widget und Hintergrund-Prüfung)
+        runCatching { RateAlerts.check(appContext, result.rates) }
         result
     }
 

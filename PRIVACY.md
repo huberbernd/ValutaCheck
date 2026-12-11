@@ -1,6 +1,6 @@
 # Datenschutzerklärung – ValutaCheck
 
-*Stand: Dezember 2026 (App-Version 1.98)*
+*Stand: Dezember 2026 (App-Version 2.38)*
 
 **Verantwortlich:** [Vor- und Nachname], [Anschrift], [E-Mail-Adresse]
 *(Bitte vor der Veröffentlichung ausfüllen – dieselben Angaben auch in `app/src/main/java/de/valutacheck/ui/Contact.kt` eintragen.)*
@@ -43,8 +43,13 @@ Tippst du auf die Update-Karte, lädt die App die neue Version (APK-Datei) direk
 ## Startbildschirm-Widgets
 Wenn du ein Widget auf dem Startbildschirm platzierst, lädt die App die Kurse etwa alle 30 Minuten neu, solange das Gerät aktiv ist. Dabei gelten dieselben Angaben wie oben.
 
+## Kursalarme
+Kursalarme (Währungspaar, Bedingung, Zielwert und die zuletzt geprüften Kurse des Paares) werden nur auf dem Gerät gespeichert. Solange mindestens ein Alarm aktiv ist, lädt die App etwa alle 30 Minuten im Hintergrund die Kurse (Android kann das im Stromsparmodus verschieben) und prüft die Alarme auf dem Gerät. Dabei werden dieselben Server wie oben abgerufen; es werden keine Alarme, Zielwerte oder Kennungen an einen Server gesendet. Die Benachrichtigung erzeugt Android lokal auf dem Gerät, es wird kein Push-Dienst verwendet.
+
 ## Berechtigungen
 - **Internet** und **Netzwerkstatus** – zum Laden der Kurse und um große Downloads nur im WLAN zu starten
+- **Benachrichtigungen** – nur für Kursalarme; ab Android 13 fragt die App beim ersten gespeicherten Alarm nach der Erlaubnis
+- **Nach dem Neustart ausführen** – damit die Prüfung der Kursalarme nach einem Neustart des Handys weiterläuft
 - **Apps installieren** (nur Version außerhalb von Google Play) – um ein Update, das du antippst, selbst zu installieren. Android fragt dafür einmalig nach der Erlaubnis „Unbekannte Apps installieren“
 - **Speicher schreiben** – nur unter Android 8 und 9 und nur, wenn du ein Vergleichsbild in die Galerie speicherst (ab Android 10 ohne Berechtigung)
 
@@ -58,7 +63,7 @@ Da der Entwickler keine personenbezogenen Daten erhält, können zu deiner Perso
 
 # Privacy Policy – ValutaCheck
 
-*Last updated: December 2026 (app version 1.98)*
+*Last updated: December 2026 (app version 2.38)*
 
 **Controller:** [Full name], [Address], [E-mail address]
 
@@ -76,7 +81,9 @@ The app does **not collect, store or transmit any personal data** to the develop
 
 **Widgets:** home-screen widgets reload rates about every 30 minutes while the device is active.
 
-**Permissions:** Internet and network state; install apps (non-Google-Play version only, to install an update you tap; Android asks once for "Install unknown apps"); write storage only on Android 8/9 when saving a comparison image.
+**Rate alerts:** rate alerts (currency pair, condition, target value and the pair's last checked rates) are stored only on the device. While at least one alert is active, the app reloads rates in the background about every 30 minutes (Android may delay this in battery saver mode) and checks the alerts on the device. The same servers as above are contacted; no alerts, target values or identifiers are sent to any server. Notifications are created locally by Android; no push service is used.
+
+**Permissions:** Internet and network state; notifications (rate alerts only; on Android 13+ the app asks when you save your first alert); run at startup (so rate alerts keep being checked after a restart); install apps (non-Google-Play version only, to install an update you tap; Android asks once for "Install unknown apps"); write storage only on Android 8/9 when saving a comparison image.
 
 **Voluntary donation (non-Google-Play version only):** the app displays a Bitcoin address. Any donation happens outside the app in a wallet of your choice; the app processes no payment data.
 
