@@ -6,9 +6,10 @@ Werbefreier Währungsumrechner für Android – Kotlin + Jetpack Compose.
 - Beliebig viele Währungen in einer Liste (Standard: BTC, EUR, USD, GBP, RUB, CNY, CHF), über 150 Währungen mit Flaggen
 - Zeile antippen → Betrag in dieser Währung eingeben, alle anderen rechnen live um
 - Währungscode antippen → Währung wechseln; **+** oben → Währung hinzufügen
-- Zeile lange drücken → nach oben/unten verschieben, ändern, entfernen
+- Zeile lange drücken und ziehen → sortieren; auf den Papierkorb ziehen → entfernen
+- TalkBack: im Aktionsmenü jeder Zeile Nach oben, Nach unten, An den Anfang, Entfernen, Kursverlauf
 - Rechnermodus (+ − × ÷, Punkt vor Strich), „=“ übernimmt das Ergebnis
-- Aktualisieren-Taste, Tastatur ausblenden, Löschtaste (lange drücken = alles löschen)
+- %-Taste (Gebühr an/aus), Tastatur ausblenden, Löschtaste (lange drücken = alles löschen)
 - Kursverlauf-Diagramm mit festen Zeiträumen bis Max (ab 2000) und eigenem Zeitraum (Von/Bis), Hoch/Tief/Schnitt und Kurs an einem Stichtag – Quellen: fawazahmed0, EZB (Frankfurter), Nationalbank Belarus, für Krypto Binance/Kraken
 - „Vergleichen“: bis zu 6 Währungen als %-Verlauf mit Rangliste, Ergebnis als Bild teilen oder speichern
 - 3 Startbildschirm-Widgets (Liste, Schnellrechner, Kompakt), Aktualisierung etwa alle 30 Minuten

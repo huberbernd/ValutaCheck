@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_SAVE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_SAVE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -325,6 +325,8 @@ object I18n {
         "Benachrichtigungen sind ausgeschaltet. Bitte in den Android-Einstellungen für ValutaCheck erlauben.",
         "Höchstens 20 Alarme",
         "Alarm gespeichert",
+        "An den Anfang",
+        "Position %1 von %2",
     )
 
     private fun en() = arrayOf(
@@ -546,6 +548,8 @@ object I18n {
         "Notifications are turned off. Please allow them for ValutaCheck in the Android settings.",
         "Maximum 20 alerts",
         "Alert saved",
+        "Move to top",
+        "Position %1 of %2",
     )
 
     private fun ru() = arrayOf(
@@ -767,6 +771,8 @@ object I18n {
         "Уведомления отключены. Разрешите их для ValutaCheck в настройках Android.",
         "Не более 20 оповещений",
         "Оповещение сохранено",
+        "В начало",
+        "Позиция %1 из %2",
     )
 
     private fun be() = arrayOf(
@@ -988,6 +994,8 @@ object I18n {
         "Апавяшчэнні адключаныя. Дазвольце іх для ValutaCheck у наладах Android.",
         "Не больш за 20 апавяшчэнняў",
         "Апавяшчэнне захавана",
+        "У пачатак",
+        "Пазіцыя %1 з %2",
     )
 
     private fun uk() = arrayOf(
@@ -1209,6 +1217,8 @@ object I18n {
         "Сповіщення вимкнено. Дозвольте їх для ValutaCheck у налаштуваннях Android.",
         "Не більше 20 сповіщень",
         "Сповіщення збережено",
+        "На початок",
+        "Позиція %1 з %2",
     )
 
     private fun pl() = arrayOf(
@@ -1430,6 +1440,8 @@ object I18n {
         "Powiadomienia są wyłączone. Zezwól na nie dla ValutaCheck w ustawieniach Androida.",
         "Maksymalnie 20 alertów",
         "Alert zapisany",
+        "Na początek",
+        "Pozycja %1 z %2",
     )
 
     private fun lt() = arrayOf(
@@ -1651,6 +1663,8 @@ object I18n {
         "Pranešimai išjungti. Leiskite juos ValutaCheck Android nustatymuose.",
         "Daugiausia 20 įspėjimų",
         "Įspėjimas išsaugotas",
+        "Į pradžią",
+        "Pozicija %1 iš %2",
     )
 
     private fun lv() = arrayOf(
@@ -1872,6 +1886,8 @@ object I18n {
         "Paziņojumi ir izslēgti. Lūdzu, atļaujiet tos ValutaCheck Android iestatījumos.",
         "Ne vairāk kā 20 brīdinājumi",
         "Brīdinājums saglabāts",
+        "Uz sākumu",
+        "Pozīcija %1 no %2",
     )
 
     private fun et() = arrayOf(
@@ -2093,6 +2109,8 @@ object I18n {
         "Teavitused on välja lülitatud. Luba need ValutaCheckile Androidi seadetes.",
         "Kõige rohkem 20 teavitust",
         "Teavitus salvestatud",
+        "Algusesse",
+        "Asukoht %1/%2",
     )
 
     private fun fr() = arrayOf(
@@ -2314,6 +2332,8 @@ object I18n {
         "Les notifications sont désactivées. Autorisez-les pour ValutaCheck dans les paramètres Android.",
         "20 alertes maximum",
         "Alerte enregistrée",
+        "Placer en premier",
+        "Position %1 sur %2",
     )
 
     private fun es() = arrayOf(
@@ -2535,6 +2555,8 @@ object I18n {
         "Las notificaciones están desactivadas. Permítelas para ValutaCheck en los ajustes de Android.",
         "Máximo 20 alertas",
         "Alerta guardada",
+        "Mover al principio",
+        "Posición %1 de %2",
     )
 
     private fun it() = arrayOf(
@@ -2756,6 +2778,8 @@ object I18n {
         "Le notifiche sono disattivate. Consentile per ValutaCheck nelle impostazioni Android.",
         "Massimo 20 avvisi",
         "Avviso salvato",
+        "Sposta in cima",
+        "Posizione %1 di %2",
     )
 
     private fun pt() = arrayOf(
@@ -2977,6 +3001,8 @@ object I18n {
         "As notificações estão desligadas. Permita-as para o ValutaCheck nas definições do Android.",
         "Máximo de 20 alertas",
         "Alerta guardado",
+        "Mover para o início",
+        "Posição %1 de %2",
     )
 
     private fun nl() = arrayOf(
@@ -3198,6 +3224,8 @@ object I18n {
         "Meldingen staan uit. Sta ze toe voor ValutaCheck in de Android-instellingen.",
         "Maximaal 20 alarmen",
         "Alarm opgeslagen",
+        "Naar boven",
+        "Positie %1 van %2",
     )
 
     private fun tr() = arrayOf(
@@ -3419,6 +3447,8 @@ object I18n {
         "Bildirimler kapalı. Lütfen Android ayarlarında ValutaCheck için izin verin.",
         "En fazla 20 alarm",
         "Alarm kaydedildi",
+        "En başa taşı",
+        "Sıra %1 / %2",
     )
 
     private fun cs() = arrayOf(
@@ -3640,6 +3670,8 @@ object I18n {
         "Oznámení jsou vypnutá. Povolte je pro ValutaCheck v nastavení Androidu.",
         "Nejvýše 20 alarmů",
         "Alarm uložen",
+        "Na začátek",
+        "Pozice %1 z %2",
     )
 
     private fun hu() = arrayOf(
@@ -3861,6 +3893,8 @@ object I18n {
         "Az értesítések ki vannak kapcsolva. Engedélyezd őket a ValutaCheck számára az Android-beállításokban.",
         "Legfeljebb 20 riasztás",
         "Riasztás mentve",
+        "Az elejére",
+        "%1. hely a(z) %2 közül",
     )
 
     private fun ro() = arrayOf(
@@ -4082,6 +4116,8 @@ object I18n {
         "Notificările sunt dezactivate. Permite-le pentru ValutaCheck în setările Android.",
         "Maximum 20 de alerte",
         "Alertă salvată",
+        "Mută la început",
+        "Poziția %1 din %2",
     )
 
     private fun bg() = arrayOf(
@@ -4303,6 +4339,8 @@ object I18n {
         "Известията са изключени. Разрешете ги за ValutaCheck в настройките на Android.",
         "Най-много 20 известия",
         "Известието е запазено",
+        "В началото",
+        "Позиция %1 от %2",
     )
 
     private fun el() = arrayOf(
@@ -4524,6 +4562,8 @@ object I18n {
         "Οι ειδοποιήσεις είναι απενεργοποιημένες. Επιτρέψτε τες για το ValutaCheck στις ρυθμίσεις Android.",
         "Έως 20 ειδοποιήσεις",
         "Η ειδοποίηση αποθηκεύτηκε",
+        "Στην αρχή",
+        "Θέση %1 από %2",
     )
 
     private fun sv() = arrayOf(
@@ -4745,6 +4785,8 @@ object I18n {
         "Aviseringar är avstängda. Tillåt dem för ValutaCheck i Android-inställningarna.",
         "Högst 20 larm",
         "Larmet har sparats",
+        "Flytta överst",
+        "Position %1 av %2",
     )
 
     private fun fi() = arrayOf(
@@ -4966,6 +5008,8 @@ object I18n {
         "Ilmoitukset ovat pois päältä. Salli ne ValutaCheckille Androidin asetuksissa.",
         "Enintään 20 hälytystä",
         "Hälytys tallennettu",
+        "Siirrä alkuun",
+        "Sijainti %1/%2",
     )
 
     private fun kk() = arrayOf(
@@ -5187,6 +5231,8 @@ object I18n {
         "Хабарландырулар өшірулі. Android баптауларында ValutaCheck үшін рұқсат етіңіз.",
         "Ең көбі 20 ескерту",
         "Ескерту сақталды",
+        "Басына",
+        "%2 ішінен %1-орын",
     )
 
     private fun ka() = arrayOf(
@@ -5408,6 +5454,8 @@ object I18n {
         "შეტყობინებები გამორთულია. დაუშვით ისინი ValutaCheck-ისთვის Android-ის პარამეტრებში.",
         "მაქსიმუმ 20 შეტყობინება",
         "შეტყობინება შენახულია",
+        "თავში გადატანა",
+        "პოზიცია %1 / %2",
     )
 
     private fun zh() = arrayOf(
@@ -5629,6 +5677,8 @@ object I18n {
         "通知已关闭。请在 Android 设置中允许 ValutaCheck 发送通知。",
         "最多 20 个提醒",
         "提醒已保存",
+        "移到顶部",
+        "第 %1 位，共 %2 位",
     )
 
     private fun ja() = arrayOf(
@@ -5850,6 +5900,8 @@ object I18n {
         "通知がオフになっています。Android の設定で ValutaCheck の通知を許可してください。",
         "アラートは最大20件",
         "アラートを保存しました",
+        "先頭へ移動",
+        "%2 件中 %1 番目",
     )
 
     private fun ko() = arrayOf(
@@ -6071,6 +6123,8 @@ object I18n {
         "알림이 꺼져 있습니다. Android 설정에서 ValutaCheck 알림을 허용하세요.",
         "최대 20개 알림",
         "알림이 저장되었습니다",
+        "맨 위로",
+        "%2개 중 %1번째",
     )
 
     private fun ar() = arrayOf(
@@ -6292,6 +6346,8 @@ object I18n {
         "الإشعارات متوقفة. يرجى السماح بها لـ ValutaCheck في إعدادات Android.",
         "20 تنبيهًا كحد أقصى",
         "تم حفظ التنبيه",
+        "نقل إلى الأعلى",
+        "الموضع %1 من %2",
     )
 
     private fun he() = arrayOf(
@@ -6513,6 +6569,8 @@ object I18n {
         "ההתראות כבויות. אפשרו אותן ל-ValutaCheck בהגדרות Android.",
         "עד 20 התראות",
         "ההתראה נשמרה",
+        "העבר להתחלה",
+        "מיקום %1 מתוך %2",
     )
 
     private fun hi() = arrayOf(
@@ -6734,6 +6792,8 @@ object I18n {
         "सूचनाएँ बंद हैं। Android सेटिंग में ValutaCheck के लिए अनुमति दें।",
         "अधिकतम 20 अलर्ट",
         "अलर्ट सहेजा गया",
+        "सबसे ऊपर ले जाएँ",
+        "%2 में से स्थान %1",
     )
 
     private fun vi() = arrayOf(
@@ -6955,6 +7015,8 @@ object I18n {
         "Thông báo đang tắt. Hãy cho phép ValutaCheck trong cài đặt Android.",
         "Tối đa 20 cảnh báo",
         "Đã lưu cảnh báo",
+        "Chuyển lên đầu",
+        "Vị trí %1 trên %2",
     )
 
 }

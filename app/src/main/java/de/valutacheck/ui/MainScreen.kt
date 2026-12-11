@@ -98,6 +98,9 @@ import de.valutacheck.data.Currencies
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.stateDescription
 import de.valutacheck.data.Expr
 import de.valutacheck.data.Fmt
 import java.text.SimpleDateFormat
@@ -406,6 +409,10 @@ fun MainScreen(
                                 },
                                 lifted = dragging,
                                 overTrash = dragging && overTrash,
+                                position = i + 1,
+                                count = state.selected.size,
+                                // v2.41: TalkBack-Aktionen statt Ziehen (Sortieren, Entfernen, Kursverlauf)
+                                a11yActions = rowA11yActions(i, state.selected.size, vm, onChart = { onChart(code) }),
                             )
                             }
                         }
@@ -737,6 +744,28 @@ private fun UndoBar(state: UiState, vm: ConverterViewModel, modifier: Modifier) 
     }
 }
 
+/**
+ * v2.41: Sortieren und Entfernen ohne Ziehen – im TalkBack-Menü der Zeile (Wischen nach oben/unten bzw. Aktionen).
+ * Sichtbar ändert sich nichts.
+ */
+private fun rowA11yActions(i: Int, size: Int, vm: ConverterViewModel, onChart: () -> Unit): List<CustomAccessibilityAction> {
+    val list = mutableListOf<CustomAccessibilityAction>()
+    if (i > 0) {
+        list += CustomAccessibilityAction(tr(S.MOVE_UP)) { vm.moveTo(i, i - 1); true }
+    }
+    if (i < size - 1) {
+        list += CustomAccessibilityAction(tr(S.MOVE_DOWN)) { vm.moveTo(i, i + 1); true }
+    }
+    if (i > 1) {
+        list += CustomAccessibilityAction(tr(S.MOVE_TOP)) { vm.moveTo(i, 0); true }
+    }
+    if (size > 2) {
+        list += CustomAccessibilityAction(tr(S.REMOVE)) { vm.removeCurrency(i, undo = false); true }
+    }
+    list += CustomAccessibilityAction(tr(S.HISTORY)) { onChart(); true }
+    return list
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CurrencyRow(
@@ -757,6 +786,11 @@ private fun CurrencyRow(
     lifted: Boolean = false,
     /** v2.37: gezogene Zeile liegt über dem Papierkorb (rot umrandet) */
     overTrash: Boolean = false,
+    /** v2.41: Position für TalkBack („Position 3 von 7“) */
+    position: Int = 0,
+    count: Int = 0,
+    /** v2.41: TalkBack-Aktionen (Nach oben, Nach unten, An den Anfang, Entfernen, Kursverlauf) */
+    a11yActions: List<CustomAccessibilityAction> = emptyList(),
 ) {
     val haptic = LocalHapticFeedback.current
     // v2.37: Kein Wischen mehr auf der Zeile. Wischen nach rechts/links geht an den Bildschirm-Wechsel
@@ -781,6 +815,10 @@ private fun CurrencyRow(
                     contentDescription = Currencies.displayName(code, I18n.locale) + ", " + valueText +
                         (afterFee?.let { ", $it" } ?: "")
                     selected = active
+                    if (count > 0) {
+                        stateDescription = tr(S.POSITION).replace("%1", position.toString()).replace("%2", count.toString())
+                    }
+                    if (a11yActions.isNotEmpty()) customActions = a11yActions
                 }
                 .padding(start = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically
