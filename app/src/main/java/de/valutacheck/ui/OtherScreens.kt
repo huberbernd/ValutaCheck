@@ -825,7 +825,12 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                     Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    HeaderPresets.presets.forEachIndexed { i, preset ->
+                    // v2.40: gleiche Reihenfolge wie die Vorlagen (Standard, Nacht, Abendrot, Wald, Wüste, Hell),
+                    // danach die übrigen Bilder. Gespeichert bleibt "preset:N" mit dem alten Index.
+                    val tplOrder = ThemeTemplates.all.mapNotNull { it.header.removePrefix("preset:").toIntOrNull() }.distinct()
+                    val order = tplOrder + HeaderPresets.presets.indices.filter { it !in tplOrder }
+                    order.forEach { i ->
+                        val preset = HeaderPresets.presets.getOrNull(i) ?: return@forEach
                         HeaderTile(
                             title = "",
                             selected = state.header == "preset:$i",
