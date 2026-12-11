@@ -449,7 +449,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                     .padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Filled.Tune, null, tint = AppColors.GreenLight)
+                Icon(Icons.Filled.Tune, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
                 Spacer(Modifier.width(12.dp))
                 Text(tr(S.SYSTEM_SETTINGS), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg), fontSize = 17.sp, modifier = Modifier.weight(1f))
                 Icon(
@@ -701,7 +701,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Kopfzeile „Theme bearbeiten“ bleibt immer lesbar, auch bei verstellten Farben
-                Icon(Icons.Filled.Palette, null, tint = AppColors.readableOn(AppColors.GreenLight, AppColors.CardBg))
+                Icon(Icons.Filled.Palette, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
                 Spacer(Modifier.width(12.dp))
                 Text(
                     tr(S.THEME_EDIT), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg),
@@ -991,7 +991,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                             .padding(horizontal = 16.dp, vertical = 16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Filled.Favorite, null, tint = AppColors.GreenLight)
+                        Icon(Icons.Filled.Favorite, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
                         Spacer(Modifier.width(12.dp))
                         Text(tr(S.SUPPORT), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg), fontSize = 17.sp, modifier = Modifier.weight(1f))
                         Icon(
@@ -1026,7 +1026,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                     .padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Filled.Info, null, tint = AppColors.GreenLight)
+                Icon(Icons.Filled.Info, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
                 Spacer(Modifier.width(12.dp))
                 Text(tr(S.ABOUT), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg), fontSize = 17.sp, modifier = Modifier.weight(1f))
                 Icon(
@@ -1399,7 +1399,7 @@ private fun UpdateCard(vm: ConverterViewModel) {
                 st is de.valutacheck.data.InstallState.Ready -> Icon(Icons.Filled.CheckCircle, null, tint = accent)
                 checking -> CircularProgressIndicator(Modifier.size(20.dp), color = accent, strokeWidth = 2.dp)
                 u != null -> Icon(Icons.Filled.Download, null, tint = accent)
-                else -> Icon(Icons.Filled.CheckCircle, null, tint = AppColors.GreenLight)
+                else -> Icon(Icons.Filled.CheckCircle, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
             }
         }
         Spacer(Modifier.width(12.dp))
