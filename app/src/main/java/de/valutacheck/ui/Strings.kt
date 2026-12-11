@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_SAVE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION, EXPORT_CHART, ALERT_NOTIFY_OFF, ALERT_ALLOW, ALERT_WAITING, RATE_UNCHECKED, ALERT_PARSED, ALERT_ALREADY, ALERT_FAR, ALERT_STEP_DOWN, ALERT_STEP_UP, ALERT_EXISTING, ALERT_NEW, ALERT_EDIT, ALERT_ADD_NEW, ALERT_SAVE_CHANGE, ALERT_NEW_INSTEAD, WIDGET_TEXT_COLOR, WIDGET_COLOR_ON, WIDGET_COLOR_OFF, WIDGET_COLORS, WIDGET_ACCENT_COLOR, ALERT_SNOOZE_HOUR, ALERT_ACTIVE_EACH, ALERT_REPEAT_CRYPTO, WIDGET_ICONS, WIDGET_ICONS_HINT }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_SAVE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION, EXPORT_CHART, ALERT_NOTIFY_OFF, ALERT_ALLOW, ALERT_WAITING, RATE_UNCHECKED, ALERT_PARSED, ALERT_ALREADY, ALERT_FAR, ALERT_STEP_DOWN, ALERT_STEP_UP, ALERT_EXISTING, ALERT_NEW, ALERT_EDIT, ALERT_ADD_NEW, ALERT_SAVE_CHANGE, ALERT_NEW_INSTEAD, WIDGET_TEXT_COLOR, WIDGET_COLOR_ON, WIDGET_COLOR_OFF, WIDGET_COLORS, WIDGET_ACCENT_COLOR, ALERT_SNOOZE_HOUR, ALERT_ACTIVE_EACH, ALERT_REPEAT_CRYPTO, WIDGET_ICONS, WIDGET_ICONS_HINT, RATE_ON, SINGLE_DAY_HINT }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -353,6 +353,8 @@ object I18n {
         "Ohne „Nur einmal melden“ meldet sich ein Krypto-Alarm bei jedem neuen Erreichen der Grenze, sobald der Kurs zwischendurch zurück war.",
         "Icons im Widget",
         "Flaggen und Krypto-Symbole vor den Währungscodes",
+        "Kurs am %s",
+        "„Bis“ leer lassen = Kurs an diesem einen Tag",
     )
 
     private fun en() = arrayOf(
@@ -602,6 +604,8 @@ object I18n {
         "Without “Notify only once”, a crypto alert notifies each time the limit is reached again after the rate moved back.",
         "Icons in widget",
         "Flags and crypto symbols before the currency codes",
+        "Rate on %s",
+        "Leave “To” empty = rate on that single day",
     )
 
     private fun ru() = arrayOf(
@@ -851,6 +855,8 @@ object I18n {
         "Без «Сообщить только один раз» крипто-оповещение срабатывает при каждом новом достижении границы, после того как курс возвращался.",
         "Значки в виджете",
         "Флаги и символы криптовалют перед кодами валют",
+        "Курс на %s",
+        "Оставьте «По» пустым = курс на этот день",
     )
 
     private fun be() = arrayOf(
@@ -1100,6 +1106,8 @@ object I18n {
         "Без «Паведаміць толькі адзін раз» крыпта-апавяшчэнне спрацоўвае пры кожным новым дасягненні мяжы, калі курс паміж тым вяртаўся.",
         "Значкі ў віджэце",
         "Сцягі і сімвалы крыптавалют перад кодамі валют",
+        "Курс на %s",
+        "Пакіньце «Па» пустым = курс на гэты дзень",
     )
 
     private fun uk() = arrayOf(
@@ -1349,6 +1357,8 @@ object I18n {
         "Без «Повідомити лише один раз» крипто-сповіщення спрацьовує щоразу, коли курс знову досягає межі після повернення.",
         "Значки у віджеті",
         "Прапори та символи криптовалют перед кодами валют",
+        "Курс на %s",
+        "Залиште «По» порожнім = курс на цей день",
     )
 
     private fun pl() = arrayOf(
@@ -1598,6 +1608,8 @@ object I18n {
         "Bez „Powiadom tylko raz” alert krypto działa przy każdym ponownym osiągnięciu progu, gdy kurs w międzyczasie wrócił.",
         "Ikony w widżecie",
         "Flagi i symbole kryptowalut przed kodami walut",
+        "Kurs z dnia %s",
+        "Zostaw „Do” puste = kurs z tego jednego dnia",
     )
 
     private fun lt() = arrayOf(
@@ -1847,6 +1859,8 @@ object I18n {
         "Be „Pranešti tik kartą“ kripto įspėjimas suveikia kaskart, kai kursas vėl pasiekia ribą po grįžimo.",
         "Piktogramos valdiklyje",
         "Vėliavos ir kriptovaliutų simboliai prieš valiutų kodus",
+        "Kursas %s",
+        "Palikite „Iki“ tuščią = kursas tą vieną dieną",
     )
 
     private fun lv() = arrayOf(
@@ -2096,6 +2110,8 @@ object I18n {
         "Bez “Paziņot tikai vienreiz” kripto brīdinājums nostrādā katru reizi, kad kurss pēc atgriešanās atkal sasniedz robežu.",
         "Ikonas logrīkā",
         "Karogi un kriptovalūtu simboli pirms valūtu kodiem",
+        "Kurss %s",
+        "Atstājiet “Līdz” tukšu = kurss šajā vienā dienā",
     )
 
     private fun et() = arrayOf(
@@ -2345,6 +2361,8 @@ object I18n {
         "Ilma „Teavita ainult üks kord“ teavitab krüptoteavitus iga kord, kui kurss pärast tagasiliikumist piiri uuesti saavutab.",
         "Ikoonid vidinas",
         "Lipud ja krüptosümbolid valuutakoodide ees",
+        "Kurss %s",
+        "Jäta „Kuni” tühjaks = kurss sel ühel päeval",
     )
 
     private fun fr() = arrayOf(
@@ -2594,6 +2612,8 @@ object I18n {
         "Sans « Avertir une seule fois », une alerte crypto se déclenche à chaque nouveau franchissement du seuil, après un retour du cours.",
         "Icônes dans le widget",
         "Drapeaux et symboles crypto devant les codes de devise",
+        "Cours du %s",
+        "Laisser « Au » vide = cours de ce seul jour",
     )
 
     private fun es() = arrayOf(
@@ -2843,6 +2863,8 @@ object I18n {
         "Sin «Avisar solo una vez», una alerta cripto avisa cada vez que se vuelve a alcanzar el límite tras haber retrocedido el precio.",
         "Iconos en el widget",
         "Banderas y símbolos cripto antes de los códigos",
+        "Cambio del %s",
+        "Deja «Hasta» vacío = cambio de ese único día",
     )
 
     private fun it() = arrayOf(
@@ -3092,6 +3114,8 @@ object I18n {
         "Senza «Avvisa una sola volta», un avviso cripto scatta a ogni nuovo raggiungimento della soglia, dopo che il prezzo è tornato indietro.",
         "Icone nel widget",
         "Bandiere e simboli crypto prima dei codici valuta",
+        "Cambio del %s",
+        "Lascia «A» vuoto = cambio di quel solo giorno",
     )
 
     private fun pt() = arrayOf(
@@ -3341,6 +3365,8 @@ object I18n {
         "Sem «Avisar só uma vez», um alerta cripto avisa sempre que o limite é atingido de novo, depois de o preço ter recuado.",
         "Ícones no widget",
         "Bandeiras e símbolos cripto antes dos códigos",
+        "Câmbio em %s",
+        "Deixe «Até» vazio = câmbio desse único dia",
     )
 
     private fun nl() = arrayOf(
@@ -3590,6 +3616,8 @@ object I18n {
         "Zonder „Maar één keer melden” meldt een crypto-alarm elke keer dat de grens opnieuw wordt bereikt, nadat de koers terug was.",
         "Pictogrammen in widget",
         "Vlaggen en cryptosymbolen vóór de valutacodes",
+        "Koers op %s",
+        "Laat „Tot” leeg = koers op die ene dag",
     )
 
     private fun tr() = arrayOf(
@@ -3839,6 +3867,8 @@ object I18n {
         "„Yalnızca bir kez bildir“ kapalıyken kripto alarmı, kur geri döndükten sonra sınıra her yeniden ulaştığında bildirir.",
         "Widget'ta simgeler",
         "Para birimi kodlarından önce bayraklar ve kripto simgeleri",
+        "%s kuru",
+        "“Bitiş” boş bırakılırsa = yalnızca o günün kuru",
     )
 
     private fun cs() = arrayOf(
@@ -4088,6 +4118,8 @@ object I18n {
         "Bez „Upozornit jen jednou“ se krypto alarm ozve při každém novém dosažení hranice poté, co se kurz vrátil.",
         "Ikony ve widgetu",
         "Vlajky a symboly kryptoměn před kódy měn",
+        "Kurz k %s",
+        "Nechte „Do“ prázdné = kurz v tento jeden den",
     )
 
     private fun hu() = arrayOf(
@@ -4337,6 +4369,8 @@ object I18n {
         "„Csak egyszer értesítsen” nélkül a kriptoriasztás minden alkalommal szól, amikor az árfolyam visszatérés után újra eléri a határt.",
         "Ikonok a widgetben",
         "Zászlók és kriptoszimbólumok a pénznemkódok előtt",
+        "Árfolyam: %s",
+        "Hagyja üresen a „Ig” mezőt = csak annak a napnak az árfolyama",
     )
 
     private fun ro() = arrayOf(
@@ -4586,6 +4620,8 @@ object I18n {
         "Fără „Anunță doar o dată”, o alertă cripto anunță de fiecare dată când pragul este atins din nou, după ce cursul a revenit.",
         "Pictograme în widget",
         "Steaguri și simboluri cripto înaintea codurilor",
+        "Curs la %s",
+        "Lăsați „Până la” gol = cursul din acea zi",
     )
 
     private fun bg() = arrayOf(
@@ -4835,6 +4871,8 @@ object I18n {
         "Без „Извести само веднъж“ крипто известието се задейства при всяко ново достигане на границата, след като курсът се е върнал.",
         "Икони в уиджета",
         "Знамена и крипто символи пред кодовете на валутите",
+        "Курс на %s",
+        "Оставете „До“ празно = курс за този ден",
     )
 
     private fun el() = arrayOf(
@@ -5084,6 +5122,8 @@ object I18n {
         "Χωρίς «Ειδοποίηση μόνο μία φορά», μια ειδοποίηση κρυπτο ενεργοποιείται κάθε φορά που το όριο επιτυγχάνεται ξανά, αφού η τιμή επέστρεψε.",
         "Εικονίδια στο widget",
         "Σημαίες και σύμβολα κρύπτο πριν από τους κωδικούς",
+        "Ισοτιμία στις %s",
+        "Αφήστε το «Έως» κενό = ισοτιμία μόνο εκείνης της ημέρας",
     )
 
     private fun sv() = arrayOf(
@@ -5333,6 +5373,8 @@ object I18n {
         "Utan ”Meddela bara en gång” meddelar ett kryptolarm varje gång gränsen nås igen, efter att kursen gått tillbaka.",
         "Ikoner i widget",
         "Flaggor och kryptosymboler före valutakoderna",
+        "Kurs den %s",
+        "Lämna ”Till” tomt = kurs för just den dagen",
     )
 
     private fun fi() = arrayOf(
@@ -5582,6 +5624,8 @@ object I18n {
         "Ilman ”Ilmoita vain kerran” kryptohälytys ilmoittaa aina, kun raja saavutetaan uudelleen kurssin palattua välillä.",
         "Kuvakkeet widgetissä",
         "Liput ja kryptosymbolit valuuttakoodien edessä",
+        "Kurssi %s",
+        "Jätä ”Asti” tyhjäksi = kurssi vain sinä päivänä",
     )
 
     private fun kk() = arrayOf(
@@ -5831,6 +5875,8 @@ object I18n {
         "«Тек бір рет хабарлау» өшік болса, крипто ескертуі бағам қайтып келгеннен кейін шекке әр қайта жеткенде хабарлайды.",
         "Виджеттегі белгішелер",
         "Валюта кодтарының алдындағы жалаулар мен крипто таңбалары",
+        "%s бағамы",
+        "«Дейін» бос қалса = сол күнгі бағам",
     )
 
     private fun ka() = arrayOf(
@@ -6080,6 +6126,8 @@ object I18n {
         "„მხოლოდ ერთხელ შეტყობინების“ გარეშე კრიპტო შეტყობინება ყოველ ჯერზე ამოქმედდება, როცა კურსი დაბრუნების შემდეგ ზღვარს ისევ მიაღწევს.",
         "ხატულები ვიჯეტში",
         "დროშები და კრიპტო სიმბოლოები ვალუტის კოდების წინ",
+        "კურსი %s",
+        "„მდე“ ცარიელი = კურსი მხოლოდ ამ დღეს",
     )
 
     private fun zh() = arrayOf(
@@ -6329,6 +6377,8 @@ object I18n {
         "关闭“只提醒一次”后，加密货币提醒会在价格回落后每次重新达到界限时提醒。",
         "小部件中的图标",
         "货币代码前的国旗和加密货币符号",
+        "%s 的汇率",
+        "“至”留空 = 仅显示该日汇率",
     )
 
     private fun ja() = arrayOf(
@@ -6578,6 +6628,8 @@ object I18n {
         "「1回だけ通知」がオフの場合、暗号資産のアラートは価格が戻った後に再びしきい値に達するたびに通知します。",
         "ウィジェットのアイコン",
         "通貨コードの前の国旗と暗号資産シンボル",
+        "%s のレート",
+        "「終了」を空欄にすると その日のレート",
     )
 
     private fun ko() = arrayOf(
@@ -6827,6 +6879,8 @@ object I18n {
         "‘한 번만 알림’을 끄면 암호화폐 알림은 시세가 되돌아간 뒤 기준에 다시 도달할 때마다 알립니다.",
         "위젯 아이콘",
         "통화 코드 앞의 국기와 암호화폐 기호",
+        "%s 환율",
+        "‘종료’를 비워 두면 = 그날의 환율",
     )
 
     private fun ar() = arrayOf(
@@ -7076,6 +7130,8 @@ object I18n {
         "بدون «التنبيه مرة واحدة فقط» ينبهك تنبيه العملة المشفرة في كل مرة يعود فيها السعر ويصل إلى الحد من جديد.",
         "الأيقونات في الأداة",
         "الأعلام ورموز العملات المشفرة قبل رموز العملات",
+        "السعر في %s",
+        "اترك «إلى» فارغًا = سعر ذلك اليوم فقط",
     )
 
     private fun he() = arrayOf(
@@ -7325,6 +7381,8 @@ object I18n {
         "בלי „להודיע פעם אחת בלבד” התראת קריפטו מודיעה בכל פעם שהשער חוזר ומגיע שוב לגבול.",
         "סמלים בווידג'ט",
         "דגלים וסמלי קריפטו לפני קודי המטבע",
+        "שער ב־%s",
+        "השאירו את „עד” ריק = שער של אותו יום בלבד",
     )
 
     private fun hi() = arrayOf(
@@ -7574,6 +7632,8 @@ object I18n {
         "„केवल एक बार सूचित करें” बंद होने पर क्रिप्टो अलर्ट हर बार सूचित करता है जब दर लौटने के बाद फिर सीमा तक पहुँचती है।",
         "विजेट में आइकन",
         "मुद्रा कोड से पहले झंडे और क्रिप्टो प्रतीक",
+        "%s का भाव",
+        "“तक” खाली छोड़ें = केवल उस दिन का भाव",
     )
 
     private fun vi() = arrayOf(
@@ -7823,6 +7883,8 @@ object I18n {
         "Khi tắt „Chỉ thông báo một lần”, cảnh báo tiền mã hóa sẽ báo mỗi lần giá quay lại rồi chạm ngưỡng lần nữa.",
         "Biểu tượng trong tiện ích",
         "Cờ và ký hiệu tiền mã hóa trước mã tiền tệ",
+        "Tỷ giá ngày %s",
+        "Để trống “Đến” = tỷ giá của riêng ngày đó",
     )
 
 }
