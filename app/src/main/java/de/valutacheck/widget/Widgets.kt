@@ -207,7 +207,7 @@ object Widgets {
             val amount = Expr.evaluate(input) ?: 100.0
             val decimals = prefs.getInt("decimals", 4)
             // Bank-/Wechselgebühr wie in der App: nur von umgerechneten Beträgen abziehen
-            val fee = if (!prefs.getBoolean("feeOn", true)) 0f
+            val fee = if (!de.valutacheck.ui.feeOnFromPrefs(prefs)) 0f
                 else prefs.getFloat("feePercent", de.valutacheck.ui.DEFAULT_FEE).coerceIn(0f, 10f)
             val quick = (prefs.getString("quick", null)?.split(";")?.filter { it.isNotBlank() } ?: emptyList())
                 .let { if (it.size == 4) it else de.valutacheck.ui.DEFAULT_QUICK }

@@ -15,6 +15,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -166,20 +167,22 @@ fun MainScreen(
                     onTap = { i -> vm.applyQuick(i) },
                     onSave = { i, v -> vm.setQuick(i, v) },
                 )
-                Spacer(Modifier.height(6.dp))
+                // v2.32: Abstände je 4 dp kleiner, dafür ist die Zeile 48 dp hoch (Tippfläche),
+                // die sichtbaren Blasen bleiben 40 dp – optisch alles wie vorher
+                Spacer(Modifier.height(2.dp))
                 // v2.18: Kurs-Blase und Gebühr-Blase zusammen mittig (gleicher Abstand zu beiden
                 // Bildschirmrändern), beide 40 dp hoch
                 Row(
                     Modifier
                         .align(Alignment.CenterHorizontally)
                         .fillMaxWidth(0.94f)
-                        .height(40.dp),
+                        .height(48.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
                 ) {
                     UpdatedLine(state, vm, Modifier.weight(1f, fill = false))
                     FeeBadge(state, vm)
                 }
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(4.dp))
                 Box(
                     Modifier
                         // genauso breit wie das Tastenfeld darunter (90 %, mittig)
@@ -417,12 +420,16 @@ private fun UpdatedLine(state: UiState, vm: ConverterViewModel, modifier: Modifi
         state.loading -> tr(S.LOADING) to ""
         else -> tr(S.NO_RATES) to ""
     }
+    val tapSrc = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Row(
         modifier
             .fillMaxHeight()
+            // v2.32: Tippfläche 48 dp (ganze Zeile), sichtbare Blase 40 dp
+            .clickable(interactionSource = tapSrc, indication = null, onClickLabel = tr(S.REFRESH)) { vm.refresh() }
+            .padding(vertical = 4.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(Color.Black.copy(alpha = state.quickAlpha)) // v2.31: folgt der Button-Deckkraft
-            .clickable(onClickLabel = tr(S.REFRESH)) { vm.refresh() }
+            .indication(tapSrc, androidx.compose.foundation.LocalIndication.current)
             .padding(start = 7.dp, end = 11.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -496,13 +503,17 @@ private fun FeeBadge(state: UiState, vm: ConverterViewModel) {
     var open by remember { mutableStateOf(false) }
     val on = state.effectiveFee > 0f
     // gleich hoch wie die Kurs-Blase (Höhe kommt von der umgebenden Zeile)
+    val tapSrc = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     Box(Modifier.fillMaxHeight()) {
         Box(
             Modifier
                 .fillMaxHeight()
+                // v2.32: Tippfläche 48 dp, sichtbare Blase 40 dp
+                .clickable(interactionSource = tapSrc, indication = null, onClickLabel = tr(S.FEE)) { open = true }
+                .padding(vertical = 4.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .background(if (on) AppColors.GreenLight else Color.Black.copy(alpha = state.quickAlpha)) // v2.31
-                .clickable(onClickLabel = tr(S.FEE)) { open = true }
+                .indication(tapSrc, androidx.compose.foundation.LocalIndication.current)
                 .padding(horizontal = 10.dp),
             contentAlignment = Alignment.Center
         ) {

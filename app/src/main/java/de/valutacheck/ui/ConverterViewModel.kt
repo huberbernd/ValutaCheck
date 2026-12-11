@@ -51,7 +51,7 @@ data class UiState(
     /** Bank-/Wechselgebühr in % (0 = aus), wird nur von umgerechneten Beträgen abgezogen */
     val feePercent: Float = DEFAULT_FEE,
     /** Gebühr an/aus (Taste im Tastenfeld); der Prozentwert bleibt beim Ausschalten gespeichert */
-    val feeOn: Boolean = true,
+    val feeOn: Boolean = false,
     /** Zuletzt entfernte Währung (Code, Position) für „Rückgängig“; null = nichts zum Zurückholen */
     val lastRemoved: Pair<String, Int>? = null,
     /** Schriftgröße der Währungszeilen (1.0 = Standard) */
@@ -227,7 +227,7 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
             quickAlpha = prefs.getFloat("quickAlpha", DEFAULT_QUICK_ALPHA).coerceIn(0f, 1f),
             language = prefs.getString("language", "system") ?: "system",
             feePercent = prefs.getFloat("feePercent", DEFAULT_FEE).coerceIn(0f, 10f),
-            feeOn = prefs.getBoolean("feeOn", true),
+            feeOn = feeOnFromPrefs(prefs),
             textScale = prefs.getFloat("textScale", DEFAULT_TEXT_SCALE).coerceIn(0.7f, 1.15f),
             hexAccent = prefs.getString("hexAccent", "") ?: "",
             hexBg = prefs.getString("hexBg", "") ?: "",
@@ -547,6 +547,19 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setHeader(h: String) = set { it.copy(header = h) }
+
+    /** v2.32: Vorlage anwenden (Farben + Kopfbild); eigene Akzent-/Textfarbe wird aufgehoben */
+    fun applyTemplate(t: ThemeTemplate) {
+        AppColors.accentIndex = t.accent
+        AppColors.bgIndex = t.bg
+        set {
+            it.copy(
+                accent = t.accent, bgStyle = t.bg, header = t.header,
+                hexAccent = "", hexText = "", hexBg = t.hexBg, hexRow = t.hexRow, hexKey = t.hexKey,
+            )
+        }
+        applyHex()
+    }
 
     enum class HexTarget { ACCENT, BG, ROW, KEY, TEXT, SETTINGS_BG, CARD }
 

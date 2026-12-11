@@ -171,7 +171,8 @@ fun App(
     var widthPx by remember { androidx.compose.runtime.mutableFloatStateOf(1f) }
     var settleJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     fun peerFor(sc: Screen, dir: Float): Screen? = when (sc) {
-        Screen.Main -> if (dir > 0f) Screen.Settings
+        // v2.32: Einstellungen nur noch über das Zahnrad (rechts wischen öffnet nichts mehr)
+        Screen.Main -> if (dir > 0f) null
             else state.selected.firstOrNull { it != state.activeCode }?.let { Screen.Chart(state.activeCode, it) }
         Screen.Settings -> if (dir < 0f) Screen.Main else null
         // Chart: links wischen -> Vergleich, rechts -> Hauptseite; Vergleich: rechts -> Chart

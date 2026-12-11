@@ -663,7 +663,9 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
         try {
             val code = c.responseCode
             if (code !in 200..299) throw IOException("HTTP $code")
-            return c.inputStream.bufferedReader().use { it.readText() }
+            // v2.32: höchstens 5 MB je Abruf (angekündigte Größe vorab prüfen, dann beim Lesen zählen)
+            if (c.contentLengthLong > Net.MAX_TEXT_BYTES) throw IOException("Antwort zu groß")
+            return Net.readText(c.inputStream)
         } finally {
             c.disconnect()
         }

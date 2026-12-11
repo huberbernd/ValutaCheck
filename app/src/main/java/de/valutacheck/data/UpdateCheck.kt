@@ -77,7 +77,8 @@ object UpdateCheck {
                     c.setRequestProperty("Accept", "application/vnd.github+json")
                     c.setRequestProperty("User-Agent", "ValutaCheck-Android")
                     if (c.responseCode != 200) return@runCatching null
-                    val j = JSONObject(c.inputStream.bufferedReader().use { it.readText() })
+                    if (c.contentLengthLong > Net.MAX_TEXT_BYTES) return@runCatching null
+                    val j = JSONObject(Net.readText(c.inputStream))
                     val tag = j.optString("tag_name")
                     if (tag.isEmpty()) return@runCatching null
                     // direkt die APK, sonst die Release-Seite

@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -161,7 +161,7 @@ object I18n {
         "Jetzt aktualisieren",
         "Wird aktualisiert …",
         "Bedienung",
-        "• Zeile antippen: Betrag eingeben\n• Währungscode antippen: Währungen hinzufügen oder entfernen\n• Zeile lange drücken und ziehen: sortieren\n• Zeile nach rechts wischen: entfernen (mit Rückgängig)\n• Nach links wischen: Kursverlauf (Chart)\n• Außerhalb der Liste nach rechts wischen: Einstellungen\n• Schnelltaste antippen: Betrag übernehmen, lange drücken: ändern\n• Kurs-Blase antippen: Kurse aktualisieren\n• Gebühr-Blase: Gebühr wählen, %-Taste: Gebühr an/aus\n• Löschtaste lange drücken: alles löschen\n• Pfeiltaste: Tastenfeld ausblenden\n• +: mehrere Währungen auf einmal auswählen\n• Chart: nach links wischen = Vergleich, Kalender = eigener Zeitraum oder Kurs an einem Datum\n• Währungen vom …: Notenbank-Kurse (einmal pro Werktag), Krypto: Livekurse (höchstens alle 10 Min. neu)",
+        "• Zeile antippen: Betrag eingeben\n• Währungscode antippen: Währungen hinzufügen oder entfernen\n• Zeile lange drücken und ziehen: sortieren\n• Zeile nach rechts wischen: entfernen (mit Rückgängig)\n• Nach links wischen: Kursverlauf (Chart)\n• ⚙: Einstellungen\n• Schnelltaste antippen: Betrag übernehmen, lange drücken: ändern\n• Kurs-Blase antippen: Kurse aktualisieren\n• Gebühr-Blase: Gebühr wählen, %-Taste: Gebühr an/aus\n• Löschtaste lange drücken: alles löschen\n• Pfeiltaste: Tastenfeld ausblenden\n• +: mehrere Währungen auf einmal auswählen\n• Chart: nach links wischen = Vergleich, Kalender = eigener Zeitraum oder Kurs an einem Datum\n• Währungen vom …: Notenbank-Kurse (einmal pro Werktag), Krypto: Livekurse (höchstens alle 10 Min. neu)",
         "Keine Werbung, kein Tracking. Offline werden die zuletzt geladenen Kurse verwendet.",
         "Richtung tauschen",
         "Tage",
@@ -290,6 +290,13 @@ object I18n {
         "vor %d Std.",
         "vor %d Tg.",
         "Livekurse",
+        "Vorlagen",
+        "Standard",
+        "Nacht",
+        "Abendrot",
+        "Wald",
+        "Wüste",
+        "Hell",
     )
 
     private fun en() = arrayOf(
@@ -347,7 +354,7 @@ object I18n {
         "Update now",
         "Updating …",
         "How to use",
-        "• Tap a row: enter amount\n• Tap currency code: add or remove currencies\n• Long-press a row and drag: reorder\n• Swipe a row right: remove (with undo)\n• Swipe left: rate history (chart)\n• Swipe right outside the list: settings\n• Tap a quick button: use amount, long-press: edit\n• Tap the rates bubble: refresh rates\n• Fee bubble: choose fee, % key: fee on/off\n• Long-press delete key: clear all\n• Arrow key: hide keypad\n• +: select several currencies at once\n• Chart: swipe left = compare, calendar = custom range or rate on a date\n• Currencies as of …: central bank rates (once per business day), crypto: live rates (refreshed at most every 10 min)",
+        "• Tap a row: enter amount\n• Tap currency code: add or remove currencies\n• Long-press a row and drag: reorder\n• Swipe a row right: remove (with undo)\n• Swipe left: rate history (chart)\n• ⚙: settings\n• Tap a quick button: use amount, long-press: edit\n• Tap the rates bubble: refresh rates\n• Fee bubble: choose fee, % key: fee on/off\n• Long-press delete key: clear all\n• Arrow key: hide keypad\n• +: select several currencies at once\n• Chart: swipe left = compare, calendar = custom range or rate on a date\n• Currencies as of …: central bank rates (once per business day), crypto: live rates (refreshed at most every 10 min)",
         "No ads, no tracking. Offline, the last loaded rates are used.",
         "Swap direction",
         "days",
@@ -476,6 +483,13 @@ object I18n {
         "%d h ago",
         "%d d ago",
         "Live rates",
+        "Templates",
+        "Default",
+        "Night",
+        "Sunset",
+        "Forest",
+        "Desert",
+        "Light",
     )
 
     private fun ru() = arrayOf(
@@ -533,7 +547,7 @@ object I18n {
         "Обновить сейчас",
         "Обновление …",
         "Управление",
-        "• Нажать строку: ввести сумму\n• Нажать код валюты: добавить или убрать валюты\n• Долгое нажатие на строку и перетаскивание: сортировка\n• Смахнуть строку вправо: удалить (с отменой)\n• Смахнуть влево: история курса (график)\n• Смахнуть вправо вне списка: настройки\n• Нажать быструю кнопку: подставить сумму, долгое нажатие: изменить\n• Нажать пузырь курсов: обновить курсы\n• Пузырь комиссии: выбрать комиссию, клавиша %: комиссия вкл/выкл\n• Долгое нажатие на ⌫: стереть всё\n• Клавиша со стрелкой: скрыть клавиатуру\n• +: выбрать несколько валют сразу\n• График: смахнуть влево = сравнение, календарь = свой период или курс на дату\n• Валюты на …: курсы центробанка (раз в рабочий день), крипто: онлайн-курсы (не чаще раза в 10 мин)",
+        "• Нажать строку: ввести сумму\n• Нажать код валюты: добавить или убрать валюты\n• Долгое нажатие на строку и перетаскивание: сортировка\n• Смахнуть строку вправо: удалить (с отменой)\n• Смахнуть влево: история курса (график)\n• ⚙: настройки\n• Нажать быструю кнопку: подставить сумму, долгое нажатие: изменить\n• Нажать пузырь курсов: обновить курсы\n• Пузырь комиссии: выбрать комиссию, клавиша %: комиссия вкл/выкл\n• Долгое нажатие на ⌫: стереть всё\n• Клавиша со стрелкой: скрыть клавиатуру\n• +: выбрать несколько валют сразу\n• График: смахнуть влево = сравнение, календарь = свой период или курс на дату\n• Валюты на …: курсы центробанка (раз в рабочий день), крипто: онлайн-курсы (не чаще раза в 10 мин)",
         "Без рекламы и слежки. Без сети используются последние загруженные курсы.",
         "Поменять направление",
         "дн.",
@@ -662,6 +676,13 @@ object I18n {
         "%d ч назад",
         "%d дн. назад",
         "Онлайн-курсы",
+        "Шаблоны",
+        "Стандарт",
+        "Ночь",
+        "Закат",
+        "Лес",
+        "Пустыня",
+        "Светлая",
     )
 
     private fun be() = arrayOf(
@@ -719,7 +740,7 @@ object I18n {
         "Абнавіць зараз",
         "Абнаўленне …",
         "Кіраванне",
-        "• Націснуць радок: увесці суму\n• Націснуць код валюты: дадаць або прыбраць валюты\n• Доўгае націсканне на радок і перацягванне: сартаванне\n• Змахнуць радок управа: выдаліць (з адменай)\n• Змахнуць улева: гісторыя курсу (графік)\n• Змахнуць управа па-за спісам: налады\n• Націснуць хуткую кнопку: падставіць суму, доўгае націсканне: змяніць\n• Націснуць бурбалку курсаў: абнавіць курсы\n• Бурбалка камісіі: выбраць камісію, клавіша %: камісія ўкл/выкл\n• Доўгае націсканне на ⌫: сцерці ўсё\n• Клавіша са стрэлкай: схаваць клавіятуру\n• +: выбраць некалькі валют адразу\n• Графік: змахнуць улева = параўнанне, каляндар = свой перыяд або курс на дату\n• Валюты на …: курсы цэнтрабанка (раз у працоўны дзень), крыпта: анлайн-курсы (не часцей за раз у 10 хв)",
+        "• Націснуць радок: увесці суму\n• Націснуць код валюты: дадаць або прыбраць валюты\n• Доўгае націсканне на радок і перацягванне: сартаванне\n• Змахнуць радок управа: выдаліць (з адменай)\n• Змахнуць улева: гісторыя курсу (графік)\n• ⚙: налады\n• Націснуць хуткую кнопку: падставіць суму, доўгае націсканне: змяніць\n• Націснуць бурбалку курсаў: абнавіць курсы\n• Бурбалка камісіі: выбраць камісію, клавіша %: камісія ўкл/выкл\n• Доўгае націсканне на ⌫: сцерці ўсё\n• Клавіша са стрэлкай: схаваць клавіятуру\n• +: выбраць некалькі валют адразу\n• Графік: змахнуць улева = параўнанне, каляндар = свой перыяд або курс на дату\n• Валюты на …: курсы цэнтрабанка (раз у працоўны дзень), крыпта: анлайн-курсы (не часцей за раз у 10 хв)",
         "Без рэкламы і сачэння. Без сеткі выкарыстоўваюцца апошнія загружаныя курсы.",
         "Памяняць кірунак",
         "дз.",
@@ -848,6 +869,13 @@ object I18n {
         "%d гадз таму",
         "%d дз таму",
         "Анлайн-курсы",
+        "Шаблоны",
+        "Стандарт",
+        "Ноч",
+        "Захад",
+        "Лес",
+        "Пустыня",
+        "Светлая",
     )
 
     private fun uk() = arrayOf(
@@ -905,7 +933,7 @@ object I18n {
         "Оновити зараз",
         "Оновлення …",
         "Керування",
-        "• Натиснути рядок: ввести суму\n• Натиснути код валюти: додати або прибрати валюти\n• Довге натискання на рядок і перетягування: сортування\n• Змахнути рядок праворуч: видалити (з скасуванням)\n• Змахнути ліворуч: історія курсу (графік)\n• Змахнути праворуч поза списком: налаштування\n• Натиснути швидку кнопку: підставити суму, довге натискання: змінити\n• Натиснути бульбашку курсів: оновити курси\n• Бульбашка комісії: вибрати комісію, клавіша %: комісія увімк/вимк\n• Довге натискання на ⌫: стерти все\n• Клавіша зі стрілкою: сховати клавіатуру\n• +: вибрати кілька валют одразу\n• Графік: змахнути ліворуч = порівняння, календар = свій період або курс на дату\n• Валюти на …: курси центробанку (раз на робочий день), крипто: онлайн-курси (не частіше ніж раз на 10 хв)",
+        "• Натиснути рядок: ввести суму\n• Натиснути код валюти: додати або прибрати валюти\n• Довге натискання на рядок і перетягування: сортування\n• Змахнути рядок праворуч: видалити (з скасуванням)\n• Змахнути ліворуч: історія курсу (графік)\n• ⚙: налаштування\n• Натиснути швидку кнопку: підставити суму, довге натискання: змінити\n• Натиснути бульбашку курсів: оновити курси\n• Бульбашка комісії: вибрати комісію, клавіша %: комісія увімк/вимк\n• Довге натискання на ⌫: стерти все\n• Клавіша зі стрілкою: сховати клавіатуру\n• +: вибрати кілька валют одразу\n• Графік: змахнути ліворуч = порівняння, календар = свій період або курс на дату\n• Валюти на …: курси центробанку (раз на робочий день), крипто: онлайн-курси (не частіше ніж раз на 10 хв)",
         "Без реклами та стеження. Без мережі використовуються останні завантажені курси.",
         "Змінити напрямок",
         "дн.",
@@ -1034,6 +1062,13 @@ object I18n {
         "%d год тому",
         "%d дн. тому",
         "Онлайн-курси",
+        "Шаблони",
+        "Стандарт",
+        "Ніч",
+        "Захід",
+        "Ліс",
+        "Пустеля",
+        "Світла",
     )
 
     private fun pl() = arrayOf(
@@ -1091,7 +1126,7 @@ object I18n {
         "Aktualizuj teraz",
         "Aktualizowanie …",
         "Obsługa",
-        "• Dotknij wiersza: wpisz kwotę\n• Dotknij kodu waluty: dodaj lub usuń waluty\n• Przytrzymaj wiersz i przeciągnij: sortuj\n• Przesuń wiersz w prawo: usuń (z cofnięciem)\n• Przesuń w lewo: historia kursu (wykres)\n• Przesuń w prawo poza listą: ustawienia\n• Dotknij szybkiego przycisku: użyj kwoty, przytrzymaj: zmień\n• Dotknij dymka kursów: odśwież kursy\n• Dymek opłaty: wybierz opłatę, klawisz %: opłata wł./wył.\n• Przytrzymaj ⌫: wyczyść wszystko\n• Klawisz strzałki: ukryj klawiaturę\n• +: wybierz kilka walut naraz\n• Wykres: w lewo = porównanie, kalendarz = własny okres lub kurs z dnia\n• Waluty z …: kursy banku centralnego (raz w dzień roboczy), krypto: kursy na żywo (najwyżej co 10 min)",
+        "• Dotknij wiersza: wpisz kwotę\n• Dotknij kodu waluty: dodaj lub usuń waluty\n• Przytrzymaj wiersz i przeciągnij: sortuj\n• Przesuń wiersz w prawo: usuń (z cofnięciem)\n• Przesuń w lewo: historia kursu (wykres)\n• ⚙: ustawienia\n• Dotknij szybkiego przycisku: użyj kwoty, przytrzymaj: zmień\n• Dotknij dymka kursów: odśwież kursy\n• Dymek opłaty: wybierz opłatę, klawisz %: opłata wł./wył.\n• Przytrzymaj ⌫: wyczyść wszystko\n• Klawisz strzałki: ukryj klawiaturę\n• +: wybierz kilka walut naraz\n• Wykres: w lewo = porównanie, kalendarz = własny okres lub kurs z dnia\n• Waluty z …: kursy banku centralnego (raz w dzień roboczy), krypto: kursy na żywo (najwyżej co 10 min)",
         "Bez reklam i śledzenia. Offline używane są ostatnio wczytane kursy.",
         "Zamień kierunek",
         "dni",
@@ -1220,6 +1255,13 @@ object I18n {
         "%d godz. temu",
         "%d dni temu",
         "Kursy na żywo",
+        "Szablony",
+        "Standard",
+        "Noc",
+        "Zachód",
+        "Las",
+        "Pustynia",
+        "Jasny",
     )
 
     private fun lt() = arrayOf(
@@ -1277,7 +1319,7 @@ object I18n {
         "Atnaujinti dabar",
         "Atnaujinama …",
         "Naudojimas",
-        "• Bakstelėkite eilutę: įvesti sumą\n• Bakstelėkite valiutos kodą: pridėti arba pašalinti valiutas\n• Ilgai paspauskite eilutę ir tempkite: rikiuoti\n• Braukite eilutę į dešinę: pašalinti (su atšaukimu)\n• Braukite į kairę: kurso istorija (grafikas)\n• Braukite į dešinę už sąrašo: nustatymai\n• Bakstelėkite greitąjį mygtuką: naudoti sumą, ilgai paspauskite: keisti\n• Bakstelėkite kursų burbulą: atnaujinti kursus\n• Mokesčio burbulas: pasirinkti mokestį, klavišas %: mokestis įj./išj.\n• Ilgai palaikykite ⌫: išvalyti viską\n• Rodyklės klavišas: slėpti klaviatūrą\n• +: pasirinkti kelias valiutas iš karto\n• Grafikas: į kairę = palyginimas, kalendorius = savas laikotarpis arba kursas datai\n• Valiutos …: centrinio banko kursai (kartą per darbo dieną), kripto: kursai realiu laiku (ne dažniau kaip kas 10 min.)",
+        "• Bakstelėkite eilutę: įvesti sumą\n• Bakstelėkite valiutos kodą: pridėti arba pašalinti valiutas\n• Ilgai paspauskite eilutę ir tempkite: rikiuoti\n• Braukite eilutę į dešinę: pašalinti (su atšaukimu)\n• Braukite į kairę: kurso istorija (grafikas)\n• ⚙: nustatymai\n• Bakstelėkite greitąjį mygtuką: naudoti sumą, ilgai paspauskite: keisti\n• Bakstelėkite kursų burbulą: atnaujinti kursus\n• Mokesčio burbulas: pasirinkti mokestį, klavišas %: mokestis įj./išj.\n• Ilgai palaikykite ⌫: išvalyti viską\n• Rodyklės klavišas: slėpti klaviatūrą\n• +: pasirinkti kelias valiutas iš karto\n• Grafikas: į kairę = palyginimas, kalendorius = savas laikotarpis arba kursas datai\n• Valiutos …: centrinio banko kursai (kartą per darbo dieną), kripto: kursai realiu laiku (ne dažniau kaip kas 10 min.)",
         "Be reklamų ir sekimo. Neprisijungus naudojami paskutiniai įkelti kursai.",
         "Sukeisti kryptį",
         "d.",
@@ -1406,6 +1448,13 @@ object I18n {
         "prieš %d val.",
         "prieš %d d.",
         "Kursai realiu laiku",
+        "Šablonai",
+        "Standartinis",
+        "Naktis",
+        "Saulėlydis",
+        "Miškas",
+        "Dykuma",
+        "Šviesus",
     )
 
     private fun lv() = arrayOf(
@@ -1463,7 +1512,7 @@ object I18n {
         "Atjaunināt tagad",
         "Atjaunina …",
         "Lietošana",
-        "• Pieskarieties rindai: ievadīt summu\n• Pieskarieties valūtas kodam: pievienot vai noņemt valūtas\n• Ilgi turiet rindu un velciet: kārtot\n• Pavelciet rindu pa labi: noņemt (ar atsaukšanu)\n• Pavelciet pa kreisi: kursa vēsture (grafiks)\n• Pavelciet pa labi ārpus saraksta: iestatījumi\n• Pieskarieties ātrajai pogai: izmantot summu, ilgi turiet: mainīt\n• Pieskarieties kursu burbulim: atjaunināt kursus\n• Komisijas burbulis: izvēlēties komisiju, taustiņš %: komisija iesl./izsl.\n• Ilgi turiet ⌫: dzēst visu\n• Bultiņas taustiņš: paslēpt tastatūru\n• +: izvēlēties vairākas valūtas uzreiz\n• Grafiks: pa kreisi = salīdzinājums, kalendārs = savs periods vai kurss datumā\n• Valūtas uz …: centrālās bankas kursi (reizi darbdienā), kripto: tiešsaistes kursi (ne biežāk kā ik 10 min.)",
+        "• Pieskarieties rindai: ievadīt summu\n• Pieskarieties valūtas kodam: pievienot vai noņemt valūtas\n• Ilgi turiet rindu un velciet: kārtot\n• Pavelciet rindu pa labi: noņemt (ar atsaukšanu)\n• Pavelciet pa kreisi: kursa vēsture (grafiks)\n• ⚙: iestatījumi\n• Pieskarieties ātrajai pogai: izmantot summu, ilgi turiet: mainīt\n• Pieskarieties kursu burbulim: atjaunināt kursus\n• Komisijas burbulis: izvēlēties komisiju, taustiņš %: komisija iesl./izsl.\n• Ilgi turiet ⌫: dzēst visu\n• Bultiņas taustiņš: paslēpt tastatūru\n• +: izvēlēties vairākas valūtas uzreiz\n• Grafiks: pa kreisi = salīdzinājums, kalendārs = savs periods vai kurss datumā\n• Valūtas uz …: centrālās bankas kursi (reizi darbdienā), kripto: tiešsaistes kursi (ne biežāk kā ik 10 min.)",
         "Bez reklāmām un izsekošanas. Bezsaistē tiek izmantoti pēdējie ielādētie kursi.",
         "Mainīt virzienu",
         "d.",
@@ -1592,6 +1641,13 @@ object I18n {
         "pirms %d st.",
         "pirms %d d.",
         "Tiešsaistes kursi",
+        "Veidnes",
+        "Standarta",
+        "Nakts",
+        "Saulriets",
+        "Mežs",
+        "Tuksnesis",
+        "Gaišs",
     )
 
     private fun et() = arrayOf(
@@ -1649,7 +1705,7 @@ object I18n {
         "Uuenda kohe",
         "Uuendamine …",
         "Kasutamine",
-        "• Puuduta rida: sisesta summa\n• Puuduta valuutakoodi: lisa või eemalda valuutasid\n• Hoia rida all ja lohista: sorteeri\n• Libista rida paremale: eemalda (tagasivõtmisega)\n• Libista vasakule: kursiajalugu (graafik)\n• Libista paremale väljaspool loendit: seaded\n• Puuduta kiirnuppu: kasuta summat, hoia all: muuda\n• Puuduta kursimulli: värskenda kursse\n• Tasu mull: vali tasu, klahv %: tasu sees/väljas\n• Hoia ⌫ all: kustuta kõik\n• Noole klahv: peida klaviatuur\n• +: vali korraga mitu valuutat\n• Graafik: vasakule = võrdlus, kalender = oma periood või kurss kuupäeval\n• Valuutad seisuga …: keskpanga kursid (kord tööpäevas), krüpto: reaalajas kursid (kõige rohkem iga 10 min järel)",
+        "• Puuduta rida: sisesta summa\n• Puuduta valuutakoodi: lisa või eemalda valuutasid\n• Hoia rida all ja lohista: sorteeri\n• Libista rida paremale: eemalda (tagasivõtmisega)\n• Libista vasakule: kursiajalugu (graafik)\n• ⚙: seaded\n• Puuduta kiirnuppu: kasuta summat, hoia all: muuda\n• Puuduta kursimulli: värskenda kursse\n• Tasu mull: vali tasu, klahv %: tasu sees/väljas\n• Hoia ⌫ all: kustuta kõik\n• Noole klahv: peida klaviatuur\n• +: vali korraga mitu valuutat\n• Graafik: vasakule = võrdlus, kalender = oma periood või kurss kuupäeval\n• Valuutad seisuga …: keskpanga kursid (kord tööpäevas), krüpto: reaalajas kursid (kõige rohkem iga 10 min järel)",
         "Reklaamideta ja jälgimiseta. Võrguühenduseta kasutatakse viimati laaditud kursse.",
         "Vaheta suunda",
         "p",
@@ -1778,6 +1834,13 @@ object I18n {
         "%d h tagasi",
         "%d p tagasi",
         "Reaalajas kursid",
+        "Mallid",
+        "Vaikimisi",
+        "Öö",
+        "Päikeseloojang",
+        "Mets",
+        "Kõrb",
+        "Hele",
     )
 
     private fun fr() = arrayOf(
@@ -1835,7 +1898,7 @@ object I18n {
         "Actualiser maintenant",
         "Actualisation …",
         "Utilisation",
-        "• Appuyer sur une ligne : saisir un montant\n• Appuyer sur le code : ajouter ou retirer des devises\n• Appui long sur une ligne et glisser : trier\n• Balayer une ligne vers la droite : supprimer (avec annulation)\n• Balayer vers la gauche : historique du cours (graphique)\n• Balayer vers la droite hors de la liste : réglages\n• Appuyer sur un bouton rapide : utiliser le montant, appui long : modifier\n• Appuyer sur la bulle des cours : actualiser\n• Bulle des frais : choisir les frais, touche % : frais activés/désactivés\n• Appui long sur ⌫ : tout effacer\n• Touche flèche : masquer le clavier\n• + : choisir plusieurs devises à la fois\n• Graphique : vers la gauche = comparaison, calendrier = période libre ou cours à une date\n• Devises du … : cours de la banque centrale (une fois par jour ouvré), crypto : cours en direct (au plus toutes les 10 min)",
+        "• Appuyer sur une ligne : saisir un montant\n• Appuyer sur le code : ajouter ou retirer des devises\n• Appui long sur une ligne et glisser : trier\n• Balayer une ligne vers la droite : supprimer (avec annulation)\n• Balayer vers la gauche : historique du cours (graphique)\n• ⚙: réglages\n• Appuyer sur un bouton rapide : utiliser le montant, appui long : modifier\n• Appuyer sur la bulle des cours : actualiser\n• Bulle des frais : choisir les frais, touche % : frais activés/désactivés\n• Appui long sur ⌫ : tout effacer\n• Touche flèche : masquer le clavier\n• + : choisir plusieurs devises à la fois\n• Graphique : vers la gauche = comparaison, calendrier = période libre ou cours à une date\n• Devises du … : cours de la banque centrale (une fois par jour ouvré), crypto : cours en direct (au plus toutes les 10 min)",
         "Sans publicité ni suivi. Hors ligne, les derniers taux chargés sont utilisés.",
         "Inverser",
         "jours",
@@ -1964,6 +2027,13 @@ object I18n {
         "il y a %d h",
         "il y a %d j",
         "Cours en direct",
+        "Modèles",
+        "Standard",
+        "Nuit",
+        "Coucher de soleil",
+        "Forêt",
+        "Désert",
+        "Clair",
     )
 
     private fun es() = arrayOf(
@@ -2021,7 +2091,7 @@ object I18n {
         "Actualizar ahora",
         "Actualizando …",
         "Uso",
-        "• Tocar una fila: introducir importe\n• Tocar el código: añadir o quitar monedas\n• Mantener pulsada una fila y arrastrar: ordenar\n• Deslizar una fila a la derecha: quitar (con deshacer)\n• Deslizar a la izquierda: historial del tipo (gráfico)\n• Deslizar a la derecha fuera de la lista: ajustes\n• Tocar un botón rápido: usar importe, mantener pulsado: editar\n• Tocar la burbuja de tipos: actualizar\n• Burbuja de comisión: elegir comisión, tecla %: comisión sí/no\n• Mantén pulsado ⌫: borrar todo\n• Tecla de flecha: ocultar teclado\n• +: elegir varias monedas a la vez\n• Gráfico: a la izquierda = comparar, calendario = periodo propio o tipo en una fecha\n• Monedas del …: tipos del banco central (una vez por día hábil), cripto: tipos en vivo (como mucho cada 10 min)",
+        "• Tocar una fila: introducir importe\n• Tocar el código: añadir o quitar monedas\n• Mantener pulsada una fila y arrastrar: ordenar\n• Deslizar una fila a la derecha: quitar (con deshacer)\n• Deslizar a la izquierda: historial del tipo (gráfico)\n• ⚙: ajustes\n• Tocar un botón rápido: usar importe, mantener pulsado: editar\n• Tocar la burbuja de tipos: actualizar\n• Burbuja de comisión: elegir comisión, tecla %: comisión sí/no\n• Mantén pulsado ⌫: borrar todo\n• Tecla de flecha: ocultar teclado\n• +: elegir varias monedas a la vez\n• Gráfico: a la izquierda = comparar, calendario = periodo propio o tipo en una fecha\n• Monedas del …: tipos del banco central (una vez por día hábil), cripto: tipos en vivo (como mucho cada 10 min)",
         "Sin anuncios ni rastreo. Sin conexión se usan los últimos tipos cargados.",
         "Invertir dirección",
         "días",
@@ -2150,6 +2220,13 @@ object I18n {
         "hace %d h",
         "hace %d d",
         "Tipos en vivo",
+        "Plantillas",
+        "Estándar",
+        "Noche",
+        "Atardecer",
+        "Bosque",
+        "Desierto",
+        "Claro",
     )
 
     private fun it() = arrayOf(
@@ -2207,7 +2284,7 @@ object I18n {
         "Aggiorna ora",
         "Aggiornamento …",
         "Utilizzo",
-        "• Tocca una riga: inserisci importo\n• Tocca il codice: aggiungi o rimuovi valute\n• Tieni premuta una riga e trascina: ordina\n• Scorri una riga a destra: rimuovi (con annulla)\n• Scorri a sinistra: storico del cambio (grafico)\n• Scorri a destra fuori dall'elenco: impostazioni\n• Tocca un tasto rapido: usa l'importo, tieni premuto: modifica\n• Tocca la bolla dei cambi: aggiorna\n• Bolla commissione: scegli commissione, tasto %: commissione sì/no\n• Tieni premuto ⌫: cancella tutto\n• Tasto freccia: nascondi tastierino\n• +: scegli più valute insieme\n• Grafico: a sinistra = confronto, calendario = periodo personale o cambio a una data\n• Valute del …: cambi della banca centrale (una volta per giorno lavorativo), cripto: cambi in tempo reale (al massimo ogni 10 min)",
+        "• Tocca una riga: inserisci importo\n• Tocca il codice: aggiungi o rimuovi valute\n• Tieni premuta una riga e trascina: ordina\n• Scorri una riga a destra: rimuovi (con annulla)\n• Scorri a sinistra: storico del cambio (grafico)\n• ⚙: impostazioni\n• Tocca un tasto rapido: usa l'importo, tieni premuto: modifica\n• Tocca la bolla dei cambi: aggiorna\n• Bolla commissione: scegli commissione, tasto %: commissione sì/no\n• Tieni premuto ⌫: cancella tutto\n• Tasto freccia: nascondi tastierino\n• +: scegli più valute insieme\n• Grafico: a sinistra = confronto, calendario = periodo personale o cambio a una data\n• Valute del …: cambi della banca centrale (una volta per giorno lavorativo), cripto: cambi in tempo reale (al massimo ogni 10 min)",
         "Senza pubblicità né tracciamento. Offline vengono usati gli ultimi cambi caricati.",
         "Inverti direzione",
         "giorni",
@@ -2336,6 +2413,13 @@ object I18n {
         "%d h fa",
         "%d g fa",
         "Cambi in tempo reale",
+        "Modelli",
+        "Standard",
+        "Notte",
+        "Tramonto",
+        "Bosco",
+        "Deserto",
+        "Chiaro",
     )
 
     private fun pt() = arrayOf(
@@ -2393,7 +2477,7 @@ object I18n {
         "Atualizar agora",
         "A atualizar …",
         "Utilização",
-        "• Tocar numa linha: inserir valor\n• Tocar no código: adicionar ou remover moedas\n• Toque longo numa linha e arrastar: ordenar\n• Deslizar uma linha para a direita: remover (com desfazer)\n• Deslizar para a esquerda: histórico da cotação (gráfico)\n• Deslizar para a direita fora da lista: definições\n• Tocar num botão rápido: usar valor, toque longo: editar\n• Tocar na bolha das cotações: atualizar\n• Bolha da taxa: escolher taxa, tecla %: taxa ligada/desligada\n• Toque longo em ⌫: apagar tudo\n• Tecla de seta: ocultar teclado\n• +: escolher várias moedas de uma vez\n• Gráfico: para a esquerda = comparar, calendário = período próprio ou cotação numa data\n• Moedas de …: cotações do banco central (uma vez por dia útil), cripto: cotações ao vivo (no máximo a cada 10 min)",
+        "• Tocar numa linha: inserir valor\n• Tocar no código: adicionar ou remover moedas\n• Toque longo numa linha e arrastar: ordenar\n• Deslizar uma linha para a direita: remover (com desfazer)\n• Deslizar para a esquerda: histórico da cotação (gráfico)\n• ⚙: definições\n• Tocar num botão rápido: usar valor, toque longo: editar\n• Tocar na bolha das cotações: atualizar\n• Bolha da taxa: escolher taxa, tecla %: taxa ligada/desligada\n• Toque longo em ⌫: apagar tudo\n• Tecla de seta: ocultar teclado\n• +: escolher várias moedas de uma vez\n• Gráfico: para a esquerda = comparar, calendário = período próprio ou cotação numa data\n• Moedas de …: cotações do banco central (uma vez por dia útil), cripto: cotações ao vivo (no máximo a cada 10 min)",
         "Sem anúncios nem rastreio. Offline são usadas as últimas taxas carregadas.",
         "Inverter direção",
         "dias",
@@ -2522,6 +2606,13 @@ object I18n {
         "há %d h",
         "há %d d",
         "Cotações ao vivo",
+        "Modelos",
+        "Padrão",
+        "Noite",
+        "Pôr do sol",
+        "Floresta",
+        "Deserto",
+        "Claro",
     )
 
     private fun nl() = arrayOf(
@@ -2579,7 +2670,7 @@ object I18n {
         "Nu bijwerken",
         "Bijwerken …",
         "Bediening",
-        "• Tik op een rij: bedrag invoeren\n• Tik op de valutacode: valuta toevoegen of verwijderen\n• Rij lang indrukken en slepen: sorteren\n• Rij naar rechts vegen: verwijderen (met ongedaan maken)\n• Naar links vegen: koersverloop (grafiek)\n• Buiten de lijst naar rechts vegen: instellingen\n• Tik op een snelknop: bedrag gebruiken, lang indrukken: wijzigen\n• Tik op de koersbel: koersen vernieuwen\n• Kostenbel: kosten kiezen, %-toets: kosten aan/uit\n• ⌫ lang indrukken: alles wissen\n• Pijltoets: toetsenblok verbergen\n• +: meerdere valuta tegelijk kiezen\n• Grafiek: naar links = vergelijken, kalender = eigen periode of koers op een datum\n• Valuta van …: koersen van de centrale bank (één keer per werkdag), crypto: livekoersen (hooguit elke 10 min)",
+        "• Tik op een rij: bedrag invoeren\n• Tik op de valutacode: valuta toevoegen of verwijderen\n• Rij lang indrukken en slepen: sorteren\n• Rij naar rechts vegen: verwijderen (met ongedaan maken)\n• Naar links vegen: koersverloop (grafiek)\n• ⚙: instellingen\n• Tik op een snelknop: bedrag gebruiken, lang indrukken: wijzigen\n• Tik op de koersbel: koersen vernieuwen\n• Kostenbel: kosten kiezen, %-toets: kosten aan/uit\n• ⌫ lang indrukken: alles wissen\n• Pijltoets: toetsenblok verbergen\n• +: meerdere valuta tegelijk kiezen\n• Grafiek: naar links = vergelijken, kalender = eigen periode of koers op een datum\n• Valuta van …: koersen van de centrale bank (één keer per werkdag), crypto: livekoersen (hooguit elke 10 min)",
         "Geen reclame, geen tracking. Offline worden de laatst geladen koersen gebruikt.",
         "Richting omdraaien",
         "dagen",
@@ -2708,6 +2799,13 @@ object I18n {
         "%d u geleden",
         "%d d geleden",
         "Livekoersen",
+        "Sjablonen",
+        "Standaard",
+        "Nacht",
+        "Zonsondergang",
+        "Bos",
+        "Woestijn",
+        "Licht",
     )
 
     private fun tr() = arrayOf(
@@ -2765,7 +2863,7 @@ object I18n {
         "Şimdi güncelle",
         "Güncelleniyor …",
         "Kullanım",
-        "• Satıra dokun: tutar gir\n• Para birimi koduna dokun: para birimi ekle veya kaldır\n• Satıra uzun bas ve sürükle: sırala\n• Satırı sağa kaydır: kaldır (geri alınabilir)\n• Sola kaydır: kur geçmişi (grafik)\n• Liste dışında sağa kaydır: ayarlar\n• Hızlı tuşa dokun: tutarı kullan, uzun bas: düzenle\n• Kur balonuna dokun: kurları yenile\n• Ücret balonu: ücret seç, % tuşu: ücret açık/kapalı\n• ⌫ tuşuna uzun bas: tümünü sil\n• Ok tuşu: tuş takımını gizle\n• +: aynı anda birden çok para birimi seç\n• Grafik: sola = karşılaştır, takvim = özel dönem veya bir tarihteki kur\n• Para birimleri …: merkez bankası kurları (iş günü başına bir kez), kripto: canlı kurlar (en fazla 10 dk'da bir)",
+        "• Satıra dokun: tutar gir\n• Para birimi koduna dokun: para birimi ekle veya kaldır\n• Satıra uzun bas ve sürükle: sırala\n• Satırı sağa kaydır: kaldır (geri alınabilir)\n• Sola kaydır: kur geçmişi (grafik)\n• ⚙: ayarlar\n• Hızlı tuşa dokun: tutarı kullan, uzun bas: düzenle\n• Kur balonuna dokun: kurları yenile\n• Ücret balonu: ücret seç, % tuşu: ücret açık/kapalı\n• ⌫ tuşuna uzun bas: tümünü sil\n• Ok tuşu: tuş takımını gizle\n• +: aynı anda birden çok para birimi seç\n• Grafik: sola = karşılaştır, takvim = özel dönem veya bir tarihteki kur\n• Para birimleri …: merkez bankası kurları (iş günü başına bir kez), kripto: canlı kurlar (en fazla 10 dk'da bir)",
         "Reklam yok, izleme yok. Çevrimdışıyken son yüklenen kurlar kullanılır.",
         "Yönü değiştir",
         "gün",
@@ -2894,6 +2992,13 @@ object I18n {
         "%d sa önce",
         "%d g önce",
         "Canlı kurlar",
+        "Şablonlar",
+        "Standart",
+        "Gece",
+        "Gün batımı",
+        "Orman",
+        "Çöl",
+        "Açık",
     )
 
     private fun cs() = arrayOf(
@@ -2951,7 +3056,7 @@ object I18n {
         "Aktualizovat nyní",
         "Aktualizace …",
         "Ovládání",
-        "• Klepnout na řádek: zadat částku\n• Klepnout na kód měny: přidat nebo odebrat měny\n• Podržet řádek a táhnout: řadit\n• Přejet řádek doprava: odebrat (s vrácením)\n• Přejet doleva: vývoj kurzu (graf)\n• Přejet doprava mimo seznam: nastavení\n• Klepnout na rychlé tlačítko: použít částku, podržet: upravit\n• Klepnout na bublinu kurzů: obnovit kurzy\n• Bublina poplatku: zvolit poplatek, klávesa %: poplatek zap/vyp\n• Podržte ⌫: smazat vše\n• Klávesa šipky: skrýt klávesnici\n• +: vybrat více měn najednou\n• Graf: doleva = srovnání, kalendář = vlastní období nebo kurz k datu\n• Měny k …: kurzy centrální banky (jednou za pracovní den), krypto: živé kurzy (nejvýše každých 10 min)",
+        "• Klepnout na řádek: zadat částku\n• Klepnout na kód měny: přidat nebo odebrat měny\n• Podržet řádek a táhnout: řadit\n• Přejet řádek doprava: odebrat (s vrácením)\n• Přejet doleva: vývoj kurzu (graf)\n• ⚙: nastavení\n• Klepnout na rychlé tlačítko: použít částku, podržet: upravit\n• Klepnout na bublinu kurzů: obnovit kurzy\n• Bublina poplatku: zvolit poplatek, klávesa %: poplatek zap/vyp\n• Podržte ⌫: smazat vše\n• Klávesa šipky: skrýt klávesnici\n• +: vybrat více měn najednou\n• Graf: doleva = srovnání, kalendář = vlastní období nebo kurz k datu\n• Měny k …: kurzy centrální banky (jednou za pracovní den), krypto: živé kurzy (nejvýše každých 10 min)",
         "Bez reklam a sledování. Offline se použijí naposledy načtené kurzy.",
         "Prohodit směr",
         "dní",
@@ -3080,6 +3185,13 @@ object I18n {
         "před %d h",
         "před %d d",
         "Živé kurzy",
+        "Šablony",
+        "Standard",
+        "Noc",
+        "Západ slunce",
+        "Les",
+        "Poušť",
+        "Světlý",
     )
 
     private fun hu() = arrayOf(
@@ -3137,7 +3249,7 @@ object I18n {
         "Frissítés most",
         "Frissítés …",
         "Használat",
-        "• Sorra koppintás: összeg megadása\n• Pénznemkódra koppintás: pénznemek hozzáadása vagy eltávolítása\n• Sor hosszú nyomása és húzása: rendezés\n• Sor húzása jobbra: eltávolítás (visszavonható)\n• Húzás balra: árfolyam-előzmény (diagram)\n• Húzás jobbra a listán kívül: beállítások\n• Gyorsgombra koppintás: összeg használata, hosszú nyomás: módosítás\n• Árfolyambuborékra koppintás: frissítés\n• Díjbuborék: díj kiválasztása, % gomb: díj be/ki\n• ⌫ hosszú nyomása: minden törlése\n• Nyíl gomb: billentyűzet elrejtése\n• +: több pénznem egyszerre\n• Diagram: balra = összehasonlítás, naptár = saját időszak vagy árfolyam egy napon\n• Pénznemek: …: jegybanki árfolyamok (munkanaponként egyszer), kripto: élő árfolyamok (legfeljebb 10 percenként)",
+        "• Sorra koppintás: összeg megadása\n• Pénznemkódra koppintás: pénznemek hozzáadása vagy eltávolítása\n• Sor hosszú nyomása és húzása: rendezés\n• Sor húzása jobbra: eltávolítás (visszavonható)\n• Húzás balra: árfolyam-előzmény (diagram)\n• ⚙: beállítások\n• Gyorsgombra koppintás: összeg használata, hosszú nyomás: módosítás\n• Árfolyambuborékra koppintás: frissítés\n• Díjbuborék: díj kiválasztása, % gomb: díj be/ki\n• ⌫ hosszú nyomása: minden törlése\n• Nyíl gomb: billentyűzet elrejtése\n• +: több pénznem egyszerre\n• Diagram: balra = összehasonlítás, naptár = saját időszak vagy árfolyam egy napon\n• Pénznemek: …: jegybanki árfolyamok (munkanaponként egyszer), kripto: élő árfolyamok (legfeljebb 10 percenként)",
         "Reklám és követés nélkül. Offline a legutóbb betöltött árfolyamok érvényesek.",
         "Irány megfordítása",
         "nap",
@@ -3266,6 +3378,13 @@ object I18n {
         "%d órája",
         "%d napja",
         "Élő árfolyamok",
+        "Sablonok",
+        "Alap",
+        "Éjszaka",
+        "Naplemente",
+        "Erdő",
+        "Sivatag",
+        "Világos",
     )
 
     private fun ro() = arrayOf(
@@ -3323,7 +3442,7 @@ object I18n {
         "Actualizează acum",
         "Se actualizează …",
         "Utilizare",
-        "• Atinge un rând: introdu suma\n• Atinge codul monedei: adaugă sau elimină monede\n• Apasă lung pe un rând și trage: sortează\n• Glisează un rând spre dreapta: elimină (cu anulare)\n• Glisează spre stânga: istoricul cursului (grafic)\n• Glisează spre dreapta în afara listei: setări\n• Atinge un buton rapid: folosește suma, apăsare lungă: editează\n• Atinge bula cursurilor: actualizează\n• Bula comisionului: alege comisionul, tasta %: comision pornit/oprit\n• Apasă lung ⌫: șterge tot\n• Tasta săgeată: ascunde tastatura\n• +: alege mai multe monede deodată\n• Grafic: spre stânga = comparare, calendar = perioadă proprie sau curs la o dată\n• Monede din …: cursuri ale băncii centrale (o dată pe zi lucrătoare), cripto: cursuri live (cel mult la 10 min)",
+        "• Atinge un rând: introdu suma\n• Atinge codul monedei: adaugă sau elimină monede\n• Apasă lung pe un rând și trage: sortează\n• Glisează un rând spre dreapta: elimină (cu anulare)\n• Glisează spre stânga: istoricul cursului (grafic)\n• ⚙: setări\n• Atinge un buton rapid: folosește suma, apăsare lungă: editează\n• Atinge bula cursurilor: actualizează\n• Bula comisionului: alege comisionul, tasta %: comision pornit/oprit\n• Apasă lung ⌫: șterge tot\n• Tasta săgeată: ascunde tastatura\n• +: alege mai multe monede deodată\n• Grafic: spre stânga = comparare, calendar = perioadă proprie sau curs la o dată\n• Monede din …: cursuri ale băncii centrale (o dată pe zi lucrătoare), cripto: cursuri live (cel mult la 10 min)",
         "Fără reclame, fără urmărire. Offline se folosesc ultimele cursuri încărcate.",
         "Inversează direcția",
         "zile",
@@ -3452,6 +3571,13 @@ object I18n {
         "acum %d h",
         "acum %d z",
         "Cursuri live",
+        "Șabloane",
+        "Standard",
+        "Noapte",
+        "Apus",
+        "Pădure",
+        "Deșert",
+        "Luminos",
     )
 
     private fun bg() = arrayOf(
@@ -3509,7 +3635,7 @@ object I18n {
         "Обнови сега",
         "Обновяване …",
         "Употреба",
-        "• Докоснете ред: въведете сума\n• Докоснете кода: добавяне или премахване на валути\n• Задръжте ред и плъзнете: подреждане\n• Плъзнете ред надясно: премахване (с отмяна)\n• Плъзнете наляво: история на курса (графика)\n• Плъзнете надясно извън списъка: настройки\n• Докоснете бърз бутон: използвайте сумата, задръжте: редакция\n• Докоснете балона с курсове: обновяване\n• Балон за такса: изберете такса, клавиш %: такса вкл./изкл.\n• Задръжте ⌫: изтриване на всичко\n• Клавиш стрелка: скриване на клавиатурата\n• +: изберете няколко валути наведнъж\n• Графика: наляво = сравнение, календар = собствен период или курс към дата\n• Валути към …: курсове на централната банка (веднъж на работен ден), крипто: курсове на живо (най-много на 10 мин)",
+        "• Докоснете ред: въведете сума\n• Докоснете кода: добавяне или премахване на валути\n• Задръжте ред и плъзнете: подреждане\n• Плъзнете ред надясно: премахване (с отмяна)\n• Плъзнете наляво: история на курса (графика)\n• ⚙: настройки\n• Докоснете бърз бутон: използвайте сумата, задръжте: редакция\n• Докоснете балона с курсове: обновяване\n• Балон за такса: изберете такса, клавиш %: такса вкл./изкл.\n• Задръжте ⌫: изтриване на всичко\n• Клавиш стрелка: скриване на клавиатурата\n• +: изберете няколко валути наведнъж\n• Графика: наляво = сравнение, календар = собствен период или курс към дата\n• Валути към …: курсове на централната банка (веднъж на работен ден), крипто: курсове на живо (най-много на 10 мин)",
         "Без реклами и проследяване. Офлайн се използват последните заредени курсове.",
         "Обърни посоката",
         "дни",
@@ -3638,6 +3764,13 @@ object I18n {
         "преди %d ч",
         "преди %d дни",
         "Курсове на живо",
+        "Шаблони",
+        "Стандарт",
+        "Нощ",
+        "Залез",
+        "Гора",
+        "Пустиня",
+        "Светла",
     )
 
     private fun el() = arrayOf(
@@ -3695,7 +3828,7 @@ object I18n {
         "Ενημέρωση τώρα",
         "Ενημέρωση …",
         "Χρήση",
-        "• Πατήστε μια γραμμή: εισαγωγή ποσού\n• Πατήστε τον κωδικό: προσθήκη ή αφαίρεση νομισμάτων\n• Παρατεταμένο πάτημα και σύρσιμο: ταξινόμηση\n• Σύρετε μια γραμμή δεξιά: αφαίρεση (με αναίρεση)\n• Σύρετε αριστερά: ιστορικό ισοτιμίας (γράφημα)\n• Σύρετε δεξιά εκτός λίστας: ρυθμίσεις\n• Πατήστε ένα γρήγορο κουμπί: χρήση ποσού, παρατεταμένο πάτημα: επεξεργασία\n• Πατήστε τη φούσκα ισοτιμιών: ανανέωση\n• Φούσκα προμήθειας: επιλογή προμήθειας, πλήκτρο %: προμήθεια ναι/όχι\n• Παρατεταμένο πάτημα ⌫: διαγραφή όλων\n• Πλήκτρο βέλους: απόκρυψη πληκτρολογίου\n• +: επιλογή πολλών νομισμάτων μαζί\n• Γράφημα: αριστερά = σύγκριση, ημερολόγιο = δική σας περίοδος ή ισοτιμία σε ημερομηνία\n• Νομίσματα …: ισοτιμίες κεντρικής τράπεζας (μία φορά ανά εργάσιμη), κρύπτο: ζωντανές τιμές (το πολύ ανά 10 λ.)",
+        "• Πατήστε μια γραμμή: εισαγωγή ποσού\n• Πατήστε τον κωδικό: προσθήκη ή αφαίρεση νομισμάτων\n• Παρατεταμένο πάτημα και σύρσιμο: ταξινόμηση\n• Σύρετε μια γραμμή δεξιά: αφαίρεση (με αναίρεση)\n• Σύρετε αριστερά: ιστορικό ισοτιμίας (γράφημα)\n• ⚙: ρυθμίσεις\n• Πατήστε ένα γρήγορο κουμπί: χρήση ποσού, παρατεταμένο πάτημα: επεξεργασία\n• Πατήστε τη φούσκα ισοτιμιών: ανανέωση\n• Φούσκα προμήθειας: επιλογή προμήθειας, πλήκτρο %: προμήθεια ναι/όχι\n• Παρατεταμένο πάτημα ⌫: διαγραφή όλων\n• Πλήκτρο βέλους: απόκρυψη πληκτρολογίου\n• +: επιλογή πολλών νομισμάτων μαζί\n• Γράφημα: αριστερά = σύγκριση, ημερολόγιο = δική σας περίοδος ή ισοτιμία σε ημερομηνία\n• Νομίσματα …: ισοτιμίες κεντρικής τράπεζας (μία φορά ανά εργάσιμη), κρύπτο: ζωντανές τιμές (το πολύ ανά 10 λ.)",
         "Χωρίς διαφημίσεις και παρακολούθηση. Εκτός σύνδεσης χρησιμοποιούνται οι τελευταίες ισοτιμίες.",
         "Αντιστροφή",
         "ημέρες",
@@ -3824,6 +3957,13 @@ object I18n {
         "πριν %d ώ.",
         "πριν %d ημ.",
         "Ζωντανές τιμές",
+        "Πρότυπα",
+        "Προεπιλογή",
+        "Νύχτα",
+        "Ηλιοβασίλεμα",
+        "Δάσος",
+        "Έρημος",
+        "Φωτεινό",
     )
 
     private fun sv() = arrayOf(
@@ -3881,7 +4021,7 @@ object I18n {
         "Uppdatera nu",
         "Uppdaterar …",
         "Användning",
-        "• Tryck på en rad: ange belopp\n• Tryck på valutakoden: lägg till eller ta bort valutor\n• Håll in en rad och dra: sortera\n• Svep en rad åt höger: ta bort (kan ångras)\n• Svep åt vänster: kurshistorik (diagram)\n• Svep åt höger utanför listan: inställningar\n• Tryck på en snabbknapp: använd belopp, håll in: ändra\n• Tryck på kursbubblan: uppdatera kurser\n• Avgiftsbubblan: välj avgift, %-tangent: avgift på/av\n• Håll in ⌫: radera allt\n• Piltangent: dölj knappsatsen\n• +: välj flera valutor på en gång\n• Diagram: åt vänster = jämför, kalender = egen period eller kurs ett visst datum\n• Valutor från …: centralbankens kurser (en gång per bankdag), krypto: livekurser (högst var 10:e min)",
+        "• Tryck på en rad: ange belopp\n• Tryck på valutakoden: lägg till eller ta bort valutor\n• Håll in en rad och dra: sortera\n• Svep en rad åt höger: ta bort (kan ångras)\n• Svep åt vänster: kurshistorik (diagram)\n• ⚙: inställningar\n• Tryck på en snabbknapp: använd belopp, håll in: ändra\n• Tryck på kursbubblan: uppdatera kurser\n• Avgiftsbubblan: välj avgift, %-tangent: avgift på/av\n• Håll in ⌫: radera allt\n• Piltangent: dölj knappsatsen\n• +: välj flera valutor på en gång\n• Diagram: åt vänster = jämför, kalender = egen period eller kurs ett visst datum\n• Valutor från …: centralbankens kurser (en gång per bankdag), krypto: livekurser (högst var 10:e min)",
         "Ingen reklam, ingen spårning. Offline används de senast laddade kurserna.",
         "Byt riktning",
         "dagar",
@@ -4010,6 +4150,13 @@ object I18n {
         "för %d tim sedan",
         "för %d d sedan",
         "Livekurser",
+        "Mallar",
+        "Standard",
+        "Natt",
+        "Solnedgång",
+        "Skog",
+        "Öken",
+        "Ljus",
     )
 
     private fun fi() = arrayOf(
@@ -4067,7 +4214,7 @@ object I18n {
         "Päivitä nyt",
         "Päivitetään …",
         "Käyttö",
-        "• Napauta riviä: syötä summa\n• Napauta valuuttakoodia: lisää tai poista valuuttoja\n• Paina riviä pitkään ja vedä: järjestä\n• Pyyhkäise riviä oikealle: poista (voi perua)\n• Pyyhkäise vasemmalle: kurssihistoria (kaavio)\n• Pyyhkäise oikealle listan ulkopuolella: asetukset\n• Napauta pikapainiketta: käytä summaa, paina pitkään: muokkaa\n• Napauta kurssikuplaa: päivitä kurssit\n• Palkkiokupla: valitse palkkio, %-näppäin: palkkio päälle/pois\n• Paina ⌫ pitkään: tyhjennä kaikki\n• Nuolinäppäin: piilota näppäimistö\n• +: valitse useita valuuttoja kerralla\n• Kaavio: vasemmalle = vertailu, kalenteri = oma jakso tai kurssi päivälle\n• Valuutat …: keskuspankin kurssit (kerran pankkipäivässä), krypto: reaaliaikaiset kurssit (enintään 10 min välein)",
+        "• Napauta riviä: syötä summa\n• Napauta valuuttakoodia: lisää tai poista valuuttoja\n• Paina riviä pitkään ja vedä: järjestä\n• Pyyhkäise riviä oikealle: poista (voi perua)\n• Pyyhkäise vasemmalle: kurssihistoria (kaavio)\n• ⚙: asetukset\n• Napauta pikapainiketta: käytä summaa, paina pitkään: muokkaa\n• Napauta kurssikuplaa: päivitä kurssit\n• Palkkiokupla: valitse palkkio, %-näppäin: palkkio päälle/pois\n• Paina ⌫ pitkään: tyhjennä kaikki\n• Nuolinäppäin: piilota näppäimistö\n• +: valitse useita valuuttoja kerralla\n• Kaavio: vasemmalle = vertailu, kalenteri = oma jakso tai kurssi päivälle\n• Valuutat …: keskuspankin kurssit (kerran pankkipäivässä), krypto: reaaliaikaiset kurssit (enintään 10 min välein)",
         "Ei mainoksia, ei seurantaa. Offline-tilassa käytetään viimeksi ladattuja kursseja.",
         "Vaihda suunta",
         "päivää",
@@ -4196,6 +4343,13 @@ object I18n {
         "%d t sitten",
         "%d pv sitten",
         "Reaaliaikaiset kurssit",
+        "Mallit",
+        "Oletus",
+        "Yö",
+        "Auringonlasku",
+        "Metsä",
+        "Aavikko",
+        "Vaalea",
     )
 
     private fun kk() = arrayOf(
@@ -4253,7 +4407,7 @@ object I18n {
         "Қазір жаңарту",
         "Жаңартылуда …",
         "Басқару",
-        "• Жолды басу: сома енгізу\n• Валюта кодын басу: валюта қосу немесе алып тастау\n• Жолды ұзақ басып сүйреу: сұрыптау\n• Жолды оңға сырғыту: жою (болдырмаумен)\n• Солға сырғыту: бағам тарихы (график)\n• Тізімнен тыс оңға сырғыту: баптаулар\n• Жылдам батырманы басу: соманы қою, ұзақ басу: өзгерту\n• Бағам көпіршігін басу: бағамдарды жаңарту\n• Комиссия көпіршігі: комиссия таңдау, % пернесі: комиссия қосу/өшіру\n• ⌫ ұзақ басу: бәрін өшіру\n• Нұсқар пернесі: пернетақтаны жасыру\n• +: бірнеше валютаны бірден таңдау\n• График: солға = салыстыру, күнтізбе = өз кезеңі немесе күндегі бағам\n• Валюталар …: орталық банк бағамдары (жұмыс күніне бір рет), крипто: тікелей бағамдар (ең жиі 10 мин сайын)",
+        "• Жолды басу: сома енгізу\n• Валюта кодын басу: валюта қосу немесе алып тастау\n• Жолды ұзақ басып сүйреу: сұрыптау\n• Жолды оңға сырғыту: жою (болдырмаумен)\n• Солға сырғыту: бағам тарихы (график)\n• ⚙: баптаулар\n• Жылдам батырманы басу: соманы қою, ұзақ басу: өзгерту\n• Бағам көпіршігін басу: бағамдарды жаңарту\n• Комиссия көпіршігі: комиссия таңдау, % пернесі: комиссия қосу/өшіру\n• ⌫ ұзақ басу: бәрін өшіру\n• Нұсқар пернесі: пернетақтаны жасыру\n• +: бірнеше валютаны бірден таңдау\n• График: солға = салыстыру, күнтізбе = өз кезеңі немесе күндегі бағам\n• Валюталар …: орталық банк бағамдары (жұмыс күніне бір рет), крипто: тікелей бағамдар (ең жиі 10 мин сайын)",
         "Жарнамасыз, бақылаусыз. Желісіз режимде соңғы жүктелген бағамдар қолданылады.",
         "Бағытты ауыстыру",
         "күн",
@@ -4382,6 +4536,13 @@ object I18n {
         "%d сағ бұрын",
         "%d күн бұрын",
         "Тікелей бағамдар",
+        "Үлгілер",
+        "Стандарт",
+        "Түн",
+        "Күн батуы",
+        "Орман",
+        "Шөл",
+        "Ашық",
     )
 
     private fun ka() = arrayOf(
@@ -4439,7 +4600,7 @@ object I18n {
         "ახლავე განახლება",
         "ახლდება …",
         "გამოყენება",
-        "• შეეხეთ სტრიქონს: თანხის შეყვანა\n• შეეხეთ ვალუტის კოდს: ვალუტების დამატება ან წაშლა\n• სტრიქონზე ხანგრძლივი დაჭერა და გადატანა: დალაგება\n• სტრიქონის მარჯვნივ გასრიალება: წაშლა (გაუქმებით)\n• მარცხნივ გასრიალება: კურსის ისტორია (გრაფიკი)\n• სიის გარეთ მარჯვნივ გასრიალება: პარამეტრები\n• სწრაფ ღილაკზე შეხება: თანხის გამოყენება, ხანგრძლივად: შეცვლა\n• კურსების ბუშტზე შეხება: განახლება\n• საკომისიოს ბუშტი: საკომისიოს არჩევა, ღილაკი %: საკომისიო ჩართ./გამორთ.\n• ⌫ ხანგრძლივად: ყველაფრის წაშლა\n• ისრის ღილაკი: კლავიატურის დამალვა\n• +: რამდენიმე ვალუტის ერთად არჩევა\n• გრაფიკი: მარცხნივ = შედარება, კალენდარი = საკუთარი პერიოდი ან კურსი თარიღზე\n• ვალუტები …: ცენტრალური ბანკის კურსები (სამუშაო დღეში ერთხელ), კრიპტო: ცოცხალი კურსები (მაქსიმუმ ყოველ 10 წთ-ში)",
+        "• შეეხეთ სტრიქონს: თანხის შეყვანა\n• შეეხეთ ვალუტის კოდს: ვალუტების დამატება ან წაშლა\n• სტრიქონზე ხანგრძლივი დაჭერა და გადატანა: დალაგება\n• სტრიქონის მარჯვნივ გასრიალება: წაშლა (გაუქმებით)\n• მარცხნივ გასრიალება: კურსის ისტორია (გრაფიკი)\n• ⚙: პარამეტრები\n• სწრაფ ღილაკზე შეხება: თანხის გამოყენება, ხანგრძლივად: შეცვლა\n• კურსების ბუშტზე შეხება: განახლება\n• საკომისიოს ბუშტი: საკომისიოს არჩევა, ღილაკი %: საკომისიო ჩართ./გამორთ.\n• ⌫ ხანგრძლივად: ყველაფრის წაშლა\n• ისრის ღილაკი: კლავიატურის დამალვა\n• +: რამდენიმე ვალუტის ერთად არჩევა\n• გრაფიკი: მარცხნივ = შედარება, კალენდარი = საკუთარი პერიოდი ან კურსი თარიღზე\n• ვალუტები …: ცენტრალური ბანკის კურსები (სამუშაო დღეში ერთხელ), კრიპტო: ცოცხალი კურსები (მაქსიმუმ ყოველ 10 წთ-ში)",
         "რეკლამისა და თვალთვალის გარეშე. ოფლაინ გამოიყენება ბოლოს ჩატვირთული კურსები.",
         "მიმართულების შეცვლა",
         "დღე",
@@ -4568,6 +4729,13 @@ object I18n {
         "%d სთ წინ",
         "%d დღის წინ",
         "ცოცხალი კურსები",
+        "შაბლონები",
+        "სტანდარტი",
+        "ღამე",
+        "მზის ჩასვლა",
+        "ტყე",
+        "უდაბნო",
+        "ღია",
     )
 
     private fun zh() = arrayOf(
@@ -4625,7 +4793,7 @@ object I18n {
         "立即更新",
         "正在更新 …",
         "使用方法",
-        "• 点按一行：输入金额\n• 点按货币代码：添加或移除货币\n• 长按一行并拖动：排序\n• 向右滑动一行：删除（可撤销）\n• 向左滑动：汇率走势（图表）\n• 在列表外向右滑动：设置\n• 点按快捷按钮：使用金额，长按：编辑\n• 点按汇率气泡：刷新汇率\n• 手续费气泡：选择手续费，% 键：开/关手续费\n• 长按 ⌫：全部清除\n• 箭头键：隐藏键盘\n• +：一次选择多种货币\n• 图表：向左滑 = 对比，日历 = 自定义时段或某日汇率\n• 货币汇率 …：央行汇率（每个工作日一次），加密货币：实时汇率（最多每 10 分钟更新）",
+        "• 点按一行：输入金额\n• 点按货币代码：添加或移除货币\n• 长按一行并拖动：排序\n• 向右滑动一行：删除（可撤销）\n• 向左滑动：汇率走势（图表）\n• ⚙：设置\n• 点按快捷按钮：使用金额，长按：编辑\n• 点按汇率气泡：刷新汇率\n• 手续费气泡：选择手续费，% 键：开/关手续费\n• 长按 ⌫：全部清除\n• 箭头键：隐藏键盘\n• +：一次选择多种货币\n• 图表：向左滑 = 对比，日历 = 自定义时段或某日汇率\n• 货币汇率 …：央行汇率（每个工作日一次），加密货币：实时汇率（最多每 10 分钟更新）",
         "无广告，无跟踪。离线时使用最近一次加载的汇率。",
         "交换方向",
         "天",
@@ -4754,6 +4922,13 @@ object I18n {
         "%d 小时前",
         "%d 天前",
         "实时汇率",
+        "模板",
+        "默认",
+        "夜晚",
+        "日落",
+        "森林",
+        "沙漠",
+        "浅色",
     )
 
     private fun ja() = arrayOf(
@@ -4811,7 +4986,7 @@ object I18n {
         "今すぐ更新",
         "更新中 …",
         "使い方",
-        "• 行をタップ：金額を入力\n• 通貨コードをタップ：通貨の追加・削除\n• 行を長押ししてドラッグ：並べ替え\n• 行を右にスワイプ：削除（元に戻せます）\n• 左にスワイプ：レート推移（チャート）\n• リストの外で右にスワイプ：設定\n• クイックボタンをタップ：金額を使用、長押し：編集\n• レートの吹き出しをタップ：更新\n• 手数料の吹き出し：手数料を選択、% キー：手数料オン/オフ\n• ⌫ を長押し：すべて消去\n• 矢印キー：キーパッドを隠す\n• +：複数の通貨をまとめて選択\n• チャート：左にスワイプ = 比較、カレンダー = 任意の期間または特定日のレート\n• 通貨 … 時点：中央銀行のレート（営業日ごとに1回）、暗号資産：リアルタイム（最短10分ごとに更新）",
+        "• 行をタップ：金額を入力\n• 通貨コードをタップ：通貨の追加・削除\n• 行を長押ししてドラッグ：並べ替え\n• 行を右にスワイプ：削除（元に戻せます）\n• 左にスワイプ：レート推移（チャート）\n• ⚙：設定\n• クイックボタンをタップ：金額を使用、長押し：編集\n• レートの吹き出しをタップ：更新\n• 手数料の吹き出し：手数料を選択、% キー：手数料オン/オフ\n• ⌫ を長押し：すべて消去\n• 矢印キー：キーパッドを隠す\n• +：複数の通貨をまとめて選択\n• チャート：左にスワイプ = 比較、カレンダー = 任意の期間または特定日のレート\n• 通貨 … 時点：中央銀行のレート（営業日ごとに1回）、暗号資産：リアルタイム（最短10分ごとに更新）",
         "広告なし、トラッキングなし。オフライン時は最後に読み込んだレートを使用します。",
         "方向を入れ替え",
         "日",
@@ -4940,6 +5115,13 @@ object I18n {
         "%d時間前",
         "%d日前",
         "リアルタイム",
+        "テンプレート",
+        "標準",
+        "夜",
+        "夕焼け",
+        "森",
+        "砂漠",
+        "ライト",
     )
 
     private fun ko() = arrayOf(
@@ -4997,7 +5179,7 @@ object I18n {
         "지금 업데이트",
         "업데이트 중 …",
         "사용법",
-        "• 행 탭: 금액 입력\n• 통화 코드 탭: 통화 추가 또는 제거\n• 행 길게 누르고 끌기: 정렬\n• 행을 오른쪽으로 밀기: 삭제(실행 취소 가능)\n• 왼쪽으로 밀기: 환율 추이(차트)\n• 목록 밖에서 오른쪽으로 밀기: 설정\n• 빠른 버튼 탭: 금액 사용, 길게 누르기: 편집\n• 환율 말풍선 탭: 새로고침\n• 수수료 말풍선: 수수료 선택, % 키: 수수료 켜기/끄기\n• ⌫ 길게 누르기: 모두 지우기\n• 화살표 키: 키패드 숨기기\n• +: 여러 통화를 한 번에 선택\n• 차트: 왼쪽으로 = 비교, 달력 = 사용자 기간 또는 특정일 환율\n• 통화 … 기준: 중앙은행 환율(영업일마다 1회), 암호화폐: 실시간 환율(최대 10분마다 갱신)",
+        "• 행 탭: 금액 입력\n• 통화 코드 탭: 통화 추가 또는 제거\n• 행 길게 누르고 끌기: 정렬\n• 행을 오른쪽으로 밀기: 삭제(실행 취소 가능)\n• 왼쪽으로 밀기: 환율 추이(차트)\n• ⚙: 설정\n• 빠른 버튼 탭: 금액 사용, 길게 누르기: 편집\n• 환율 말풍선 탭: 새로고침\n• 수수료 말풍선: 수수료 선택, % 키: 수수료 켜기/끄기\n• ⌫ 길게 누르기: 모두 지우기\n• 화살표 키: 키패드 숨기기\n• +: 여러 통화를 한 번에 선택\n• 차트: 왼쪽으로 = 비교, 달력 = 사용자 기간 또는 특정일 환율\n• 통화 … 기준: 중앙은행 환율(영업일마다 1회), 암호화폐: 실시간 환율(최대 10분마다 갱신)",
         "광고 없음, 추적 없음. 오프라인에서는 마지막으로 불러온 환율을 사용합니다.",
         "방향 바꾸기",
         "일",
@@ -5126,6 +5308,13 @@ object I18n {
         "%d시간 전",
         "%d일 전",
         "실시간 환율",
+        "템플릿",
+        "기본",
+        "밤",
+        "노을",
+        "숲",
+        "사막",
+        "밝게",
     )
 
     private fun ar() = arrayOf(
@@ -5183,7 +5372,7 @@ object I18n {
         "تحديث الآن",
         "جارٍ التحديث …",
         "الاستخدام",
-        "• اضغط على صف: إدخال المبلغ\n• اضغط على رمز العملة: إضافة عملات أو إزالتها\n• اضغط مطولًا على صف واسحبه: ترتيب\n• اسحب صفًا إلى اليمين: حذف (مع تراجع)\n• اسحب إلى اليسار: تاريخ السعر (رسم بياني)\n• اسحب إلى اليمين خارج القائمة: الإعدادات\n• اضغط على زر سريع: استخدام المبلغ، ضغط مطوّل: تعديل\n• اضغط على فقاعة الأسعار: تحديث\n• فقاعة الرسوم: اختيار الرسوم، مفتاح %: تشغيل/إيقاف الرسوم\n• اضغط مطولًا على ⌫: حذف الكل\n• مفتاح السهم: إخفاء لوحة المفاتيح\n• +: اختيار عدة عملات دفعة واحدة\n• الرسم البياني: إلى اليسار = مقارنة، التقويم = فترة مخصصة أو سعر في تاريخ\n• العملات بتاريخ …: أسعار البنك المركزي (مرة كل يوم عمل)، العملات المشفرة: أسعار مباشرة (كل 10 دقائق على الأكثر)",
+        "• اضغط على صف: إدخال المبلغ\n• اضغط على رمز العملة: إضافة عملات أو إزالتها\n• اضغط مطولًا على صف واسحبه: ترتيب\n• اسحب صفًا إلى اليمين: حذف (مع تراجع)\n• اسحب إلى اليسار: تاريخ السعر (رسم بياني)\n• ⚙: الإعدادات\n• اضغط على زر سريع: استخدام المبلغ، ضغط مطوّل: تعديل\n• اضغط على فقاعة الأسعار: تحديث\n• فقاعة الرسوم: اختيار الرسوم، مفتاح %: تشغيل/إيقاف الرسوم\n• اضغط مطولًا على ⌫: حذف الكل\n• مفتاح السهم: إخفاء لوحة المفاتيح\n• +: اختيار عدة عملات دفعة واحدة\n• الرسم البياني: إلى اليسار = مقارنة، التقويم = فترة مخصصة أو سعر في تاريخ\n• العملات بتاريخ …: أسعار البنك المركزي (مرة كل يوم عمل)، العملات المشفرة: أسعار مباشرة (كل 10 دقائق على الأكثر)",
         "بلا إعلانات ولا تتبع. دون اتصال تُستخدم آخر الأسعار المحمّلة.",
         "عكس الاتجاه",
         "يوم",
@@ -5312,6 +5501,13 @@ object I18n {
         "قبل %d س",
         "قبل %d يوم",
         "أسعار مباشرة",
+        "قوالب",
+        "افتراضي",
+        "ليل",
+        "غروب",
+        "غابة",
+        "صحراء",
+        "فاتح",
     )
 
     private fun he() = arrayOf(
@@ -5369,7 +5565,7 @@ object I18n {
         "עדכן עכשיו",
         "מעדכן …",
         "שימוש",
-        "• הקשה על שורה: הזנת סכום\n• הקשה על קוד המטבע: הוספה או הסרה של מטבעות\n• לחיצה ארוכה על שורה וגרירה: מיון\n• החלקת שורה ימינה: הסרה (עם ביטול)\n• החלקה שמאלה: היסטוריית שער (גרף)\n• החלקה ימינה מחוץ לרשימה: הגדרות\n• הקשה על כפתור מהיר: שימוש בסכום, לחיצה ארוכה: עריכה\n• הקשה על בועת השערים: רענון\n• בועת העמלה: בחירת עמלה, מקש %: עמלה פועלת/כבויה\n• לחיצה ארוכה על ⌫: מחיקת הכול\n• מקש החץ: הסתרת המקלדת\n• +: בחירת כמה מטבעות בבת אחת\n• גרף: שמאלה = השוואה, לוח שנה = תקופה מותאמת או שער בתאריך\n• מטבעות מ-…: שערי הבנק המרכזי (פעם ביום עסקים), קריפטו: שערים חיים (לכל היותר כל 10 דק')",
+        "• הקשה על שורה: הזנת סכום\n• הקשה על קוד המטבע: הוספה או הסרה של מטבעות\n• לחיצה ארוכה על שורה וגרירה: מיון\n• החלקת שורה ימינה: הסרה (עם ביטול)\n• החלקה שמאלה: היסטוריית שער (גרף)\n• ⚙: הגדרות\n• הקשה על כפתור מהיר: שימוש בסכום, לחיצה ארוכה: עריכה\n• הקשה על בועת השערים: רענון\n• בועת העמלה: בחירת עמלה, מקש %: עמלה פועלת/כבויה\n• לחיצה ארוכה על ⌫: מחיקת הכול\n• מקש החץ: הסתרת המקלדת\n• +: בחירת כמה מטבעות בבת אחת\n• גרף: שמאלה = השוואה, לוח שנה = תקופה מותאמת או שער בתאריך\n• מטבעות מ-…: שערי הבנק המרכזי (פעם ביום עסקים), קריפטו: שערים חיים (לכל היותר כל 10 דק')",
         "ללא פרסומות וללא מעקב. במצב לא מקוון משמשים השערים האחרונים שנטענו.",
         "החלפת כיוון",
         "ימים",
@@ -5498,6 +5694,13 @@ object I18n {
         "לפני %d שע'",
         "לפני %d ימים",
         "שערים חיים",
+        "תבניות",
+        "ברירת מחדל",
+        "לילה",
+        "שקיעה",
+        "יער",
+        "מדבר",
+        "בהיר",
     )
 
     private fun hi() = arrayOf(
@@ -5555,7 +5758,7 @@ object I18n {
         "अभी अपडेट करें",
         "अपडेट हो रहा है …",
         "उपयोग",
-        "• पंक्ति पर टैप करें: राशि दर्ज करें\n• मुद्रा कोड पर टैप करें: मुद्राएँ जोड़ें या हटाएँ\n• पंक्ति को देर तक दबाकर खींचें: क्रम बदलें\n• पंक्ति को दाईं ओर स्वाइप करें: हटाएँ (पूर्ववत के साथ)\n• बाईं ओर स्वाइप करें: दर इतिहास (चार्ट)\n• सूची के बाहर दाईं ओर स्वाइप करें: सेटिंग्स\n• क्विक बटन पर टैप करें: राशि लें, देर तक दबाएँ: बदलें\n• दर वाले बबल पर टैप करें: दरें रीफ़्रेश करें\n• शुल्क बबल: शुल्क चुनें, % कुंजी: शुल्क चालू/बंद\n• ⌫ को देर तक दबाएँ: सब मिटाएँ\n• तीर कुंजी: कीपैड छिपाएँ\n• +: एक साथ कई मुद्राएँ चुनें\n• चार्ट: बाईं ओर = तुलना, कैलेंडर = अपनी अवधि या किसी तारीख की दर\n• मुद्राएँ … की: केंद्रीय बैंक की दरें (हर कार्यदिवस एक बार), क्रिप्टो: लाइव दरें (अधिकतम हर 10 मिनट)",
+        "• पंक्ति पर टैप करें: राशि दर्ज करें\n• मुद्रा कोड पर टैप करें: मुद्राएँ जोड़ें या हटाएँ\n• पंक्ति को देर तक दबाकर खींचें: क्रम बदलें\n• पंक्ति को दाईं ओर स्वाइप करें: हटाएँ (पूर्ववत के साथ)\n• बाईं ओर स्वाइप करें: दर इतिहास (चार्ट)\n• ⚙: सेटिंग्स\n• क्विक बटन पर टैप करें: राशि लें, देर तक दबाएँ: बदलें\n• दर वाले बबल पर टैप करें: दरें रीफ़्रेश करें\n• शुल्क बबल: शुल्क चुनें, % कुंजी: शुल्क चालू/बंद\n• ⌫ को देर तक दबाएँ: सब मिटाएँ\n• तीर कुंजी: कीपैड छिपाएँ\n• +: एक साथ कई मुद्राएँ चुनें\n• चार्ट: बाईं ओर = तुलना, कैलेंडर = अपनी अवधि या किसी तारीख की दर\n• मुद्राएँ … की: केंद्रीय बैंक की दरें (हर कार्यदिवस एक बार), क्रिप्टो: लाइव दरें (अधिकतम हर 10 मिनट)",
         "कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं। ऑफ़लाइन में अंतिम लोड की गई दरें उपयोग होती हैं।",
         "दिशा बदलें",
         "दिन",
@@ -5684,6 +5887,13 @@ object I18n {
         "%d घंटे पहले",
         "%d दिन पहले",
         "लाइव दरें",
+        "टेम्पलेट",
+        "डिफ़ॉल्ट",
+        "रात",
+        "सूर्यास्त",
+        "जंगल",
+        "रेगिस्तान",
+        "हल्का",
     )
 
     private fun vi() = arrayOf(
@@ -5741,7 +5951,7 @@ object I18n {
         "Cập nhật ngay",
         "Đang cập nhật …",
         "Cách dùng",
-        "• Chạm vào một dòng: nhập số tiền\n• Chạm vào mã tiền tệ: thêm hoặc bớt tiền tệ\n• Nhấn giữ một dòng và kéo: sắp xếp\n• Vuốt một dòng sang phải: xóa (có hoàn tác)\n• Vuốt sang trái: lịch sử tỷ giá (biểu đồ)\n• Vuốt sang phải ngoài danh sách: cài đặt\n• Chạm nút nhanh: dùng số tiền, nhấn giữ: sửa\n• Chạm bong bóng tỷ giá: làm mới\n• Bong bóng phí: chọn phí, phím %: bật/tắt phí\n• Nhấn giữ ⌫: xóa tất cả\n• Phím mũi tên: ẩn bàn phím\n• +: chọn nhiều tiền tệ cùng lúc\n• Biểu đồ: vuốt trái = so sánh, lịch = khoảng tự chọn hoặc tỷ giá theo ngày\n• Tiền tệ ngày …: tỷ giá ngân hàng trung ương (mỗi ngày làm việc một lần), tiền mã hóa: giá trực tiếp (tối đa mỗi 10 phút)",
+        "• Chạm vào một dòng: nhập số tiền\n• Chạm vào mã tiền tệ: thêm hoặc bớt tiền tệ\n• Nhấn giữ một dòng và kéo: sắp xếp\n• Vuốt một dòng sang phải: xóa (có hoàn tác)\n• Vuốt sang trái: lịch sử tỷ giá (biểu đồ)\n• ⚙: cài đặt\n• Chạm nút nhanh: dùng số tiền, nhấn giữ: sửa\n• Chạm bong bóng tỷ giá: làm mới\n• Bong bóng phí: chọn phí, phím %: bật/tắt phí\n• Nhấn giữ ⌫: xóa tất cả\n• Phím mũi tên: ẩn bàn phím\n• +: chọn nhiều tiền tệ cùng lúc\n• Biểu đồ: vuốt trái = so sánh, lịch = khoảng tự chọn hoặc tỷ giá theo ngày\n• Tiền tệ ngày …: tỷ giá ngân hàng trung ương (mỗi ngày làm việc một lần), tiền mã hóa: giá trực tiếp (tối đa mỗi 10 phút)",
         "Không quảng cáo, không theo dõi. Khi ngoại tuyến sẽ dùng tỷ giá tải gần nhất.",
         "Đổi chiều",
         "ngày",
@@ -5870,6 +6080,13 @@ object I18n {
         "%d giờ trước",
         "%d ngày trước",
         "Giá trực tiếp",
+        "Mẫu",
+        "Mặc định",
+        "Đêm",
+        "Hoàng hôn",
+        "Rừng",
+        "Sa mạc",
+        "Sáng",
     )
 
 }
