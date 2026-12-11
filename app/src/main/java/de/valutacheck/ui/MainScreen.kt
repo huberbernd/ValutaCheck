@@ -395,7 +395,11 @@ private fun UpdatedLine(state: UiState, vm: ConverterViewModel, modifier: Modifi
     val (bold, rest) = when {
         snap != null -> {
             val date = rateDateShort(snap.dataDate) ?: SimpleDateFormat("dd.MM.", Locale.ROOT).format(Date(snap.fetchedAt))
-            tr(S.RATES_FROM).replace("%s", date) to checkedAgo(now - snap.fetchedAt)
+            // v2.27: Datum gilt nur für die Währungen (Notenbank); Krypto kommt live
+            val hasCrypto = state.selected.any { Currencies.isCrypto(it) }
+            tr(S.RATES_FROM).replace("%s", date) to
+                if (hasCrypto) tr(S.CRYPTO_LIVE) + " · " + agoShort(now - snap.fetchedAt)
+                else checkedAgo(now - snap.fetchedAt)
         }
         state.loading -> tr(S.LOADING) to ""
         else -> tr(S.NO_RATES) to ""
@@ -438,6 +442,17 @@ private fun rateDateShort(raw: String): String? = runCatching {
     java.time.LocalDate.parse(de.valutacheck.data.normalizeDate(raw).take(10))
         .format(java.time.format.DateTimeFormatter.ofPattern("dd.MM."))
 }.getOrNull()
+
+/** Kurzform ohne „geprüft“: „gerade eben“ / „vor 3 Min.“ / „vor 2 Std.“ / „vor 3 Tg.“ */
+private fun agoShort(ms: Long): String {
+    val min = (ms / 60_000L).coerceAtLeast(0L)
+    return when {
+        min < 1 -> tr(S.AGO_NOW)
+        min < 60 -> tr(S.AGO_MIN).replace("%d", min.toString())
+        min < 60 * 24 -> tr(S.AGO_HOURS).replace("%d", (min / 60).toString())
+        else -> tr(S.AGO_DAYS).replace("%d", (min / (60 * 24)).toString())
+    }
+}
 
 /** „gerade geprüft“ / „vor 3 Min. geprüft“ / „vor 2 Std. geprüft“ / „vor 3 Tagen geprüft“ */
 private fun checkedAgo(ms: Long): String {
