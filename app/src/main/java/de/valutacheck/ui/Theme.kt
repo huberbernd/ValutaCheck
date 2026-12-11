@@ -28,6 +28,13 @@ const val DEFAULT_HEADER_ALPHA = 0.75f
 const val DEFAULT_QUICK_ALPHA = 0.75f
 /** Voreinstellung Bank-/Wechselgebühr in % */
 const val DEFAULT_FEE = 1.5f
+
+/**
+ * v2.32: Gebühr bei Neuinstallation aus. Wer die App schon vorher hatte (Einstellungen vorhanden,
+ * aber noch kein gespeichertes „feeOn“), behält das alte Verhalten „an“.
+ */
+fun feeOnFromPrefs(prefs: android.content.SharedPreferences): Boolean =
+    if (prefs.contains("feeOn")) prefs.getBoolean("feeOn", false) else prefs.all.isNotEmpty()
 /** Voreinstellung Schriftgröße der Währungszeilen (0.85 = 85 %) */
 const val DEFAULT_TEXT_SCALE = 0.85f
 /** Voreinstellung Kartenfarbe der Einstellungsseite */
@@ -52,6 +59,31 @@ object ThemeOptions {
         BgStyle("Waldgrün", Color(0xFF121A14), Color(0xFF172019), Color(0xFF223024), Color(0xFF1B261D), Color(0xFF2F3F32)),
         BgStyle("Aubergine", Color(0xFF1A1420), Color(0xFF201927), Color(0xFF2E2438), Color(0xFF261E2F), Color(0xFF3B3046)),
         BgStyle("Mokka", Color(0xFF1E1916), Color(0xFF241E1A), Color(0xFF332A24), Color(0xFF2A231E), Color(0xFF443830)),
+    )
+}
+
+/**
+ * v2.32: fertige Theme-Vorlagen. Setzen Akzentfarbe, Hintergrund-Stil, Kopfbild und ggf. eigene
+ * Hex-Farben für Hintergrund/Zeilen/Tastenfeld. Schriftgröße, Deckkraft und Währungen bleiben.
+ */
+data class ThemeTemplate(
+    val name: S,
+    val accent: Int,
+    val bg: Int,
+    val header: String,
+    val hexBg: String = "",
+    val hexRow: String = "",
+    val hexKey: String = "",
+)
+
+object ThemeTemplates {
+    val all: List<ThemeTemplate> = listOf(
+        ThemeTemplate(S.TPL_STANDARD, DEFAULT_ACCENT, DEFAULT_BG, DEFAULT_HEADER),
+        ThemeTemplate(S.TPL_NIGHT, 5, 2, "preset:3"),
+        ThemeTemplate(S.TPL_SUNSET, 3, 4, "preset:1"),
+        ThemeTemplate(S.TPL_FOREST, 0, 3, "preset:0"),
+        ThemeTemplate(S.TPL_DESERT, 7, 5, "preset:4"),
+        ThemeTemplate(S.TPL_LIGHT, 1, 1, "preset:5", hexBg = "#F2F2F5", hexRow = "#FFFFFF", hexKey = "#E6E7EB"),
     )
 }
 

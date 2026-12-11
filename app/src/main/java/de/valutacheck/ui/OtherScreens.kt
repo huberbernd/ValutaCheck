@@ -13,6 +13,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,6 +52,7 @@ import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Slider
@@ -721,6 +723,21 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                         .fillMaxWidth()
                         .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
                 ) {
+                // ---------- v2.32: Vorlagen (Farben + Kopfbild auf einmal) ----------
+                SectionTitle(tr(S.TEMPLATES))
+                Row(
+                    Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    ThemeTemplates.all.forEach { t ->
+                        val sel = state.accent == t.accent && state.bgStyle == t.bg && state.header == t.header &&
+                            state.hexAccent.isEmpty() && state.hexText.isEmpty() &&
+                            state.hexBg == t.hexBg && state.hexRow == t.hexRow && state.hexKey == t.hexKey
+                        TemplateTile(t, sel) { vm.applyTemplate(t) }
+                    }
+                }
+                Spacer(Modifier.height(28.dp))
+
                 // Eigene Hex-Farbe aktiv -> Markierung der Vorgaben aufheben
                 val customAccent = AppColors.parseHex(state.hexAccent) != null
                 SectionTitle(tr(S.ACCENT))
@@ -1044,6 +1061,77 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
             UpdateCard(vm)
             Spacer(Modifier.height(40.dp))
         }
+    }
+}
+
+/** v2.32: kleine Vorschau einer Theme-Vorlage (Kopfbild, drei Zeilen, Tastenfeld mit Akzent) */
+@Composable
+private fun TemplateTile(t: ThemeTemplate, selected: Boolean, onClick: () -> Unit) {
+    val style = ThemeOptions.backgrounds.getOrElse(t.bg) { ThemeOptions.backgrounds[0] }
+    val accent = ThemeOptions.accents.getOrElse(t.accent) { ThemeOptions.accents[0] }.second
+    val bg = AppColors.parseHex(t.hexBg) ?: style.bg
+    val row = AppColors.parseHex(t.hexRow) ?: style.rowDark
+    val key = AppColors.parseHex(t.hexKey) ?: style.key
+    val preset = HeaderPresets.presets.getOrNull(t.header.removePrefix("preset:").toIntOrNull() ?: -1)
+    val name = tr(t.name)
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            Modifier
+                .width(64.dp)
+                .height(112.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(bg)
+                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+                .semantics { contentDescription = tr(S.TEMPLATES) + ": " + name }
+        ) {
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.fillMaxWidth().height(40.dp)) {
+                    if (preset != null) LandscapeBackground(preset, Modifier.fillMaxSize())
+                }
+                Spacer(Modifier.height(4.dp))
+                repeat(3) { i ->
+                    Box(
+                        Modifier
+                            .padding(horizontal = 4.dp)
+                            .fillMaxWidth()
+                            .height(10.dp)
+                            .background(if (i == 0) lerp(row, if (row.luminance() > 0.5f) Color.Black else Color.White, 0.08f) else row)
+                    ) {
+                        if (i == 0) Box(Modifier.align(Alignment.CenterEnd).width(2.dp).fillMaxHeight().background(accent))
+                    }
+                    Spacer(Modifier.height(1.dp))
+                }
+                Spacer(Modifier.height(4.dp))
+                repeat(3) { r ->
+                    Row(Modifier.padding(horizontal = 4.dp).fillMaxWidth().height(9.dp)) {
+                        repeat(4) { c ->
+                            Box(
+                                Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .padding(0.5.dp)
+                                    .background(if (r == 2 && c == 3) accent else key)
+                            )
+                        }
+                    }
+                }
+            }
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .border(
+                        if (selected) 3.dp else 1.dp,
+                        if (selected) AppColors.readableOn(Color.White, AppColors.CardBg) else Color(0x33FFFFFF),
+                        RoundedCornerShape(10.dp)
+                    )
+            )
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            name, fontSize = 12.sp, maxLines = 1,
+            color = if (selected) AppColors.readableOn(AppColors.OnRow, AppColors.CardBg) else AppColors.CardHint,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
+        )
     }
 }
 
@@ -1732,7 +1820,8 @@ fun ChartScreen(
                 }
             }
 
-            Spacer(Modifier.height(16.dp))
+            // v2.32: 5 dp weniger Abstand, dafür 48 dp hohe Tippfläche (sichtbar weiter 38 dp)
+            Spacer(Modifier.height(11.dp))
             // Alle Zeiträume passen in eine Zeile; „Eigener“ ist das Kalender-Symbol am Ende (immer sichtbar)
             Row(
                 Modifier.fillMaxWidth(),
@@ -1740,13 +1829,16 @@ fun ChartScreen(
             ) {
                 PERIODS.forEach { d ->
                     val sel = custom == null && d == days
+                    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
                     Box(
                         Modifier
                             .weight(1f)
+                            .height(48.dp)
+                            .clickable(interactionSource = src, indication = null) { custom = null; days = d }
+                            .padding(vertical = 5.dp)   // sichtbar 38 dp (v2.17: alle Felder exakt gleich hoch)
                             .clip(RoundedCornerShape(12.dp))
                             .background(if (sel) AppColors.GreenDark else AppColors.RowActive)
-                            .clickable { custom = null; days = d }
-                            .height(38.dp),   // v2.17: alle Zeitraum-Felder exakt gleich hoch
+                            .indication(src, androidx.compose.foundation.LocalIndication.current),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -1755,13 +1847,16 @@ fun ChartScreen(
                         )
                     }
                 }
+                val calSrc = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
                 Box(
                     Modifier
                         .weight(1.1f)
+                        .height(48.dp)
+                        .clickable(interactionSource = calSrc, indication = null, onClickLabel = tr(S.CUSTOM)) { showRangeDialog = true }
+                        .padding(vertical = 5.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(if (custom != null) AppColors.GreenDark else AppColors.RowActive)
-                        .clickable(onClickLabel = tr(S.CUSTOM)) { showRangeDialog = true }
-                        .height(38.dp),
+                        .indication(calSrc, androidx.compose.foundation.LocalIndication.current),
                     contentAlignment = Alignment.Center
                 ) {
                     // v2.17: weiß wie die Text-Felder, erst bei Auswahl in der Akzentfarbe
@@ -1773,7 +1868,7 @@ fun ChartScreen(
                 }
             }
             custom?.let { c ->
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(5.dp))
                 Row(
                     Modifier
                         .fillMaxWidth()
@@ -1793,7 +1888,7 @@ fun ChartScreen(
                     Text(tr(S.CHANGE), color = AppColors.GreenLight, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(if (custom == null) 11.dp else 16.dp))
 
             if (compare) {
                 val series = compareCodes.filter { it != t }.mapNotNull { code ->
@@ -1944,7 +2039,7 @@ fun ChartScreen(
                 pickedRate = catchingOrNull { rateOn(b, t, d) }
                 pickedLoading = false
             }
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(15.dp))   // v2.32: 5 dp weniger, Knopf hat 48 dp Tippfläche
             // v2.24: Datum nur über den Kalender-Knopf (gleich wie oben beim eigenen Zeitraum)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -1952,13 +2047,16 @@ fun ChartScreen(
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.width(10.dp))
+                val dateSrc = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
                 Box(
                     Modifier
                         .width(58.dp)
-                        .height(38.dp)
+                        .height(48.dp)
+                        .clickable(interactionSource = dateSrc, indication = null, onClickLabel = tr(S.PICK_DATE)) { showDatePicker = true }
+                        .padding(vertical = 5.dp)   // sichtbar weiter 38 dp
                         .clip(RoundedCornerShape(12.dp))
                         .background(if (pickedDate != null) AppColors.GreenDark else AppColors.RowActive)
-                        .clickable(onClickLabel = tr(S.PICK_DATE)) { showDatePicker = true },
+                        .indication(dateSrc, androidx.compose.foundation.LocalIndication.current),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -1969,7 +2067,7 @@ fun ChartScreen(
                 }
             }
             pickedDate?.let { d ->
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(5.dp))
                 Text(d.format(dateFmt), color = AppColors.TextGray, fontSize = 14.sp)
                 Spacer(Modifier.height(2.dp))
                 when {

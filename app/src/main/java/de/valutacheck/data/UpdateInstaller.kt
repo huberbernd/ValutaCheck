@@ -121,6 +121,8 @@ object UpdateInstaller {
             c.setRequestProperty("User-Agent", "ValutaCheck-Android")
             if (c.responseCode !in 200..299) throw IOException("HTTP " + c.responseCode)
             val total = c.contentLengthLong
+            // v2.32: Größenlimit für die APK (angekündigt und tatsächlich geladen)
+            if (total > Net.MAX_APK_BYTES) throw IOException("APK zu groß")
             var done = 0L
             var lastShown = 0L
             c.inputStream.use { input ->
@@ -132,6 +134,7 @@ object UpdateInstaller {
                         if (n < 0) break
                         output.write(buf, 0, n)
                         done += n
+                        if (done > Net.MAX_APK_BYTES || (total > 0 && done > total)) throw IOException("APK zu groß")
                         val now = System.currentTimeMillis()
                         if (now - lastShown >= 120) {
                             lastShown = now
