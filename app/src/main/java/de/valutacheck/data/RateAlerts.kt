@@ -51,6 +51,8 @@ data class RateAlert(
     val samples: List<Pair<Long, Double>> = emptyList(),
     /** v2.42: Bedingung erfüllt, aber Benachrichtigungen sind aus – Alarm bleibt aktiv und meldet, sobald es geht */
     val waiting: Boolean = false,
+    /** v2.54 (Krypto, „Nur einmal“ aus): erst wieder melden, wenn die Bedingung zwischendurch nicht erfüllt war */
+    val armed: Boolean = true,
 ) {
     companion object {
         const val ABOVE = 0
@@ -98,6 +100,7 @@ object RateAlerts {
                 snoozeUntil = o.optLong("snooze", 0L),
                 samples = (0 until s.length()).map { j -> s.getJSONArray(j).let { it.getLong(0) to it.getDouble(1) } },
                 waiting = o.optBoolean("wait", false),
+                armed = o.optBoolean("armed", true),
             )
         }
     } catch (_: Exception) {
@@ -114,7 +117,7 @@ object RateAlerts {
                 JSONObject()
                     .put("id", a.id).put("b", a.base).put("t", a.target).put("type", a.type).put("v", a.value)
                     .put("once", a.once).put("on", a.enabled).put("cr", a.createdRate)
-                    .put("fired", a.firedAt).put("snooze", a.snoozeUntil).put("s", s).put("wait", a.waiting)
+                    .put("fired", a.firedAt).put("snooze", a.snoozeUntil).put("s", s).put("wait", a.waiting).put("armed", a.armed)
             )
         }
         prefs(ctx).edit().putString(KEY, arr.toString()).apply()
@@ -140,7 +143,7 @@ object RateAlerts {
     @Synchronized
     fun setEnabled(ctx: Context, id: Long, on: Boolean) =
         store(ctx, load(ctx).map {
-            if (it.id == id) it.copy(enabled = on, snoozeUntil = 0L, firedAt = if (on) 0L else it.firedAt, waiting = false) else it
+            if (it.id == id) it.copy(enabled = on, snoozeUntil = 0L, firedAt = if (on) 0L else it.firedAt, waiting = false, armed = true) else it
         })
 
     // ---------- Prüfen ----------
@@ -179,11 +182,20 @@ object RateAlerts {
             }
             val firedToday = a.firedAt > 0 &&
                 java.time.Instant.ofEpochMilli(a.firedAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toEpochDay() == today
-            val canFire = met && now >= a.snoozeUntil && !(firedToday && !a.once)
+            // v2.54: Krypto ändert sich fast live -> bei wiederholten Alarmen jedes neue Erreichen melden
+            // (nach einer Meldung erst wieder, wenn die Bedingung zwischendurch nicht erfüllt war).
+            // Währungen (Notenbank, einmal pro Werktag) weiter höchstens einmal am Tag.
+            val crypto = isCryptoPair(a)
+            val repeatOk = when {
+                a.once -> true
+                crypto -> a.armed
+                else -> !firedToday
+            }
+            val canFire = met && now >= a.snoozeUntil && repeatOk
             if (canFire && deliverable) {
                 fired += a to rate
-                a.copy(samples = samples, firedAt = now, enabled = !a.once, snoozeUntil = 0L, waiting = false)
-            } else a.copy(samples = samples, waiting = canFire)
+                a.copy(samples = samples, firedAt = now, enabled = !a.once, snoozeUntil = 0L, waiting = false, armed = false)
+            } else a.copy(samples = samples, waiting = canFire, armed = if (!met) true else a.armed)
         }
         if (updated != list) store(app, updated)
         if (fired.isNotEmpty()) {
@@ -191,6 +203,8 @@ object RateAlerts {
             fired.forEach { (a, rate) -> notify(app, a, rate, pctChange(a, rate, now)) }
         }
     }
+
+    fun isCryptoPair(a: RateAlert): Boolean = Currencies.isCrypto(a.base) || Currencies.isCrypto(a.target)
 
     /** Änderung in % gegenüber dem Kurs vor etwa 24 Std. (sonst gegenüber dem Kurs beim Anlegen) */
     fun pctChange(a: RateAlert, rate: Double, now: Long = System.currentTimeMillis()): Double? {
@@ -270,16 +284,22 @@ object RateAlerts {
             .setAutoCancel(true)
             .setCategory(android.app.Notification.CATEGORY_RECOMMENDATION)
             .addAction(android.app.Notification.Action.Builder(null as android.graphics.drawable.Icon?, tr(S.ALERT_OPEN_CHART), open).build())
-            .addAction(android.app.Notification.Action.Builder(null as android.graphics.drawable.Icon?, tr(S.ALERT_SNOOZE), snooze).build())
+            .addAction(android.app.Notification.Action.Builder(null as android.graphics.drawable.Icon?, tr(if (isCryptoPair(a)) S.ALERT_SNOOZE_HOUR else S.ALERT_SNOOZE), snooze).build())
             .build()
         runCatching { nm.notify(a.id.toInt(), n) }
     }
 
-    /** „Erneut in 1 Tag“: Alarm bleibt bzw. wird wieder aktiv, meldet sich aber frühestens morgen */
+    /**
+     * „Erneut in 1 Tag“ (Krypto v2.54: „Erneut in 1 Std.“): Alarm bleibt bzw. wird wieder aktiv,
+     * meldet sich aber frühestens nach der Pause – dann auch, wenn die Bedingung noch erfüllt ist.
+     */
     @Synchronized
     fun snooze(ctx: Context, id: Long) {
         store(ctx, load(ctx).map {
-            if (it.id == id) it.copy(enabled = true, snoozeUntil = System.currentTimeMillis() + DAY) else it
+            if (it.id == id) it.copy(
+                enabled = true, armed = true,
+                snoozeUntil = System.currentTimeMillis() + if (isCryptoPair(it)) 60 * 60 * 1000L else DAY
+            ) else it
         })
         ctx.getSystemService(NotificationManager::class.java)?.cancel(id.toInt())
     }
