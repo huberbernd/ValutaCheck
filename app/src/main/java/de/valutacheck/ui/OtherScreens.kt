@@ -1762,7 +1762,6 @@ fun ChartScreen(
     var pickedDate by remember { mutableStateOf<LocalDate?>(null) }
     var pickedRate by remember { mutableStateOf<Double?>(null) }
     var pickedLoading by remember { mutableStateOf(false) }
-    var showDatePicker by remember { mutableStateOf(false) }
     var inverted by shared.inverted
     var days by shared.days
     // Eigener Zeitraum (Von/Bis), darf ganz in der Vergangenheit liegen; null = feste Zeiträume
@@ -2024,16 +2023,53 @@ fun ChartScreen(
                         .clickable(interactionSource = calSrc, indication = null, onClickLabel = tr(S.CUSTOM)) { showRangeDialog = true }
                         .padding(vertical = 5.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (custom != null) AppColors.GreenDark else AppColors.RowActive)
+                        .background(if (custom != null || (!compare && pickedDate != null)) AppColors.GreenDark else AppColors.RowActive)
                         .indication(calSrc, androidx.compose.foundation.LocalIndication.current),
                     contentAlignment = Alignment.Center
                 ) {
                     // v2.17: weiß wie die Text-Felder, erst bei Auswahl in der Akzentfarbe
                     Icon(
                         Icons.Filled.CalendarMonth, tr(S.CUSTOM),
-                        tint = if (custom != null) AppColors.GreenLight else AppColors.OnRow,
+                        tint = if (custom != null || (!compare && pickedDate != null)) AppColors.GreenLight else AppColors.OnRow,
                         modifier = Modifier.size(21.dp)
                     )
+                }
+            }
+            // v2.56: Kurs an einem Tag – im Kalender oben nur „Von“ wählen, „Bis“ leer lassen
+            LaunchedEffect(b, t, pickedDate) {
+                val d = pickedDate ?: return@LaunchedEffect
+                pickedLoading = true
+                pickedRate = catchingOrNull { rateOn(b, t, d) }
+                pickedLoading = false
+            }
+            if (!compare) pickedDate?.let { d ->
+                Spacer(Modifier.height(5.dp))
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(AppColors.RowDark)
+                        .clickable { showRangeDialog = true }
+                        .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(Icons.Filled.CalendarMonth, null, tint = AppColors.GreenLight, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(tr(S.RATE_ON).replace("%s", d.format(dateFmt)), color = AppColors.TextGray, fontSize = 12.sp)
+                        when {
+                            pickedLoading -> CircularProgressIndicator(color = AppColors.GreenLight, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+                            pickedRate != null -> Text(
+                                "1 $b = " + Fmt.number(pickedRate!!, shownDec(pickedRate!!), fixed = true) + " $t",
+                                color = AppColors.OnRow, fontSize = 17.sp, fontWeight = FontWeight.Bold
+                            )
+                            else -> Text(tr(S.NO_RATE_DATE), color = AppColors.TextGray, fontSize = 14.sp)
+                        }
+                    }
+                    Text(tr(S.CHANGE), color = AppColors.GreenLight, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    IconButton(onClick = { pickedDate = null }) {
+                        Icon(Icons.Filled.Close, tr(S.CANCEL), tint = AppColors.TextGray, modifier = Modifier.size(20.dp))
+                    }
                 }
             }
             custom?.let { c ->
@@ -2201,60 +2237,6 @@ fun ChartScreen(
                 InfoLine(tr(S.AVG), Fmt.number(values.average(), shownDec(values.max()), fixed = true) + " $t")
             }
 
-            // ---------- Kurs an einem bestimmten Datum ----------
-            LaunchedEffect(b, t, pickedDate) {
-                val d = pickedDate ?: return@LaunchedEffect
-                pickedLoading = true
-                pickedRate = catchingOrNull { rateOn(b, t, d) }
-                pickedLoading = false
-            }
-            Spacer(Modifier.height(15.dp))   // v2.32: 5 dp weniger, Knopf hat 48 dp Tippfläche
-            // v2.24: Datum nur über den Kalender-Knopf (gleich wie oben beim eigenen Zeitraum)
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    tr(S.RATE_ON_DATE), color = AppColors.GreenLight, fontSize = 15.sp, fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f)
-                )
-                Spacer(Modifier.width(10.dp))
-                val dateSrc = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-                Box(
-                    Modifier
-                        .width(58.dp)
-                        .height(48.dp)
-                        .clickable(interactionSource = dateSrc, indication = null, onClickLabel = tr(S.PICK_DATE)) { showDatePicker = true }
-                        .padding(vertical = 5.dp)   // sichtbar weiter 38 dp
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (pickedDate != null) AppColors.GreenDark else AppColors.RowActive)
-                        .indication(dateSrc, androidx.compose.foundation.LocalIndication.current),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        Icons.Filled.CalendarMonth, tr(S.PICK_DATE),
-                        tint = if (pickedDate != null) AppColors.GreenLight else AppColors.OnRow,
-                        modifier = Modifier.size(21.dp)
-                    )
-                }
-            }
-            pickedDate?.let { d ->
-                Spacer(Modifier.height(5.dp))
-                Text(d.format(dateFmt), color = AppColors.TextGray, fontSize = 14.sp)
-                Spacer(Modifier.height(2.dp))
-                when {
-                    pickedLoading -> CircularProgressIndicator(color = AppColors.GreenLight, modifier = Modifier.size(24.dp))
-                    pickedRate != null -> Text(
-                        "1 $b = " + Fmt.number(pickedRate!!, shownDec(pickedRate!!), fixed = true) + " $t",
-                        color = AppColors.OnBg, fontSize = 20.sp, fontWeight = FontWeight.Bold
-                    )
-                    else -> Text(tr(S.NO_RATE_DATE), color = AppColors.TextGray, fontSize = 14.sp)
-                }
-            }
-            if (showDatePicker) {
-                SingleDateDialog(
-                    initial = pickedDate ?: LocalDate.now(),
-                    onPick = { pickedDate = it },
-                    onDismiss = { showDatePicker = false }
-                )
-            }
             Spacer(Modifier.height(24.dp))
             }
         }
@@ -2335,6 +2317,8 @@ fun ChartScreen(
         RangeDialog(
             initial = custom,
             onApply = { custom = it; showRangeDialog = false },
+            // v2.56: nur „Von“ = Kurs an diesem Tag (nicht auf der Vergleichsseite)
+            onSingle = if (compare) null else ({ d: LocalDate -> pickedDate = d; showRangeDialog = false }),
             onDismiss = { showRangeDialog = false }
         )
     }
@@ -2442,11 +2426,14 @@ private fun RangeDialog(
     initial: Pair<LocalDate, LocalDate>?,
     onApply: (Pair<LocalDate, LocalDate>) -> Unit,
     onDismiss: () -> Unit,
+    /** v2.56: wenn gesetzt, darf „Bis“ leer bleiben – dann gilt nur der Tag „Von“ */
+    onSingle: ((LocalDate) -> Unit)? = null,
 ) {
     val fmt = DateTimeFormatter.ofPattern("dd.MM.yyyy")
     val today = LocalDate.now()
     var fromText by remember { mutableStateOf(initial?.first?.format(fmt) ?: today.minusYears(1).format(fmt)) }
-    var toText by remember { mutableStateOf(initial?.second?.format(fmt) ?: today.format(fmt)) }
+    // v2.56: ohne eigenen Zeitraum bleibt „Bis“ leer (= Kurs an einem Tag), sofern erlaubt
+    var toText by remember { mutableStateOf(initial?.second?.format(fmt) ?: if (onSingle != null) "" else today.format(fmt)) }
     var calendarFor by remember { mutableIntStateOf(0) } // 0 = zu, 1 = Von, 2 = Bis
     // Wird nach jeder Kalenderauswahl erhöht: Die Textfelder werden dann neu aufgebaut.
     // Sonst kann die noch verbundene Tastatur (IME) beim Zurückkehren in den Dialog
@@ -2457,6 +2444,8 @@ private fun RangeDialog(
     val to = parseDate(toText)
     val valid = from != null && to != null && from.isBefore(to) &&
             !from.isBefore(EARLIEST_DATE) && !to.isAfter(today)
+    val single = onSingle != null && toText.isBlank() && from != null &&
+            !from.isBefore(EARLIEST_DATE) && !from.isAfter(today)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -2465,7 +2454,7 @@ private fun RangeDialog(
                 Text(tr(S.PICK_RANGE), fontSize = 14.sp, color = AppColors.TextGray)
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    if (valid) from!!.format(fmt) + " – " + to!!.format(fmt) else "–",
+                    if (valid) from!!.format(fmt) + " – " + to!!.format(fmt) else if (single) from!!.format(fmt) else "–",
                     fontSize = 22.sp
                 )
             }
@@ -2481,7 +2470,7 @@ private fun RangeDialog(
                         onValueChange = { v -> if (which == 1) fromText = v.take(10) else toText = v.take(10) },
                         label = { Text(if (which == 1) tr(S.FROM) else tr(S.TO)) },
                         singleLine = true,
-                        isError = parseDate(value) == null,
+                        isError = parseDate(value) == null && !(which == 2 && onSingle != null && value.isBlank()),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         trailingIcon = {
                             IconButton(onClick = {
@@ -2506,6 +2495,9 @@ private fun RangeDialog(
                 )
                 if (from != null && to != null && !valid) {
                     Text(tr(S.RANGE_INVALID), color = AppColors.Down, fontSize = 12.sp)
+                }
+                if (onSingle != null) {
+                    Text(tr(S.SINGLE_DAY_HINT), color = AppColors.GreenLight, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
                 Spacer(Modifier.height(12.dp))
                 // Schnellwahl: letztes Kalenderjahr, die zwei Jahre davor, seit sechs Jahren
@@ -2535,8 +2527,8 @@ private fun RangeDialog(
             }
         },
         confirmButton = {
-            TextButton(enabled = valid, onClick = { onApply(from!! to to!!) }) {
-                Text(tr(S.APPLY), color = if (valid) AppColors.GreenLight else AppColors.TextGray)
+            TextButton(enabled = valid || single, onClick = { if (valid) onApply(from!! to to!!) else onSingle?.invoke(from!!) }) {
+                Text(tr(S.APPLY), color = if (valid || single) AppColors.GreenLight else AppColors.TextGray)
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(tr(S.CANCEL)) } }
