@@ -213,6 +213,7 @@ object Widgets {
             val quick = (prefs.getString("quick", null)?.split(";")?.filter { it.isNotBlank() } ?: emptyList())
                 .let { if (it.size == 4) it else de.valutacheck.ui.DEFAULT_QUICK }
             val accent = accentColor(prefs)
+            val textCol = textColor(prefs)
             val snap = RatesRepository(ctx).loadCached()
             val rates = snap?.rates
 
@@ -246,7 +247,6 @@ object Widgets {
                     v.setTextColor(valueIds[0], accent)
                     return
                 }
-                v.setTextColor(codeIds[0], 0xFFFFFFFF.toInt())
                 for (i in 0 until available) {
                     val code = selected.getOrNull(i)
                     if (i >= wanted || code == null) {
@@ -256,8 +256,9 @@ object Widgets {
                     v.setViewVisibility(rowIds[i], android.view.View.VISIBLE)
                     v.setImageViewBitmap(iconIds[i], icon(code))
                     v.setTextViewText(codeIds[i], code)
+                    v.setTextColor(codeIds[i], textCol)
                     v.setTextViewText(valueIds[i], convert(amount, selected[active], code))
-                    v.setTextColor(valueIds[i], if (i == active) accent else 0xFFFFFFFF.toInt())
+                    v.setTextColor(valueIds[i], if (i == active) accent else textCol)
                 }
             }
 
@@ -294,7 +295,7 @@ object Widgets {
                     val label = Expr.evaluate(q)?.let { Fmt.number(it, decimals) } ?: q
                     v.setTextViewText(qIds[i], label)
                     val activeQ = Expr.evaluate(q) == amount
-                    v.setTextColor(qIds[i], if (activeQ) accent else 0xFFFFFFFF.toInt())
+                    v.setTextColor(qIds[i], if (activeQ) accent else textCol)
                     v.setOnClickPendingIntent(qIds[i], quickIntent(ctx, i, q))
                     v.setImageViewBitmap(qBgIds[i], ring)
                 }
@@ -328,9 +329,20 @@ object Widgets {
         }
     }
 
+    /** v2.53: Widget-Textfarbe (übrige Codes/Beträge, Schnellwahl-Zahlen), nur wenn „Eigene Widget-Farben“ an ist; sonst Weiß */
+    private fun textColor(prefs: android.content.SharedPreferences): Int {
+        if (ownAccentOn(prefs)) AppColors.parseHex(prefs.getString("widgetText", "") ?: "")?.let { return it.toArgbInt() }
+        return 0xFFFFFFFF.toInt()
+    }
+
+    /** v2.53: Schalter „Eigene Widget-Farben“; ohne gespeicherten Schalter gilt: an, falls in v2.52 schon eine Farbe gewählt war */
+    fun ownAccentOn(prefs: android.content.SharedPreferences): Boolean =
+        if (prefs.contains("widgetAccentOn")) prefs.getBoolean("widgetAccentOn", false)
+        else !prefs.getString("widgetAccent", "").isNullOrEmpty()
+
     private fun accentColor(prefs: android.content.SharedPreferences): Int {
-        // v2.52: eigene Widget-Akzentfarbe (leer = wie App)
-        AppColors.parseHex(prefs.getString("widgetAccent", "") ?: "")?.let { return it.toArgbInt() }
+        // v2.52/v2.53: eigene Widget-Akzentfarbe, nur wenn der Schalter an ist
+        if (ownAccentOn(prefs)) AppColors.parseHex(prefs.getString("widgetAccent", "") ?: "")?.let { return it.toArgbInt() }
         val hex = prefs.getString("hexAccent", "") ?: ""
         AppColors.parseHex(hex)?.let { return it.toArgbInt() }
         val i = prefs.getInt("accent", DEFAULT_ACCENT)
