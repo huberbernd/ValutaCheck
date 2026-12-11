@@ -329,6 +329,8 @@ object Widgets {
     }
 
     private fun accentColor(prefs: android.content.SharedPreferences): Int {
+        // v2.52: eigene Widget-Akzentfarbe (leer = wie App)
+        AppColors.parseHex(prefs.getString("widgetAccent", "") ?: "")?.let { return it.toArgbInt() }
         val hex = prefs.getString("hexAccent", "") ?: ""
         AppColors.parseHex(hex)?.let { return it.toArgbInt() }
         val i = prefs.getInt("accent", DEFAULT_ACCENT)
