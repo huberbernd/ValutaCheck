@@ -122,6 +122,8 @@ object AppColors {
      * Wird in App() vor dem Zeichnen des Bildschirms gesetzt.
      */
     var fixedBg: Boolean = false
+    /** v2.47: Schriftgröße relativ zur Voreinstellung (1 = 85 %), auch für die Währungsauswahl */
+    var textFactor: Float = 1f
 
     /** Vom Nutzer gewählte Hintergrundfarbe (Hauptbildschirm, Vorschau im Farbfeld) */
     val MainBg: Color get() = customBg ?: style.bg

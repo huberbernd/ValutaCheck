@@ -248,6 +248,7 @@ fun App(
             if (peer != null) add(peer to (if (d > 0f) d - widthPx else d + widthPx))
             add(screen to d)
         }
+        AppColors.textFactor = state.textScale / de.valutacheck.ui.DEFAULT_TEXT_SCALE
         for ((sc, tx) in layers) {
             androidx.compose.runtime.key(screenKey(sc)) {
                 androidx.compose.foundation.layout.Box(

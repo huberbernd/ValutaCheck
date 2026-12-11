@@ -361,38 +361,41 @@ private fun PickerRow(
     val loc = I18n.locale
     val missing = available != null && c.code !in available
     val isSel = c.code in selected
+    // v2.47: Schriftgröße-Einstellung gilt auch hier; Abstand wächst/schrumpft mit, Zeile mind. 48 dp
+    val f = AppColors.textFactor
     Row(
         Modifier
             .fillMaxWidth()
+            .heightIn(min = 48.dp)
             .then(if (multi && isSel) Modifier.background(AppColors.GreenLight.copy(alpha = 0.10f)) else Modifier)
             .clickable(enabled = !dim) { onPick(c.code) }
             .alpha(if (dim) 0.35f else 1f)
-            .padding(horizontal = 16.dp, vertical = 10.3.dp),   // 5 % geringerer Zeilenabstand
+            .padding(horizontal = 16.dp, vertical = (10.3f * f).dp),   // 5 % geringerer Zeilenabstand
         verticalAlignment = Alignment.CenterVertically
     ) {
-        CurrencyIcon(c.code, 28.sp)
+        CurrencyIcon(c.code, (28 * f).sp)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(c.code, color = AppColors.OnBg, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(c.code, color = AppColors.OnBg, fontSize = (18 * f).sp, fontWeight = FontWeight.Bold)
             Text(
                 Currencies.displayName(c.code, loc).let { n -> if (missing) n + " · " + tr(S.NO_RATE) else n },
-                color = AppColors.TextGray, fontSize = 14.sp
+                color = AppColors.TextGray, fontSize = (14 * f).sp
             )
         }
         if (multi) {
             // Kreis zum Abhaken: leer = nicht gewählt, gefüllt mit Haken = gewählt
             if (isSel) {
-                Icon(Icons.Filled.CheckCircle, null, tint = AppColors.GreenLight, modifier = Modifier.size(26.dp))
+                Icon(Icons.Filled.CheckCircle, null, tint = AppColors.GreenLight, modifier = Modifier.size((26 * f).dp))
             } else {
                 Box(
                     Modifier
-                        .size(26.dp)
+                        .size((26 * f).dp)
                         .padding(2.dp)
                         .border(2.dp, AppColors.TextGray.copy(alpha = 0.7f), CircleShape)
                 )
             }
         } else if (isSel) {
-            Icon(Icons.Filled.Check, null, tint = AppColors.GreenLight)
+            Icon(Icons.Filled.Check, null, tint = AppColors.GreenLight, modifier = Modifier.size((24 * f).dp))
         }
     }
     HorizontalDivider(color = Color(0xFF2C2C2E))
