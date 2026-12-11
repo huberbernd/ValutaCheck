@@ -67,14 +67,15 @@ data class UiState(
     val hexCard: String = DEFAULT_CARD_HEX,
     val message: S? = null,
 ) {
-    val activeCode: String get() = selected[activeIndex]
+    /** v2.43: Liste darf leer sein -> "" */
+    val activeCode: String get() = selected.getOrNull(activeIndex) ?: ""
 
     val amount: Double get() = Expr.evaluate(input) ?: 0.0
 
     fun valueFor(index: Int): Double? {
         val rates = snapshot?.rates ?: return null
         val from = rates[activeCode] ?: return null
-        val to = rates[selected[index]] ?: return null
+        val to = rates[selected.getOrNull(index) ?: return null] ?: return null
         return amount / from * to
     }
 
@@ -200,11 +201,11 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun loadState(): UiState {
+        // v2.43: gespeicherte leere Liste ("") bleibt leer; nur ohne Eintrag gelten die Startwährungen
         val sel = (prefs.getString("selected", null) ?: DEFAULT_SELECTED.joinToString(","))
             .split(",").filter { it.length in 2..5 }.distinct()
-            .ifEmpty { DEFAULT_SELECTED }
         // Standard: Euro (2. Zeile) ist aktiv
-        val active = prefs.getInt("active", 1).coerceIn(0, sel.lastIndex)
+        val active = prefs.getInt("active", 1).coerceIn(0, maxOf(sel.lastIndex, 0))
         val input = prefs.getString("input", null)?.takeIf { Expr.evaluate(it) != null } ?: "100"
         return UiState(
             selected = sel,
@@ -408,6 +409,7 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
     // ---------- Zeilen ----------
 
     fun selectRow(i: Int) = set { s ->
+        if (i !in s.selected.indices) return@set s
         if (i == s.activeIndex) return@set s.copy(keypadVisible = true)
         // angezeigten Betrag übernehmen (inkl. Gebühr), damit die Zahl beim Antippen nicht springt
         val v = s.displayValueFor(i)
@@ -420,7 +422,9 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun addCurrency(code: String) = set { s ->
-        if (code in s.selected) s else s.copy(selected = s.selected + code)
+        if (code in s.selected) s
+        else if (s.selected.isEmpty()) s.copy(selected = listOf(code), activeIndex = 0, keypadVisible = true)
+        else s.copy(selected = s.selected + code)
     }
 
     /**
@@ -436,7 +440,10 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
         val activeNow = list.indexOf(s.activeCode)
         if (activeNow >= 0) return@set s.copy(selected = list, activeIndex = activeNow, lastRemoved = null)
         val keepOld = s.selected.indexOfFirst { it in list }
-        if (keepOld < 0) return@set s.copy(selected = list, activeIndex = 0, lastRemoved = null)
+        if (keepOld < 0) return@set s.copy(
+            selected = list, activeIndex = 0, lastRemoved = null,
+            keypadVisible = s.keypadVisible || s.selected.isEmpty(),
+        )
         val v = s.displayValueFor(keepOld)
         s.copy(
             selected = list,
@@ -460,7 +467,12 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
     /** [undo] = false: ohne Rückgängig-Leiste (v2.37, Entfernen über den Papierkorb) */
     fun removeCurrency(index: Int, undo: Boolean = true) = set { s ->
         // v2.42: bis auf eine Währung entfernen (vorher mindestens 2)
-        if (s.selected.size <= 1 || index !in s.selected.indices) return@set s
+        // v2.43: auch die letzte Währung darf weg (leere Liste)
+        if (index !in s.selected.indices) return@set s
+        if (s.selected.size == 1) {
+            return@set s.copy(selected = emptyList(), activeIndex = 0, keypadVisible = false, calcMode = false,
+                lastRemoved = if (undo) s.selected[0] to 0 else null)
+        }
         var input = s.input
         var active = s.activeIndex
         if (index == active) {
@@ -473,7 +485,7 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
         val list = s.selected.toMutableList().also { it.removeAt(index) }
         if (active > index) active -= 1
         s.copy(
-            selected = list, activeIndex = active.coerceIn(0, list.lastIndex), input = input,
+            selected = list, activeIndex = active.coerceIn(0, maxOf(list.lastIndex, 0)), input = input,
             lastRemoved = if (undo) removed to index else null,
         )
     }
@@ -497,7 +509,7 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
         val list = s.selected.toMutableList()
         val code = list.removeAt(from)
         list.add(to, code)
-        s.copy(selected = list, activeIndex = list.indexOf(s.activeCode))
+        s.copy(selected = list, activeIndex = list.indexOf(s.activeCode).coerceAtLeast(0))
     }
 
     fun move(index: Int, delta: Int) = set { s ->

@@ -200,9 +200,10 @@ object Widgets {
             val prefs = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
             val lang = prefs.getString("language", "system") ?: "system"
             if (I18n.lang != lang) I18n.lang = lang
+            // v2.43: leere Liste bleibt leer (das Widget zeigt dann nur „+ Währung hinzufügen“)
             val selected = (prefs.getString("selected", null) ?: DEFAULT_SELECTED.joinToString(","))
-                .split(",").filter { it.length in 2..5 }.distinct().ifEmpty { DEFAULT_SELECTED }
-            val active = prefs.getInt("active", 1).coerceIn(0, selected.lastIndex)
+                .split(",").filter { it.length in 2..5 }.distinct()
+            val active = prefs.getInt("active", 1).coerceIn(0, maxOf(selected.lastIndex, 0))
             val input = prefs.getString("input", null) ?: "100"
             val amount = Expr.evaluate(input) ?: 100.0
             val decimals = prefs.getInt("decimals", 4)
@@ -235,6 +236,17 @@ object Widgets {
             val valueIds = intArrayOf(R.id.value0, R.id.value1, R.id.value2, R.id.value3, R.id.value4, R.id.value5, R.id.value6)
 
             fun fillRows(v: RemoteViews, available: Int, wanted: Int) {
+                if (selected.isEmpty()) {
+                    // v2.43: keine Währung -> erste Zeile „+ Währung hinzufügen“, Tippen öffnet die App
+                    for (i in 0 until available) v.setViewVisibility(rowIds[i], if (i == 0) android.view.View.VISIBLE else android.view.View.GONE)
+                    v.setImageViewBitmap(iconIds[0], Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888))
+                    v.setTextViewText(codeIds[0], "+")
+                    v.setTextColor(codeIds[0], accent)
+                    v.setTextViewText(valueIds[0], tr(S.ADD_CURRENCY))
+                    v.setTextColor(valueIds[0], accent)
+                    return
+                }
+                v.setTextColor(codeIds[0], 0xFFFFFFFF.toInt())
                 for (i in 0 until available) {
                     val code = selected.getOrNull(i)
                     if (i >= wanted || code == null) {

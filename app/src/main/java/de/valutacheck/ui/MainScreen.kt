@@ -142,9 +142,10 @@ fun MainScreen(
             keypadHold = false
         }
     }
-    keypadAnim.targetState = state.keypadVisible && !keypadHold
+    // v2.43: ohne Währung kein Tastenfeld
+    keypadAnim.targetState = state.keypadVisible && !keypadHold && state.selected.isNotEmpty()
     // Papierkorb nur, solange mehr als 2 Währungen da sind (mindestens 2 bleiben)
-    val trashShown = dragCode != null && state.selected.size > 1
+    val trashShown = dragCode != null && state.selected.isNotEmpty()
     var overTrash by remember { mutableStateOf(false) }
     var listOrigin by remember { mutableStateOf(Offset.Zero) }
     var trashRect by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
@@ -182,13 +183,16 @@ fun MainScreen(
                 // Zahnrad, Schnellwahl und Liste rücken tiefer und sind leichter erreichbar
                 Spacer(Modifier.height(9.dp))
                 TopBar(onSettings = onSettings, onAdd = onAdd)
-                QuickButtons(
-                    values = state.quickValues,
-                    bgAlpha = state.quickAlpha,
-                    textScale = state.textScale,
-                    onTap = { i -> vm.applyQuick(i) },
-                    onSave = { i, v -> vm.setQuick(i, v) },
-                )
+                // v2.43: leere Liste -> Schnellwahl blass
+                Box(Modifier.alpha(if (state.selected.isEmpty()) 0.35f else 1f)) {
+                    QuickButtons(
+                        values = state.quickValues,
+                        bgAlpha = state.quickAlpha,
+                        textScale = state.textScale,
+                        onTap = { i -> vm.applyQuick(i) },
+                        onSave = { i, v -> vm.setQuick(i, v) },
+                    )
+                }
                 // v2.32: Abstände je 4 dp kleiner, dafür ist die Zeile 48 dp hoch (Tippfläche),
                 // die sichtbaren Blasen bleiben 40 dp – optisch alles wie vorher
                 Spacer(Modifier.height(2.dp))
@@ -347,7 +351,7 @@ fun MainScreen(
                                                 grabY = fingerY - (me?.offset ?: 0)
                                             }
                                             val r = trashRect
-                                            val hot = r != null && vm.state.value.selected.size > 1 &&
+                                            val hot = r != null && vm.state.value.selected.isNotEmpty() &&
                                                 r.inflate(24f).contains(listOrigin + ch.position)
                                             if (hot != overTrash) {
                                                 overTrash = hot
@@ -422,9 +426,13 @@ fun MainScreen(
                             }
                         }
                         // v2.42: Nur noch eine Währung -> Feld zum Hinzufügen unter der Zeile
-                        if (state.selected.size == 1 && dragCode == null) {
+                        // v2.43: leere Liste -> nur dieses Feld (ohne Hinweistext), etwas tiefer
+                        if (state.selected.size <= 1 && dragCode == null) {
                             item(key = "add_hint") {
-                                AddCurrencyHint(onAdd)
+                                Column {
+                                    if (state.selected.isEmpty()) Spacer(Modifier.height(48.dp))
+                                    AddCurrencyHint(onAdd)
+                                }
                             }
                         }
                     }
@@ -770,7 +778,7 @@ private fun rowA11yActions(i: Int, size: Int, vm: ConverterViewModel, onChart: (
     if (i > 1) {
         list += CustomAccessibilityAction(tr(S.MOVE_TOP)) { vm.moveTo(i, 0); true }
     }
-    if (size > 1) {
+    if (size >= 1) {
         list += CustomAccessibilityAction(tr(S.REMOVE)) { vm.removeCurrency(i, undo = false); true }
     }
     if (onChart != null) list += CustomAccessibilityAction(tr(S.HISTORY)) { onChart(); true }
