@@ -314,7 +314,7 @@ fun PickerScreen(
                     Modifier
                         .fillMaxWidth()
                         .background(AppColors.RowActive)
-                        .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 10.dp)
+                        .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 12.dp)
                 ) {
                     Button(
                         onClick = { onDone(draft.toList()) },
@@ -333,12 +333,6 @@ fun PickerScreen(
                             fontSize = 16.sp, fontWeight = FontWeight.Bold
                         )
                     }
-                    Text(
-                        tr(if (enough) S.PICK_CANCEL_HINT else S.MSG_MIN_TWO),
-                        color = AppColors.TextGray, fontSize = 12.sp,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
-                    )
                 }
             }
         }

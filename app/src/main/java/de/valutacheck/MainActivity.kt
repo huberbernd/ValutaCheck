@@ -283,7 +283,8 @@ private fun ScreenContent(
             vm = vm,
             onSettings = { go(Screen.Settings) },
             onAdd = { go(Screen.Picker(null)) },
-            onPick = { i -> go(Screen.Picker(i)) },
+            // v2.26: Währung/▾ in der Zeile öffnet dieselbe Mehrfachauswahl wie „+“
+            onPick = { _ -> go(Screen.Picker(null)) },
             onChart = { target -> go(Screen.Chart(state.activeCode, target)) },
         )
 
