@@ -473,7 +473,8 @@ fun AlertBell(active: Boolean, count: Int = 0, onClick: () -> Unit) {
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        BellBadge(active, count, AppColors.OnBg)
+        // v2.57: ohne aktive Alarme folgt die Glocke der Akzentfarbe (wie in der Karte Kursalarme)
+        BellBadge(active, count, AppColors.readableOn(AppColors.GreenLight, AppColors.Bg))
     }
 }
 
