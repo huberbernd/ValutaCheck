@@ -43,6 +43,7 @@ class MainActivity : ComponentActivity() {
         )
         // Farben vor dem ersten Zeichnen setzen (kein Aufflackern)
         val prefs = getSharedPreferences("settings", MODE_PRIVATE)
+        de.valutacheck.ui.ChartPeriodStore.init(this)
         AppColors.accentIndex = prefs.getInt("accent", de.valutacheck.ui.DEFAULT_ACCENT)
         AppColors.bgIndex = prefs.getInt("bgStyle", de.valutacheck.ui.DEFAULT_BG)
         I18n.lang = prefs.getString("language", "system") ?: "system"
@@ -180,7 +181,8 @@ fun App(
     fun peerFor(sc: Screen, dir: Float): Screen? = when (sc) {
         // v2.37: rechts wischen öffnet wieder die Einstellungen (Zeilen löschen nicht mehr per Wischen)
         Screen.Main -> if (dir > 0f) Screen.Settings
-            else state.selected.firstOrNull { it != state.activeCode }?.let { Screen.Chart(state.activeCode, it) }
+            // v2.46: links wischen öffnet immer den Standard-Chart BTC → USD (Kais Wunsch)
+            else Screen.Chart("BTC", "USD")
         Screen.Settings -> if (dir < 0f) Screen.Main else null
         // Chart: links wischen -> Vergleich, rechts -> Hauptseite; Vergleich: rechts -> Chart
         is Screen.Chart -> when {

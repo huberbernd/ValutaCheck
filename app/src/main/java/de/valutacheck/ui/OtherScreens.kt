@@ -1604,9 +1604,30 @@ private fun RadioRow(selected: Boolean, title: String, subtitle: String, onClick
 /** Gemeinsamer Zustand von Chart- und Vergleichsseite eines Währungspaars (bleibt beim Wischen erhalten) */
 class ChartShared {
     val inverted = mutableStateOf(false)
-    val days = mutableIntStateOf(30)
-    val custom = mutableStateOf<Pair<LocalDate, LocalDate>?>(null)
+    // v2.46: Start auf 5 Jahren, danach immer der zuletzt gewählte Zeitraum (auch nach Neustart)
+    val days = mutableIntStateOf(ChartPeriodStore.days())
+    val custom = mutableStateOf(ChartPeriodStore.custom())
     val compareCodes = mutableStateListOf<String>()
+}
+
+/** v2.46: zuletzt gewählter Chart-Zeitraum, gilt für jedes Währungspaar (Prefs „settings“) */
+object ChartPeriodStore {
+    const val DEFAULT_DAYS = 5 * 365
+    private var prefs: android.content.SharedPreferences? = null
+    fun init(ctx: android.content.Context) {
+        if (prefs == null) prefs = ctx.applicationContext.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE)
+    }
+    fun days(): Int = prefs?.getInt("chart_days", DEFAULT_DAYS) ?: DEFAULT_DAYS
+    fun custom(): Pair<LocalDate, LocalDate>? = try {
+        prefs?.getString("chart_custom", null)?.split("|")?.takeIf { it.size == 2 }
+            ?.let { LocalDate.parse(it[0]) to LocalDate.parse(it[1]) }
+    } catch (e: Exception) { null }
+    fun save(days: Int, custom: Pair<LocalDate, LocalDate>?) {
+        prefs?.edit()
+            ?.putInt("chart_days", days)
+            ?.putString("chart_custom", custom?.let { it.first.toString() + "|" + it.second.toString() })
+            ?.apply()
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -1670,6 +1691,8 @@ fun ChartScreen(
     val dateFmt = DateTimeFormatter.ofPattern("dd.MM.yyyy")
     val periodText = custom?.let { it.first.format(dateFmt) + " – " + it.second.format(dateFmt) } ?: periodLong(days)
 
+    // v2.46: Zeitraum merken, damit er für das nächste Paar und nach einem Neustart gilt
+    LaunchedEffect(days, custom) { ChartPeriodStore.save(days, custom) }
     LaunchedEffect(b, t, days, custom) {
         failed = false
         val c = custom
@@ -1798,6 +1821,10 @@ fun ChartScreen(
                         Icon(Icons.Filled.SwapHoriz, tr(S.SWAP))
                     }
                 }
+                // v2.46: Glocke = Kursalarm (nur im normalen Chart), jetzt links vom Vergleich
+                if (!compare) {
+                    AlertBell(active = pairAlert?.enabled == true) { showAlertSheet = true }
+                }
                 IconButton(onClick = {
                     onCompareChange(!compare)
                 }) {
@@ -1812,10 +1839,6 @@ fun ChartScreen(
                             tint = if (compare) AppColors.GreenLight else AppColors.OnBg
                         )
                     }
-                }
-                // v2.38: Glocke = Kursalarm (nur im normalen Chart), links neben Teilen
-                if (!compare) {
-                    AlertBell(active = pairAlert?.enabled == true) { showAlertSheet = true }
                 }
                 IconButton(
                     onClick = { showExport = true },
