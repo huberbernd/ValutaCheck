@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_SAVE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION, EXPORT_CHART, ALERT_NOTIFY_OFF, ALERT_ALLOW, ALERT_WAITING, RATE_UNCHECKED, ALERT_PARSED, ALERT_ALREADY, ALERT_FAR, ALERT_STEP_DOWN, ALERT_STEP_UP, ALERT_EXISTING, ALERT_NEW, ALERT_EDIT, ALERT_ADD_NEW, ALERT_SAVE_CHANGE, ALERT_NEW_INSTEAD }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_SAVE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION, EXPORT_CHART, ALERT_NOTIFY_OFF, ALERT_ALLOW, ALERT_WAITING, RATE_UNCHECKED, ALERT_PARSED, ALERT_ALREADY, ALERT_FAR, ALERT_STEP_DOWN, ALERT_STEP_UP, ALERT_EXISTING, ALERT_NEW, ALERT_EDIT, ALERT_ADD_NEW, ALERT_SAVE_CHANGE, ALERT_NEW_INSTEAD, WIDGETS, WIDGET_ACCENT_HINT, AS_APP }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -343,6 +343,9 @@ object I18n {
         "Alarm hinzufügen",
         "Änderung speichern",
         "+ Neuer Alarm statt Bearbeiten",
+        "Widgets",
+        "Akzentfarbe der Widgets auf dem Startbildschirm, unabhängig vom App-Theme.",
+        "Wie App",
     )
 
     private fun en() = arrayOf(
@@ -582,6 +585,9 @@ object I18n {
         "Add alert",
         "Save changes",
         "+ New alert instead",
+        "Widgets",
+        "Accent colour of the home screen widgets, independent of the app theme.",
+        "Like app",
     )
 
     private fun ru() = arrayOf(
@@ -821,6 +827,9 @@ object I18n {
         "Добавить оповещение",
         "Сохранить изменения",
         "+ Новое оповещение вместо изменения",
+        "Виджеты",
+        "Акцентный цвет виджетов на главном экране, независимо от темы приложения.",
+        "Как в приложении",
     )
 
     private fun be() = arrayOf(
@@ -1060,6 +1069,9 @@ object I18n {
         "Дадаць апавяшчэнне",
         "Захаваць змены",
         "+ Новае апавяшчэнне замест змены",
+        "Віджэты",
+        "Акцэнтны колер віджэтаў на галоўным экране, незалежна ад тэмы праграмы.",
+        "Як у праграме",
     )
 
     private fun uk() = arrayOf(
@@ -1299,6 +1311,9 @@ object I18n {
         "Додати сповіщення",
         "Зберегти зміни",
         "+ Нове сповіщення замість зміни",
+        "Віджети",
+        "Акцентний колір віджетів на головному екрані, незалежно від теми застосунку.",
+        "Як у застосунку",
     )
 
     private fun pl() = arrayOf(
@@ -1538,6 +1553,9 @@ object I18n {
         "Dodaj alert",
         "Zapisz zmiany",
         "+ Nowy alert zamiast edycji",
+        "Widżety",
+        "Kolor akcentu widżetów na ekranie głównym, niezależnie od motywu aplikacji.",
+        "Jak w aplikacji",
     )
 
     private fun lt() = arrayOf(
@@ -1777,6 +1795,9 @@ object I18n {
         "Pridėti įspėjimą",
         "Išsaugoti pakeitimus",
         "+ Naujas įspėjimas vietoj redagavimo",
+        "Valdikliai",
+        "Pagrindinio ekrano valdiklių akcento spalva, nepriklausomai nuo programos temos.",
+        "Kaip programoje",
     )
 
     private fun lv() = arrayOf(
@@ -2016,6 +2037,9 @@ object I18n {
         "Pievienot brīdinājumu",
         "Saglabāt izmaiņas",
         "+ Jauns brīdinājums rediģēšanas vietā",
+        "Logrīki",
+        "Sākuma ekrāna logrīku akcenta krāsa, neatkarīgi no lietotnes motīva.",
+        "Kā lietotnē",
     )
 
     private fun et() = arrayOf(
@@ -2255,6 +2279,9 @@ object I18n {
         "Lisa teavitus",
         "Salvesta muudatused",
         "+ Uus teavitus muutmise asemel",
+        "Vidinad",
+        "Avakuva vidinate rõhuvärv, rakenduse teemast sõltumata.",
+        "Nagu rakenduses",
     )
 
     private fun fr() = arrayOf(
@@ -2494,6 +2521,9 @@ object I18n {
         "Ajouter l’alerte",
         "Enregistrer les modifications",
         "+ Nouvelle alerte à la place",
+        "Widgets",
+        "Couleur d'accent des widgets de l'écran d'accueil, indépendante du thème de l'app.",
+        "Comme l'app",
     )
 
     private fun es() = arrayOf(
@@ -2733,6 +2763,9 @@ object I18n {
         "Añadir alerta",
         "Guardar cambios",
         "+ Nueva alerta en su lugar",
+        "Widgets",
+        "Color de acento de los widgets de la pantalla de inicio, independiente del tema de la app.",
+        "Como la app",
     )
 
     private fun it() = arrayOf(
@@ -2972,6 +3005,9 @@ object I18n {
         "Aggiungi avviso",
         "Salva modifiche",
         "+ Nuovo avviso invece di modificare",
+        "Widget",
+        "Colore d'accento dei widget nella schermata Home, indipendente dal tema dell'app.",
+        "Come l'app",
     )
 
     private fun pt() = arrayOf(
@@ -3211,6 +3247,9 @@ object I18n {
         "Adicionar alerta",
         "Guardar alterações",
         "+ Novo alerta em vez de editar",
+        "Widgets",
+        "Cor de destaque dos widgets do ecrã inicial, independente do tema da app.",
+        "Como a app",
     )
 
     private fun nl() = arrayOf(
@@ -3450,6 +3489,9 @@ object I18n {
         "Alarm toevoegen",
         "Wijzigingen opslaan",
         "+ Nieuw alarm in plaats van bewerken",
+        "Widgets",
+        "Accentkleur van de widgets op het startscherm, los van het app-thema.",
+        "Zoals app",
     )
 
     private fun tr() = arrayOf(
@@ -3689,6 +3731,9 @@ object I18n {
         "Alarm ekle",
         "Değişiklikleri kaydet",
         "+ Düzenlemek yerine yeni alarm",
+        "Widget'lar",
+        "Ana ekran widget'larının vurgu rengi, uygulama temasından bağımsız.",
+        "Uygulama gibi",
     )
 
     private fun cs() = arrayOf(
@@ -3928,6 +3973,9 @@ object I18n {
         "Přidat alarm",
         "Uložit změny",
         "+ Nový alarm místo úprav",
+        "Widgety",
+        "Barva zvýraznění widgetů na ploše, nezávisle na motivu aplikace.",
+        "Jako aplikace",
     )
 
     private fun hu() = arrayOf(
@@ -4167,6 +4215,9 @@ object I18n {
         "Riasztás hozzáadása",
         "Módosítások mentése",
         "+ Új riasztás szerkesztés helyett",
+        "Widgetek",
+        "A kezdőképernyős widgetek kiemelőszíne, az alkalmazás témájától függetlenül.",
+        "Mint az app",
     )
 
     private fun ro() = arrayOf(
@@ -4406,6 +4457,9 @@ object I18n {
         "Adaugă alerta",
         "Salvează modificările",
         "+ Alertă nouă în loc de editare",
+        "Widgeturi",
+        "Culoarea de accent a widgeturilor de pe ecranul principal, independent de tema aplicației.",
+        "Ca aplicația",
     )
 
     private fun bg() = arrayOf(
@@ -4645,6 +4699,9 @@ object I18n {
         "Добави известие",
         "Запази промените",
         "+ Ново известие вместо редакция",
+        "Уиджети",
+        "Акцентен цвят на уиджетите на началния екран, независимо от темата на приложението.",
+        "Като приложението",
     )
 
     private fun el() = arrayOf(
@@ -4884,6 +4941,9 @@ object I18n {
         "Προσθήκη ειδοποίησης",
         "Αποθήκευση αλλαγών",
         "+ Νέα ειδοποίηση αντί για επεξεργασία",
+        "Widget",
+        "Χρώμα έμφασης των widget της αρχικής οθόνης, ανεξάρτητα από το θέμα της εφαρμογής.",
+        "Όπως η εφαρμογή",
     )
 
     private fun sv() = arrayOf(
@@ -5123,6 +5183,9 @@ object I18n {
         "Lägg till larm",
         "Spara ändringar",
         "+ Nytt larm i stället",
+        "Widgetar",
+        "Accentfärg för widgetar på hemskärmen, oberoende av appens tema.",
+        "Som appen",
     )
 
     private fun fi() = arrayOf(
@@ -5362,6 +5425,9 @@ object I18n {
         "Lisää hälytys",
         "Tallenna muutokset",
         "+ Uusi hälytys muokkauksen sijaan",
+        "Widgetit",
+        "Aloitusnäytön widgetien korostusväri sovelluksen teemasta riippumatta.",
+        "Kuten sovellus",
     )
 
     private fun kk() = arrayOf(
@@ -5601,6 +5667,9 @@ object I18n {
         "Ескерту қосу",
         "Өзгерістерді сақтау",
         "+ Өзгертудің орнына жаңа ескерту",
+        "Виджеттер",
+        "Басты экрандағы виджеттердің акцент түсі, қолданба тақырыбына тәуелсіз.",
+        "Қолданбадағыдай",
     )
 
     private fun ka() = arrayOf(
@@ -5840,6 +5909,9 @@ object I18n {
         "შეტყობინების დამატება",
         "ცვლილებების შენახვა",
         "+ ახალი შეტყობინება რედაქტირების ნაცვლად",
+        "ვიჯეტები",
+        "მთავარი ეკრანის ვიჯეტების აქცენტის ფერი, აპის თემისგან დამოუკიდებლად.",
+        "როგორც აპში",
     )
 
     private fun zh() = arrayOf(
@@ -6079,6 +6151,9 @@ object I18n {
         "添加提醒",
         "保存更改",
         "+ 改为新建提醒",
+        "小部件",
+        "主屏幕小部件的强调色，与应用主题无关。",
+        "与应用相同",
     )
 
     private fun ja() = arrayOf(
@@ -6318,6 +6393,9 @@ object I18n {
         "アラートを追加",
         "変更を保存",
         "+ 編集せず新規作成",
+        "ウィジェット",
+        "ホーム画面ウィジェットのアクセントカラー（アプリのテーマとは別）。",
+        "アプリと同じ",
     )
 
     private fun ko() = arrayOf(
@@ -6557,6 +6635,9 @@ object I18n {
         "알림 추가",
         "변경 사항 저장",
         "+ 편집 대신 새 알림",
+        "위젯",
+        "홈 화면 위젯의 강조 색상(앱 테마와 별도).",
+        "앱과 동일",
     )
 
     private fun ar() = arrayOf(
@@ -6796,6 +6877,9 @@ object I18n {
         "إضافة تنبيه",
         "حفظ التغييرات",
         "+ تنبيه جديد بدل التعديل",
+        "الأدوات",
+        "لون التمييز لأدوات الشاشة الرئيسية، مستقل عن سمة التطبيق.",
+        "مثل التطبيق",
     )
 
     private fun he() = arrayOf(
@@ -7035,6 +7119,9 @@ object I18n {
         "הוספת התראה",
         "שמירת שינויים",
         "+ התראה חדשה במקום עריכה",
+        "ווידג'טים",
+        "צבע ההדגשה של הווידג'טים במסך הבית, ללא תלות בערכת הנושא של האפליקציה.",
+        "כמו באפליקציה",
     )
 
     private fun hi() = arrayOf(
@@ -7274,6 +7361,9 @@ object I18n {
         "अलर्ट जोड़ें",
         "बदलाव सहेजें",
         "+ संपादन के बजाय नया अलर्ट",
+        "विजेट",
+        "होम स्क्रीन विजेट का एक्सेंट रंग, ऐप थीम से अलग।",
+        "ऐप जैसा",
     )
 
     private fun vi() = arrayOf(
@@ -7513,6 +7603,9 @@ object I18n {
         "Thêm cảnh báo",
         "Lưu thay đổi",
         "+ Cảnh báo mới thay vì sửa",
+        "Tiện ích",
+        "Màu nhấn của tiện ích trên màn hình chính, độc lập với giao diện ứng dụng.",
+        "Như ứng dụng",
     )
 
 }

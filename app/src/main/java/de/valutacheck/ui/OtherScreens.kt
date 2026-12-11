@@ -46,6 +46,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Tune
@@ -996,6 +997,10 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
             }
             }
 
+            // ---------- v2.52: Widgets – eigene Akzentfarbe (aufklappbare Karte) ----------
+            Spacer(Modifier.height(16.dp))
+            WidgetAccentCard()
+
             // ---------- Unterstützen (nur GitHub-Version, aufklappbar) ----------
             if (BuildConfig.DONATIONS) {
                 var supportOpen by rememberSaveable { mutableStateOf(false) }
@@ -1087,6 +1092,106 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
 }
 
 /** v2.32: kleine Vorschau einer Theme-Vorlage (Kopfbild, drei Zeilen, Tastenfeld mit Akzent) */
+/** v2.52: Akzentfarbe der Startbildschirm-Widgets, unabhängig vom App-Theme (Prefs „widgetAccent“, leer = wie App) */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun WidgetAccentCard() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val prefs = remember { context.getSharedPreferences("settings", android.content.Context.MODE_PRIVATE) }
+    var open by rememberSaveable { mutableStateOf(false) }
+    var hex by remember { mutableStateOf(prefs.getString("widgetAccent", "") ?: "") }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    fun store(v: String) {
+        hex = v
+        if (v.isEmpty() || AppColors.parseHex(v) != null) {
+            prefs.edit().putString("widgetAccent", v).apply()
+            scope.launch(kotlinx.coroutines.Dispatchers.Default) { de.valutacheck.widget.Widgets.render(context.applicationContext) }
+        }
+    }
+    val shown = AppColors.parseHex(hex) ?: AppColors.GreenLight
+    val choices: List<Color?> = listOf(null) + ThemeOptions.accents.map { it.second } + Color(0xFFF2F2F5)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(AppColors.CardBg)
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClickLabel = tr(S.WIDGETS)) { open = !open }
+                .padding(horizontal = 16.dp, vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(Icons.Filled.Widgets, null, tint = AppColors.CardTitle)
+            Spacer(Modifier.width(12.dp))
+            Text(tr(S.WIDGETS), color = AppColors.CardTitle, fontSize = 17.sp, modifier = Modifier.weight(1f))
+            Icon(
+                if (open) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
+                null, tint = AppColors.readableOn(AppColors.TextGray, AppColors.CardBg, AppColors.CardHint)
+            )
+        }
+        androidx.compose.animation.AnimatedVisibility(
+            visible = open,
+            enter = androidx.compose.animation.expandVertically(expandFrom = Alignment.Top) + androidx.compose.animation.fadeIn(),
+            exit = androidx.compose.animation.shrinkVertically(shrinkTowards = Alignment.Top) + androidx.compose.animation.fadeOut()
+        ) {
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
+                Text(tr(S.WIDGET_ACCENT_HINT), color = AppColors.CardHint, fontSize = 13.sp)
+                Spacer(Modifier.height(12.dp))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    choices.forEach { c ->
+                        val cHex = c?.toHex() ?: ""
+                        val sel = if (c == null) hex.isEmpty() else AppColors.parseHex(hex) == c
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(48.dp)) {
+                            Box(
+                                Modifier
+                                    .size(44.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(c ?: AppColors.GreenLight)
+                                    .border(2.dp, if (sel) Color.White else Color.Transparent, RoundedCornerShape(12.dp))
+                                    .selectable(selected = sel, role = Role.RadioButton) { store(cHex) }
+                                    .semantics { contentDescription = if (c == null) tr(S.AS_APP) else cHex },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (sel) Icon(Icons.Filled.Check, null, tint = if (c != null && c.luminance() > 0.6f) Color.Black else Color.White)
+                            }
+                            if (c == null) Text(tr(S.AS_APP), color = AppColors.CardHint, fontSize = 10.sp, maxLines = 1)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                HexColorRow(tr(S.ACCENT), hex, shown) { raw ->
+                    store(raw.uppercase().filter { it == '#' || it in '0'..'9' || it in 'A'..'F' }.take(7))
+                }
+                Spacer(Modifier.height(12.dp))
+                // Mini-Vorschau im Stil des Listen-Widgets
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(Color(0xFF1C1C1E))
+                        .padding(horizontal = 12.dp, vertical = 10.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("BTC", color = shown, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        Icon(Icons.Filled.Refresh, null, tint = shown, modifier = Modifier.size(18.dp))
+                    }
+                    listOf("BTC" to "1", "EUR" to "42.822,00", "USD" to "46.434,10").forEachIndexed { i, (k, v) ->
+                        Row(Modifier.padding(top = 4.dp)) {
+                            Text(k, color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                            Text(v, color = if (i == 0) shown else Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun TemplateTile(t: ThemeTemplate, selected: Boolean, onClick: () -> Unit) {
     val style = ThemeOptions.backgrounds.getOrElse(t.bg) { ThemeOptions.backgrounds[0] }
