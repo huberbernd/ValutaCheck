@@ -396,7 +396,14 @@ fun MainScreen(
                                 onPick = { onPick(i) },
                                 onChart = { onChart(code) },
                                 // Tastenfeld bleibt sichtbar, Zeile hängt sofort am Finger
-                                onLongPress = { grabY = Float.NaN; dragCode = code },
+                                // v2.39: Griffpunkt sofort beim langen Druck festhalten. Vorher erst bei der ersten
+                                // Bewegung – war das Tastenfeld da schon weg und die Liste nachgerutscht, lag die
+                                // Zeile danach dauerhaft unter dem Finger versetzt.
+                                onLongPress = {
+                                    val me = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == code }
+                                    grabY = if (me != null) fingerY - me.offset else Float.NaN
+                                    dragCode = code
+                                },
                                 lifted = dragging,
                                 overTrash = dragging && overTrash,
                             )
