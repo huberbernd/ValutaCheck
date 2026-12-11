@@ -319,6 +319,13 @@ fun AlertSheet(
                 tr(if (crypto) S.ALERT_INFO_CRYPTO else S.ALERT_INFO_FIAT),
                 color = AppColors.TextGray, fontSize = 12.5.sp, lineHeight = 17.sp
             )
+            // v2.54: Krypto-Alarme ohne „Nur einmal“ melden jedes neue Erreichen
+            if (crypto && !once) {
+                Text(
+                    tr(S.ALERT_REPEAT_CRYPTO),
+                    color = AppColors.TextGray, fontSize = 12.5.sp, lineHeight = 17.sp
+                )
+            }
             Spacer(Modifier.height(10.dp))
             Row(
                 Modifier
@@ -423,7 +430,37 @@ fun alertStatus(a: RateAlert): String = when {
     !a.enabled -> tr(S.ALERT_OFF)
     a.waiting -> tr(S.ALERT_WAITING)
     a.once -> tr(S.ALERT_ACTIVE_ONCE)
+    RateAlerts.isCryptoPair(a) -> tr(S.ALERT_ACTIVE_EACH)
     else -> tr(S.ALERT_ACTIVE_REPEAT)
+}
+
+/** Glocke mit Anzahl (gelb, wenn aktiv), im Chart und in der Karte „Kursalarme“ */
+@Composable
+fun BellBadge(active: Boolean, count: Int, idleTint: Color) {
+    Box {
+        Icon(
+            if (active) Icons.Filled.Notifications else Icons.Outlined.NotificationsNone,
+            tr(S.ALERT),
+            tint = if (active) AlertYellow else idleTint
+        )
+        // v2.49: Anzahl der aktiven Alarme des Paares
+        if (count > 0) {
+            Box(
+                Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = 7.dp, y = (-5).dp)
+                    .size(15.dp)
+                    .clip(androidx.compose.foundation.shape.CircleShape)
+                    .background(AlertYellow),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    if (count > 9) "9+" else count.toString(),
+                    color = Color.Black, fontSize = 9.sp, fontWeight = FontWeight.Bold, lineHeight = 9.sp
+                )
+            }
+        }
+    }
 }
 
 /** Glocke oben im Chart: gefüllt gelb, wenn für das Paar ein Alarm aktiv ist */
@@ -436,30 +473,7 @@ fun AlertBell(active: Boolean, count: Int = 0, onClick: () -> Unit) {
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Box {
-            Icon(
-                if (active) Icons.Filled.Notifications else Icons.Outlined.NotificationsNone,
-                tr(S.ALERT),
-                tint = if (active) AlertYellow else AppColors.OnBg
-            )
-            // v2.49: Anzahl der aktiven Alarme des Paares
-            if (count > 0) {
-                Box(
-                    Modifier
-                        .align(Alignment.TopEnd)
-                        .offset(x = 7.dp, y = (-5).dp)
-                        .size(15.dp)
-                        .clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(AlertYellow),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        if (count > 9) "9+" else count.toString(),
-                        color = Color.Black, fontSize = 9.sp, fontWeight = FontWeight.Bold, lineHeight = 9.sp
-                    )
-                }
-            }
-        }
+        BellBadge(active, count, AppColors.OnBg)
     }
 }
 
@@ -536,12 +550,12 @@ fun AlertsCard(myCodes: List<String>, rate: (String, String) -> Double?) {
                 .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(Icons.Filled.Notifications, null, tint = AppColors.CardTitle)
+            // v2.54: dieselbe Glocke wie im Chart (gelb mit Zähler der aktiven Alarme),
+            // ohne aktive Alarme leer in der Akzentfarbe der Kartentitel
+            val active = list.count { it.enabled }
+            BellBadge(active = active > 0, count = active, idleTint = AppColors.CardTitle)
             Spacer(Modifier.width(12.dp))
             Text(tr(S.ALERTS), color = AppColors.CardTitle, fontSize = 17.sp)
-            if (list.isNotEmpty()) {
-                Text(" (" + list.size + ")", color = AppColors.TextGray, fontSize = 14.sp)
-            }
             Spacer(Modifier.weight(1f))
             Icon(if (open) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown, null, tint = AppColors.TextGray)
         }
