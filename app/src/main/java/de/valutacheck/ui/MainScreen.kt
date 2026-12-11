@@ -420,7 +420,7 @@ private fun UpdatedLine(state: UiState, vm: ConverterViewModel, modifier: Modifi
         modifier
             .fillMaxHeight()
             .clip(RoundedCornerShape(12.dp))
-            .background(Color.Black.copy(alpha = 0.38f))
+            .background(Color.Black.copy(alpha = state.quickAlpha)) // v2.31: folgt der Button-Deckkraft
             .clickable(onClickLabel = tr(S.REFRESH)) { vm.refresh() }
             .padding(start = 7.dp, end = 11.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -500,7 +500,7 @@ private fun FeeBadge(state: UiState, vm: ConverterViewModel) {
             Modifier
                 .fillMaxHeight()
                 .clip(RoundedCornerShape(12.dp))
-                .background(if (on) AppColors.GreenLight else Color(0xB3333336))
+                .background(if (on) AppColors.GreenLight else Color.Black.copy(alpha = state.quickAlpha)) // v2.31
                 .clickable(onClickLabel = tr(S.FEE)) { open = true }
                 .padding(horizontal = 10.dp),
             contentAlignment = Alignment.Center
