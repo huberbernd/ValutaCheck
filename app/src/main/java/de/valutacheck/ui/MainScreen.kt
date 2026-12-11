@@ -189,21 +189,21 @@ fun MainScreen(
                         .clip(RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp))
                         .background(AppColors.RowDark)
                 ) {
-                  // v2.28: beim Laden dreht sich nur der Pfeil in der Blase; der Kreis erscheint nur beim Ziehen
+                  // v2.30: beim Laden dreht sich nur der Pfeil in der Blase. Der Kasten selbst gilt nie als
+                  // „lädt“, so bleibt der Kreis nicht stehen und läuft auch nach dem Laden nicht sichtbar zurück;
+                  // er erscheint nur, solange man zieht.
                   val pullState = androidx.compose.material3.pulltorefresh.rememberPullToRefreshState()
                   PullToRefreshBox(
-                    isRefreshing = state.loading,
+                    isRefreshing = false,
                     onRefresh = { vm.refresh() },
                     modifier = Modifier.fillMaxSize(),
                     state = pullState,
                     indicator = {
-                        if (!state.loading) {
-                            androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator(
-                                state = pullState,
-                                isRefreshing = false,
-                                modifier = Modifier.align(Alignment.TopCenter)
-                            )
-                        }
+                        androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator(
+                            state = pullState,
+                            isRefreshing = false,
+                            modifier = Modifier.align(Alignment.TopCenter)
+                        )
                     }
                   ) {
                   BoxWithConstraints(Modifier.fillMaxSize()) {
