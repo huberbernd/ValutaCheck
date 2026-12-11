@@ -98,6 +98,7 @@ import de.valutacheck.data.Currencies
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.stateDescription
@@ -143,7 +144,7 @@ fun MainScreen(
     }
     keypadAnim.targetState = state.keypadVisible && !keypadHold
     // Papierkorb nur, solange mehr als 2 Währungen da sind (mindestens 2 bleiben)
-    val trashShown = dragCode != null && state.selected.size > 2
+    val trashShown = dragCode != null && state.selected.size > 1
     var overTrash by remember { mutableStateOf(false) }
     var listOrigin by remember { mutableStateOf(Offset.Zero) }
     var trashRect by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
@@ -346,7 +347,7 @@ fun MainScreen(
                                                 grabY = fingerY - (me?.offset ?: 0)
                                             }
                                             val r = trashRect
-                                            val hot = r != null && vm.state.value.selected.size > 2 &&
+                                            val hot = r != null && vm.state.value.selected.size > 1 &&
                                                 r.inflate(24f).contains(listOrigin + ch.position)
                                             if (hot != overTrash) {
                                                 overTrash = hot
@@ -395,6 +396,10 @@ fun MainScreen(
                                 afterFee = state.afterFeeFor(i)?.let {
                                     tr(S.AFTER_FEE).replace("%s", Fmt.number(it, state.decimals, fixed = true))
                                 },
+                                // v2.42: Kurs ungeprüft (Plausibilitätsprüfung) -> orange Zeile statt „nach Gebühr“
+                                warn = state.snapshot?.unchecked?.get(code)?.let { d ->
+                                    "⚠ " + tr(S.RATE_UNCHECKED).replace("%s", rateDateShort(d) ?: d)
+                                },
                                 onClick = { vm.selectRow(i) },
                                 onPick = { onPick(i) },
                                 onChart = { onChart(code) },
@@ -412,8 +417,14 @@ fun MainScreen(
                                 position = i + 1,
                                 count = state.selected.size,
                                 // v2.41: TalkBack-Aktionen statt Ziehen (Sortieren, Entfernen, Kursverlauf)
-                                a11yActions = rowA11yActions(i, state.selected.size, vm, onChart = { onChart(code) }),
+                                a11yActions = rowA11yActions(i, state.selected.size, vm, onChart = if (active) null else ({ onChart(code) })),
                             )
+                            }
+                        }
+                        // v2.42: Nur noch eine Währung -> Feld zum Hinzufügen unter der Zeile
+                        if (state.selected.size == 1 && dragCode == null) {
+                            item(key = "add_hint") {
+                                AddCurrencyHint(onAdd)
                             }
                         }
                     }
@@ -748,7 +759,7 @@ private fun UndoBar(state: UiState, vm: ConverterViewModel, modifier: Modifier) 
  * v2.41: Sortieren und Entfernen ohne Ziehen – im TalkBack-Menü der Zeile (Wischen nach oben/unten bzw. Aktionen).
  * Sichtbar ändert sich nichts.
  */
-private fun rowA11yActions(i: Int, size: Int, vm: ConverterViewModel, onChart: () -> Unit): List<CustomAccessibilityAction> {
+private fun rowA11yActions(i: Int, size: Int, vm: ConverterViewModel, onChart: (() -> Unit)?): List<CustomAccessibilityAction> {
     val list = mutableListOf<CustomAccessibilityAction>()
     if (i > 0) {
         list += CustomAccessibilityAction(tr(S.MOVE_UP)) { vm.moveTo(i, i - 1); true }
@@ -759,11 +770,42 @@ private fun rowA11yActions(i: Int, size: Int, vm: ConverterViewModel, onChart: (
     if (i > 1) {
         list += CustomAccessibilityAction(tr(S.MOVE_TOP)) { vm.moveTo(i, 0); true }
     }
-    if (size > 2) {
+    if (size > 1) {
         list += CustomAccessibilityAction(tr(S.REMOVE)) { vm.removeCurrency(i, undo = false); true }
     }
-    list += CustomAccessibilityAction(tr(S.HISTORY)) { onChart(); true }
+    if (onChart != null) list += CustomAccessibilityAction(tr(S.HISTORY)) { onChart(); true }
     return list
+}
+
+/** v2.42: gestricheltes Feld „+ Währung hinzufügen“, wenn nur eine Währung in der Liste ist */
+@Composable
+private fun AddCurrencyHint(onAdd: () -> Unit) {
+    val accent = AppColors.GreenLight
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+            .height(56.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .drawBehind {
+                drawRoundRect(
+                    color = accent,
+                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(12.dp.toPx()),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(
+                        width = 1.5.dp.toPx(),
+                        pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 6.dp.toPx()))
+                    )
+                )
+            }
+            .clickable(onClick = onAdd),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.Add, null, tint = accent, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(tr(S.ADD_CURRENCY), color = accent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+        }
+    }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -778,6 +820,8 @@ private fun CurrencyRow(
     active: Boolean,
     /** Kleine zweite Zeile „≈ 106,93 nach Gebühr“; null = keine */
     afterFee: String? = null,
+    /** v2.42: Warnung „Kurs ungeprüft“ (orange, ersetzt die Gebühr-Zeile) */
+    warn: String? = null,
     onClick: () -> Unit,
     onPick: () -> Unit,
     onChart: () -> Unit,
@@ -813,7 +857,7 @@ private fun CurrencyRow(
                 .semantics {
                     // TalkBack: „EUR, 100,00“ + Auswahlstatus
                     contentDescription = Currencies.displayName(code, I18n.locale) + ", " + valueText +
-                        (afterFee?.let { ", $it" } ?: "")
+                        (warn?.let { ", $it" } ?: afterFee?.let { ", $it" } ?: "")
                     selected = active
                     if (count > 0) {
                         stateDescription = tr(S.POSITION).replace("%1", position.toString()).replace("%2", count.toString())
@@ -857,7 +901,13 @@ private fun CurrencyRow(
                     textAlign = TextAlign.End,
                     maxLines = 1
                 )
-                if (afterFee != null) {
+                if (warn != null) {
+                    Text(
+                        warn, color = Color(0xFFF2A33A), fontSize = 11.sp * scale.coerceAtMost(1f),
+                        textAlign = TextAlign.End, maxLines = 1,
+                        lineHeight = 12.sp
+                    )
+                } else if (afterFee != null) {
                     Text(
                         afterFee, color = AppColors.TextGray, fontSize = 11.sp * scale.coerceAtMost(1f),
                         textAlign = TextAlign.End, maxLines = 1,

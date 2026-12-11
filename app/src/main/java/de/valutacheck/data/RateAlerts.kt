@@ -49,6 +49,8 @@ data class RateAlert(
     val snoozeUntil: Long = 0L,
     /** Kursproben der letzten gut 24 Std. (Zeit, Kurs) für die ± %-Bedingung */
     val samples: List<Pair<Long, Double>> = emptyList(),
+    /** v2.42: Bedingung erfüllt, aber Benachrichtigungen sind aus – Alarm bleibt aktiv und meldet, sobald es geht */
+    val waiting: Boolean = false,
 ) {
     companion object {
         const val ABOVE = 0
@@ -95,6 +97,7 @@ object RateAlerts {
                 firedAt = o.optLong("fired", 0L),
                 snoozeUntil = o.optLong("snooze", 0L),
                 samples = (0 until s.length()).map { j -> s.getJSONArray(j).let { it.getLong(0) to it.getDouble(1) } },
+                waiting = o.optBoolean("wait", false),
             )
         }
     } catch (_: Exception) {
@@ -111,7 +114,7 @@ object RateAlerts {
                 JSONObject()
                     .put("id", a.id).put("b", a.base).put("t", a.target).put("type", a.type).put("v", a.value)
                     .put("once", a.once).put("on", a.enabled).put("cr", a.createdRate)
-                    .put("fired", a.firedAt).put("snooze", a.snoozeUntil).put("s", s)
+                    .put("fired", a.firedAt).put("snooze", a.snoozeUntil).put("s", s).put("wait", a.waiting)
             )
         }
         prefs(ctx).edit().putString(KEY, arr.toString()).apply()
@@ -122,6 +125,7 @@ object RateAlerts {
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /** Neu anlegen oder (gleiche id) ersetzen. false = Höchstzahl erreicht */
+    @Synchronized
     fun put(ctx: Context, alert: RateAlert): Boolean {
         val list = load(ctx)
         val i = list.indexOfFirst { it.id == alert.id }
@@ -130,26 +134,35 @@ object RateAlerts {
         return true
     }
 
+    @Synchronized
     fun remove(ctx: Context, id: Long) = store(ctx, load(ctx).filter { it.id != id })
 
+    @Synchronized
     fun setEnabled(ctx: Context, id: Long, on: Boolean) =
-        store(ctx, load(ctx).map { if (it.id == id) it.copy(enabled = on, snoozeUntil = 0L, firedAt = if (on) 0L else it.firedAt) else it })
+        store(ctx, load(ctx).map {
+            if (it.id == id) it.copy(enabled = on, snoozeUntil = 0L, firedAt = if (on) 0L else it.firedAt, waiting = false) else it
+        })
 
     // ---------- Prüfen ----------
 
     /**
      * Nach jedem Laden der Kurse (App, Widget oder Hintergrund-Prüfung) aufgerufen.
-     * [rates] = Einheiten je 1 EUR, wie im [RateSnapshot].
+     * [rates] = Einheiten je 1 EUR, wie im [RateSnapshot]. [unchecked] = Währungen mit ungeprüftem Kurs (v2.42):
+     * Paare damit lösen nicht aus.
      */
-    fun check(ctx: Context, rates: Map<String, Double>) {
+    @Synchronized
+    fun check(ctx: Context, rates: Map<String, Double>, unchecked: Set<String> = emptySet()) {
         val app = ctx.applicationContext
         val list = load(app)
         if (list.none { it.enabled }) return
+        // v2.42: Nur als ausgelöst zählen, wenn die Meldung auch gezeigt werden kann
+        val deliverable = canDeliver(app)
         val now = System.currentTimeMillis()
         val today = LocalDate.now().toEpochDay()
         val fired = mutableListOf<Pair<RateAlert, Double>>()
         val updated = list.map { a ->
             if (!a.enabled) return@map a
+            if (a.base in unchecked || a.target in unchecked) return@map a
             val b = rates[a.base] ?: return@map a
             val t = rates[a.target] ?: return@map a
             if (b <= 0 || t <= 0) return@map a
@@ -167,12 +180,12 @@ object RateAlerts {
             val firedToday = a.firedAt > 0 &&
                 java.time.Instant.ofEpochMilli(a.firedAt).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toEpochDay() == today
             val canFire = met && now >= a.snoozeUntil && !(firedToday && !a.once)
-            if (canFire) {
+            if (canFire && deliverable) {
                 fired += a to rate
-                a.copy(samples = samples, firedAt = now, enabled = !a.once, snoozeUntil = 0L)
-            } else a.copy(samples = samples)
+                a.copy(samples = samples, firedAt = now, enabled = !a.once, snoozeUntil = 0L, waiting = false)
+            } else a.copy(samples = samples, waiting = canFire)
         }
-        store(app, updated)
+        if (updated != list) store(app, updated)
         if (fired.isNotEmpty()) {
             loadLanguage(app)
             fired.forEach { (a, rate) -> notify(app, a, rate, pctChange(a, rate, now)) }
@@ -215,6 +228,18 @@ object RateAlerts {
         Build.VERSION.SDK_INT < 33 ||
             ctx.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
+    /**
+     * v2.42: Kann eine Alarm-Meldung wirklich erscheinen? Erlaubnis (ab Android 13), Benachrichtigungen der App
+     * und der Kanal „Kursalarme“ dürfen nicht ausgeschaltet sein.
+     */
+    fun canDeliver(ctx: Context): Boolean {
+        if (!canNotify(ctx)) return false
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return false
+        if (!nm.areNotificationsEnabled()) return false
+        val ch = nm.getNotificationChannel(CHANNEL)
+        return ch == null || ch.importance != NotificationManager.IMPORTANCE_NONE
+    }
+
     private fun notify(ctx: Context, a: RateAlert, rate: Double, pct: Double?) {
         if (!canNotify(ctx)) return
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
@@ -251,6 +276,7 @@ object RateAlerts {
     }
 
     /** „Erneut in 1 Tag“: Alarm bleibt bzw. wird wieder aktiv, meldet sich aber frühestens morgen */
+    @Synchronized
     fun snooze(ctx: Context, id: Long) {
         store(ctx, load(ctx).map {
             if (it.id == id) it.copy(enabled = true, snoozeUntil = System.currentTimeMillis() + DAY) else it

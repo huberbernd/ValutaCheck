@@ -28,6 +28,8 @@ data class RateSnapshot(
     val fetchedAt: Long,
     val dataDate: String,
     val sourceLabel: String,
+    /** v2.42: Währungen mit ungeprüftem Kurs (Code -> Stand des behaltenen Kurses, z. B. „2026-12-10“) */
+    val unchecked: Map<String, String> = emptyMap(),
 )
 
 /**
@@ -53,7 +55,10 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
                 val k = keys.next()
                 map[k] = r.getDouble(k)
             }
-            RateSnapshot(map, o.getLong("fetchedAt"), o.optString("dataDate"), o.optString("sourceLabel"))
+            val u = o.optJSONObject("unchecked")
+            val unchecked = HashMap<String, String>()
+            if (u != null) { val uk = u.keys(); while (uk.hasNext()) { val k = uk.next(); unchecked[k] = u.optString(k) } }
+            RateSnapshot(map, o.getLong("fetchedAt"), o.optString("dataDate"), o.optString("sourceLabel"), unchecked)
         } catch (e: Exception) {
             null
         }
@@ -67,6 +72,7 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
             .put("fetchedAt", s.fetchedAt)
             .put("dataDate", s.dataDate)
             .put("sourceLabel", s.sourceLabel)
+            .put("unchecked", JSONObject().apply { for ((k, v) in s.unchecked) put(k, v) })
         prefs.edit().putString("snapshot", o.toString()).apply()
     }
 
@@ -79,6 +85,8 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
     suspend fun fetch(sourceId: String): RateSnapshot = withContext(Dispatchers.IO) {
         val market = runCatching { fetchMarket() }.getOrNull()
         val bank = RateSources.bank(sourceId)
+        // v2.42: Welche Kurse kamen von der Notenbank (zweite Meinung dafür = Marktkurs)
+        var officialCodes: Set<String> = emptySet()
         val snap = if (bank == null) {
             market ?: throw IOException("Kursserver nicht erreichbar")
         } else {
@@ -88,6 +96,7 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
             val label = bank.short + " (" + bank.url.removePrefix("https://").removePrefix("www.") + ")" +
                 (if (live == null && br != null) " (Cache)" else "")
             val official = br?.let { toPerEur(it, market) }
+            officialCodes = official?.keys ?: emptySet()
             when {
                 official != null && market != null -> RateSnapshot(
                     market.rates + official, System.currentTimeMillis(), br?.date ?: "",
@@ -103,10 +112,69 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
         val result = if (crypto != null) {
             snap.copy(rates = snap.rates + crypto.first, sourceLabel = snap.sourceLabel + " · " + crypto.second)
         } else snap
-        save(result)
-        // v2.38: Kursalarme mit den neuen Kursen prüfen (App, Widget und Hintergrund-Prüfung)
-        runCatching { RateAlerts.check(appContext, result.rates) }
-        result
+        // v2.42: auffällige Kurse mit einer zweiten Quelle prüfen, sonst alten Kurs behalten
+        val checked = runCatching { plausible(result, market, officialCodes, crypto?.second) }.getOrDefault(result)
+        save(checked)
+        // v2.38: Kursalarme mit den neuen Kursen prüfen (App, Widget und Hintergrund-Prüfung);
+        // v2.42: ungeprüfte Kurse lösen keinen Alarm aus
+        runCatching { RateAlerts.check(appContext, checked.rates, checked.unchecked.keys) }
+        checked
+    }
+
+    /** v2.42: Plausibilitätsprüfung, siehe [RateCheck] */
+    private fun plausible(
+        result: RateSnapshot,
+        market: RateSnapshot?,
+        officialCodes: Set<String>,
+        cryptoLabel: String?,
+    ): RateSnapshot {
+        val old = loadCached()
+        val suspicious = RateCheck.suspicious(result.rates, old?.rates) { Currencies.isCrypto(it) }
+        val pending = loadPending()
+        if (suspicious.isEmpty()) {
+            if (pending.isNotEmpty()) savePending(emptyMap())
+            return result.copy(unchecked = emptyMap())
+        }
+        val second = HashMap<String, Double>()
+        val fiat = suspicious.filter { !Currencies.isCrypto(it) }
+        val crypto = suspicious.filter { Currencies.isCrypto(it) }
+        if (fiat.isNotEmpty()) {
+            // Notenbank-Kurse -> Marktkurs als zweite Quelle; Marktkurse -> EZB (Frankfurter)
+            if (market != null) for (c in fiat) if (c in officialCodes) market.rates[c]?.let { second[c] = it }
+            if (fiat.any { it !in second }) {
+                runCatching { frankfurterAll(LocalDate.now()) }.getOrNull()?.let { ecb ->
+                    for (c in fiat) if (c !in second) ecb[c]?.let { second[c] = it }
+                }
+            }
+        }
+        if (crypto.isNotEmpty()) {
+            val other = if (cryptoLabel == "Binance") runCatching { fetchCrypto() }.getOrNull()
+            else result.rates["USD"]?.let { usd -> runCatching { fetchCryptoBinance(usd) }.getOrNull() }
+            if (other != null) for (c in crypto) other[c]?.let { second[c] = it }
+        }
+        val r = RateCheck.resolve(
+            result.rates, old?.rates, old?.dataDate ?: "", suspicious, second, pending, System.currentTimeMillis()
+        )
+        savePending(r.pending)
+        return result.copy(rates = r.rates, unchecked = r.pending.mapValues { it.value.date })
+    }
+
+    private fun loadPending(): Map<String, RateCheck.Pending> = try {
+        val o = JSONObject(prefs.getString("unchecked", null) ?: "{}")
+        val m = HashMap<String, RateCheck.Pending>()
+        val keys = o.keys()
+        while (keys.hasNext()) {
+            val k = keys.next()
+            val e = o.getJSONObject(k)
+            m[k] = RateCheck.Pending(e.getLong("since"), e.optString("date"))
+        }
+        m
+    } catch (e: Exception) { emptyMap() }
+
+    private fun savePending(p: Map<String, RateCheck.Pending>) {
+        val o = JSONObject()
+        for ((k, v) in p) o.put(k, JSONObject().put("since", v.since).put("date", v.date))
+        prefs.edit().putString("unchecked", o.toString()).apply()
     }
 
     /**
