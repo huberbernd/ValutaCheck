@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -163,10 +164,18 @@ fun AlertSheet(
         }
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = AppColors.RowActive) {
+    // v2.50: ganz offen und scrollbar. Vorher wurde der Inhalt beim Öffnen der Tastatur zusammengedrückt:
+    // das Eingabefeld war nur wenige Pixel hoch (Zahl unsichtbar) und der Schalter lag über den −/+-Knöpfen.
+    // Im scrollbaren Inhalt rückt das Feld beim Fokussieren automatisch über die Tastatur.
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = AppColors.RowActive,
+        sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    ) {
         Column(
             Modifier
                 .fillMaxWidth()
+                .verticalScroll(androidx.compose.foundation.rememberScrollState())
                 .padding(start = 20.dp, end = 20.dp, bottom = 28.dp)
         ) {
             Text(
@@ -410,7 +419,13 @@ fun alertStatus(a: RateAlert): String = when {
 /** Glocke oben im Chart: gefüllt gelb, wenn für das Paar ein Alarm aktiv ist */
 @Composable
 fun AlertBell(active: Boolean, count: Int = 0, onClick: () -> Unit) {
-    IconButton(onClick = onClick) {
+    // v2.50: eigene 48-dp-Tippfläche statt IconButton (der schneidet rund ab, die Anzahl oben rechts war abgeschnitten)
+    Box(
+        Modifier
+            .size(48.dp)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
         Box {
             Icon(
                 if (active) Icons.Filled.Notifications else Icons.Outlined.NotificationsNone,
