@@ -51,6 +51,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.boundsInRoot
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -123,9 +126,24 @@ fun MainScreen(
     val keypadAnim = androidx.compose.runtime.remember {
         androidx.compose.animation.core.MutableTransitionState(state.keypadVisible)
     }
-    keypadAnim.targetState = state.keypadVisible
     // v2.18: Langer Druck auf eine Zeile hebt sie sofort an, ziehen verschiebt sie (kein Sortier-Modus mehr)
     var dragCode by remember { mutableStateOf<String?>(null) }
+    // v2.37: Beim Ziehen verschwindet das Tastenfeld, unten erscheint der Papierkorb. Nach dem
+    // Loslassen kommt das Tastenfeld mit kurzer Verzögerung zurück.
+    var keypadHold by remember { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(dragCode) {
+        if (dragCode != null) keypadHold = true
+        else if (keypadHold) {
+            kotlinx.coroutines.delay(250)
+            keypadHold = false
+        }
+    }
+    keypadAnim.targetState = state.keypadVisible && !keypadHold
+    // Papierkorb nur, solange mehr als 2 Währungen da sind (mindestens 2 bleiben)
+    val trashShown = dragCode != null && state.selected.size > 2
+    var overTrash by remember { mutableStateOf(false) }
+    var listOrigin by remember { mutableStateOf(Offset.Zero) }
+    var trashRect by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
     // v2.19: Fingerposition (Listen-Koordinaten) und Griffpunkt innerhalb der Zeile. Die Zeile wird
     // aus der echten Listenposition an den Finger gesetzt -> sie bleibt auch beim Auto-Rollen am Finger.
     var fingerY by remember { mutableStateOf(0f) }
@@ -263,9 +281,12 @@ fun MainScreen(
                         val maxStep = hPx * 0.12f
                         while (dragCodeState.value != null) {
                             androidx.compose.runtime.withFrameNanos { }
-                            val vh = listState.layoutInfo.viewportSize.height.toFloat()
-                            if (vh <= 0f || grabY.isNaN()) continue
+                            val vhAll = listState.layoutInfo.viewportSize.height.toFloat()
+                            if (vhAll <= 0f || grabY.isNaN()) continue
+                            // v2.37: unterhalb der Liste liegt der Papierkorb -> dort nicht rollen
+                            val vh = vhAll - listState.layoutInfo.afterContentPadding
                             val f = when {
+                                overTrash || fingerY > vh -> 0f
                                 fingerY > vh - edge -> ((fingerY - (vh - edge)) / edge).coerceAtMost(1f)
                                 fingerY < edge -> -((edge - fingerY) / edge).coerceAtMost(1f)
                                 else -> 0f
@@ -276,9 +297,22 @@ fun MainScreen(
                             }
                         }
                     }
+                    // v2.37: Papierkorb unter der Liste (liegt hinter den Zeilen, die gezogene Zeile bleibt sichtbar)
+                    AnimatedVisibility(
+                        visible = trashShown,
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp),
+                        enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.6f),
+                        exit = androidx.compose.animation.fadeOut(),
+                    ) {
+                        TrashTarget(
+                            hot = overTrash,
+                            modifier = Modifier.onGloballyPositioned { trashRect = it.boundsInRoot() }
+                        )
+                    }
                     LazyColumn(
                         Modifier
                             .fillMaxSize()
+                            .onGloballyPositioned { listOrigin = it.positionInRoot() }
                             // Ziehen nach langem Druck: Bewegungen schon im ersten Durchlauf abgreifen,
                             // damit weder die Liste scrollt noch Wischen/Seitenwechsel startet
                             .pointerInput(Unit) {
@@ -290,7 +324,15 @@ fun MainScreen(
                                         val ch = ev.changes.firstOrNull() ?: break
                                         val code = dragCodeState.value
                                         if (!ch.pressed) {
-                                            if (code != null) { dragCode = null; grabY = Float.NaN; ch.consume() }
+                                            if (code != null) {
+                                                // v2.37: über dem Papierkorb losgelassen -> entfernen (ohne Rückgängig)
+                                                val idx = vm.state.value.selected.indexOf(code)
+                                                if (overTrash && idx >= 0) {
+                                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                    vm.removeCurrency(idx, undo = false)
+                                                }
+                                                dragCode = null; grabY = Float.NaN; overTrash = false; ch.consume()
+                                            }
                                             break
                                         }
                                         fingerY = ch.position.y
@@ -300,14 +342,24 @@ fun MainScreen(
                                                 val me = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == code }
                                                 grabY = fingerY - (me?.offset ?: 0)
                                             }
-                                            checkSwap()
+                                            val r = trashRect
+                                            val hot = r != null && vm.state.value.selected.size > 2 &&
+                                                r.inflate(24f).contains(listOrigin + ch.position)
+                                            if (hot != overTrash) {
+                                                overTrash = hot
+                                                if (hot) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            }
+                                            if (!hot) checkSwap()
                                         }
                                     }
                                     if (dragCodeState.value != null) { dragCode = null; grabY = Float.NaN }
+                                    overTrash = false
                                 }
                             },
                         state = listState,
-                        userScrollEnabled = dragCode == null
+                        userScrollEnabled = dragCode == null,
+                        // Platz für den Papierkorb, mit Abstand zur letzten Währung
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = if (trashShown) 150.dp else 0.dp)
                     ) {
                         itemsIndexed(state.selected, key = { _, code -> code }) { i, code ->
                             val dragging = dragCode == code
@@ -346,8 +398,7 @@ fun MainScreen(
                                 // Tastenfeld bleibt sichtbar, Zeile hängt sofort am Finger
                                 onLongPress = { grabY = Float.NaN; dragCode = code },
                                 lifted = dragging,
-                                canRemove = state.selected.size > 2,
-                                onRemove = { vm.removeCurrency(i) },
+                                overTrash = dragging && overTrash,
                             )
                             }
                         }
@@ -370,6 +421,28 @@ fun MainScreen(
         // Zuklappen sofort dazu und schob das Tastenfeld kurz nach oben, bevor es schloss.
         Spacer(Modifier.navigationBarsPadding())
     }
+    }
+}
+
+/** v2.37: Papierkorb unter der Liste; [hot] = Zeile liegt darüber (rot, etwas größer) */
+@Composable
+private fun TrashTarget(hot: Boolean, modifier: Modifier = Modifier) {
+    val red = Color(0xFFFF6B6B)
+    val size = androidx.compose.animation.core.animateDpAsState(if (hot) 84.dp else 72.dp, label = "trash").value
+    Box(
+        modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(if (hot) red.copy(alpha = 0.18f) else Color(0xFF141414))
+            .border(2.dp, if (hot) red else Color(0xFF2E2E2E), CircleShape)
+            .semantics { contentDescription = tr(S.REMOVE) },
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            Icons.Filled.Delete, null,
+            tint = if (hot) red else Color(0xFF9A9A9E),
+            modifier = Modifier.size(if (hot) 40.dp else 34.dp)
+        )
     }
 }
 
@@ -675,69 +748,23 @@ private fun CurrencyRow(
     onLongPress: () -> Unit,
     /** Zeile wird gerade gezogen (hervorgehoben) */
     lifted: Boolean = false,
-    canRemove: Boolean,
-    onRemove: () -> Unit,
+    /** v2.37: gezogene Zeile liegt über dem Papierkorb (rot umrandet) */
+    overTrash: Boolean = false,
 ) {
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
-    // v2.25: Nach rechts wischen = entfernen. Nach links geht an den Bildschirm-Wechsel (Chart);
-    // die Einstellungen öffnen sich mit Wischen nach rechts außerhalb der Zeilen.
-    val swipe = remember(code) { androidx.compose.animation.core.Animatable(0f) }
-    var widthPx by remember { mutableStateOf(1f) }
-    val canRemoveState = androidx.compose.runtime.rememberUpdatedState(canRemove)
-    val onRemoveState = androidx.compose.runtime.rememberUpdatedState(onRemove)
+    // v2.37: Kein Wischen mehr auf der Zeile. Wischen nach rechts/links geht an den Bildschirm-Wechsel
+    // (Einstellungen/Chart); entfernt wird über langes Drücken und Ziehen auf den Papierkorb.
     Box(
         Modifier
             .fillMaxWidth()
             .height(rowHeight)
-            .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
-            .background(Color(0xFF5A1D1D))
-            .pointerInput(code) {
-                awaitEachGesture {
-                    val down = awaitFirstDown(requireUnconsumed = false)
-                    var start: androidx.compose.ui.input.pointer.PointerInputChange? = null
-                    start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
-                        // nur Wischen nach rechts übernehmen, nach links geht an den Bildschirm-Wechsel
-                        if (over > 0f || swipe.value > 0f) {
-                            change.consume()
-                            scope.launch { swipe.snapTo((swipe.value + over).coerceAtLeast(0f)) }
-                        }
-                    }
-                    if (start != null) {
-                        val ok = horizontalDrag(start.id) { change ->
-                            val nx = (swipe.value + change.positionChange().x).coerceIn(0f, widthPx)
-                            change.consume()
-                            scope.launch { swipe.snapTo(if (canRemoveState.value) nx else nx.coerceAtMost(widthPx * 0.15f)) }
-                        }
-                        val remove = ok && canRemoveState.value && swipe.value > widthPx * 0.35f
-                        scope.launch {
-                            if (remove) {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                swipe.animateTo(widthPx, androidx.compose.animation.core.tween(150))
-                                onRemoveState.value()
-                            } else {
-                                if (!canRemoveState.value && swipe.value > widthPx * 0.1f) onRemoveState.value() // Hinweis „mindestens zwei“
-                                swipe.animateTo(0f)
-                            }
-                        }
-                    }
-                }
-            }
     ) {
-        // rote Fläche „Entfernen 🗑“ hinter der Zeile
-        Row(
-            Modifier.align(Alignment.CenterStart).padding(start = 18.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(Icons.Filled.Delete, null, tint = Color(0xFFFFB3B3), modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(tr(S.REMOVE), color = Color(0xFFFFB3B3), fontSize = 14.sp, fontWeight = FontWeight.Bold)
-        }
-        Box(Modifier.fillMaxSize().graphicsLayer { translationX = swipe.value }) {
+        Box(Modifier.fillMaxSize()) {
         Row(
             Modifier
                 .fillMaxSize()
                 .background(if (lifted) AppColors.GreenDark else if (active) AppColors.RowActive else AppColors.RowDark)
+                .then(if (overTrash) Modifier.border(2.dp, Color(0xFFFF6B6B)) else Modifier)
                 .combinedClickable(onClick = onClick, onLongClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onLongPress()
