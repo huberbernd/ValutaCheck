@@ -105,7 +105,8 @@ data class UiState(
 val DEFAULT_QUICK = listOf("100", "50", "25", "1")
 
 /** Währungen bei Neuinstallation, genau in dieser Reihenfolge */
-val DEFAULT_SELECTED = listOf("BTC", "EUR", "USD", "GBP", "RUB", "CNY", "CHF")
+/** v2.33: Startliste bei Neuinstallation passend zur Region des Handys (BTC oben, Landeswährung aktiv) */
+val DEFAULT_SELECTED: List<String> get() = de.valutacheck.data.StartCurrencies.forDevice()
 
 class ConverterViewModel(app: Application) : AndroidViewModel(app) {
 
