@@ -636,6 +636,17 @@ private fun FeeBadge(state: UiState, vm: ConverterViewModel) {
             }
         }
         if (open) {
+            // v2.44: Hintergrund abdunkeln wie beim Ändern eines Schnellwahl-Knopfs (Dialog)
+            androidx.compose.ui.window.Popup(
+                popupPositionProvider = FullScreenProvider,
+                properties = androidx.compose.ui.window.PopupProperties(focusable = false, clippingEnabled = false)
+            ) {
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = 0.6f))
+                )
+            }
             // Menü waagerecht mittig zum Bildschirm, direkt unter der Blase
             androidx.compose.ui.window.Popup(
                 popupPositionProvider = CenteredBelowProvider,
@@ -649,7 +660,7 @@ private fun FeeBadge(state: UiState, vm: ConverterViewModel) {
                         .background(MaterialTheme.colorScheme.surfaceContainer)
                         .padding(vertical = 8.dp)
                 ) {
-                    FeeMenu(state, vm)
+                    FeeMenu(state, vm, onDone = { open = false })
                 }
             }
         }
@@ -657,7 +668,7 @@ private fun FeeBadge(state: UiState, vm: ConverterViewModel) {
 }
 
 @Composable
-private fun FeeMenu(state: UiState, vm: ConverterViewModel) {
+private fun FeeMenu(state: UiState, vm: ConverterViewModel, onDone: () -> Unit) {
     val fee = state.effectiveFee
     Column(
         Modifier.width(320.dp).padding(horizontal = 12.dp, vertical = 6.dp),
@@ -700,7 +711,31 @@ private fun FeeMenu(state: UiState, vm: ConverterViewModel) {
             tr(S.FEE_STEP_HINT), color = AppColors.TextGray, fontSize = 11.5.sp,
             textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()
         )
+        // v2.44: „Fertig“ im Stil der Währungsauswahl
+        Spacer(Modifier.height(12.dp))
+        androidx.compose.material3.Button(
+            onClick = onDone,
+            modifier = Modifier.fillMaxWidth().height(48.dp),
+            shape = RoundedCornerShape(14.dp),
+            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                containerColor = AppColors.GreenLight,
+                contentColor = AppColors.OnAccent,
+            )
+        ) {
+            Text(tr(S.DONE), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(4.dp))
     }
+}
+
+/** v2.44: Popup über den ganzen Bildschirm (für die Abdunklung hinter dem Gebühr-Menü) */
+private object FullScreenProvider : androidx.compose.ui.window.PopupPositionProvider {
+    override fun calculatePosition(
+        anchorBounds: androidx.compose.ui.unit.IntRect,
+        windowSize: androidx.compose.ui.unit.IntSize,
+        layoutDirection: androidx.compose.ui.unit.LayoutDirection,
+        popupContentSize: androidx.compose.ui.unit.IntSize,
+    ): androidx.compose.ui.unit.IntOffset = androidx.compose.ui.unit.IntOffset.Zero
 }
 
 @Composable
