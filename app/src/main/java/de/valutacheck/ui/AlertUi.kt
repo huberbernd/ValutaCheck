@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -116,15 +117,23 @@ fun AlertSheet(
     currentRate: Double?,
     existing: RateAlert?,
     onDismiss: () -> Unit,
+    /** v2.49: oben die vorhandenen Alarme des Paares zeigen (Glocke im Chart); unten immer ein neuer Alarm */
+    pairList: Boolean = false,
 ) {
     val context = LocalContext.current
-    var type by rememberSaveable { mutableStateOf(existing?.type ?: RateAlert.ABOVE) }
+    // v2.49: welcher Alarm gerade bearbeitet wird (null = neuer Alarm). Felder werden beim Wechsel neu gefüllt.
+    var editingId by rememberSaveable { mutableStateOf(existing?.id) }
+    val allAlerts by RateAlerts.flow(context).collectAsState()
+    val pairAlerts = if (pairList) allAlerts.orEmpty().filter { it.base == base && it.target == target } else emptyList()
+    val existing = if (pairList) pairAlerts.firstOrNull { it.id == editingId } else existing
+    val formKey = existing?.id ?: -1L
+    var type by rememberSaveable(formKey) { mutableStateOf(existing?.type ?: RateAlert.ABOVE) }
     val dec = RateAlerts.decimalsFor(currentRate ?: existing?.value ?: 1.0)
     fun fmtFor(t: Int, v: Double) = if (t == RateAlert.PCT) plain(v, 1) else plain(v, dec)
-    var text by rememberSaveable {
+    var text by rememberSaveable(formKey) {
         mutableStateOf(fmtFor(type, existing?.value ?: defaultValue(type, currentRate)))
     }
-    var once by rememberSaveable { mutableStateOf(existing?.once ?: true) }
+    var once by rememberSaveable(formKey) { mutableStateOf(existing?.once ?: true) }
     // v2.42: mehrdeutige Eingaben („1.085“) passend zum aktuellen Kurs lesen
     val parsed = parseNumInfo(text, if (type == RateAlert.PCT) null else currentRate)
     val value = parsed?.first
@@ -160,14 +169,62 @@ fun AlertSheet(
                 .fillMaxWidth()
                 .padding(start = 20.dp, end = 20.dp, bottom = 28.dp)
         ) {
-            Text(tr(S.ALERT) + " " + base + " → " + target, color = AppColors.OnRow, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(
+                tr(if (pairList) S.ALERTS else S.ALERT) + " " + base + " → " + target,
+                color = AppColors.OnRow, fontSize = 18.sp, fontWeight = FontWeight.Bold
+            )
             if (currentRate != null) {
                 Text(
                     "1 $base = " + Fmt.number(currentRate, dec, fixed = true) + " $target",
                     color = AppColors.TextGray, fontSize = 13.sp
                 )
             }
-            Spacer(Modifier.height(14.dp))
+            // v2.49: vorhandene Alarme des Paares; antippen = unten bearbeiten
+            if (pairAlerts.isNotEmpty()) {
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    tr(S.ALERT_EXISTING) + " (" + pairAlerts.size + ")",
+                    color = AppColors.TextGray, fontSize = 13.sp
+                )
+                pairAlerts.forEach { a ->
+                    val sel = a.id == existing?.id
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (sel) AppColors.GreenDark else Color.Transparent)
+                            .clickable { editingId = if (sel) null else a.id }
+                            .padding(start = 8.dp, top = 4.dp, bottom = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                RateAlerts.condition(a),
+                                color = if (a.enabled) AppColors.OnRow else AppColors.TextGray,
+                                fontSize = 14.sp, fontWeight = FontWeight.SemiBold
+                            )
+                            Text(alertStatus(a), color = AppColors.TextGray, fontSize = 12.sp)
+                        }
+                        Switch(checked = a.enabled, onCheckedChange = { RateAlerts.setEnabled(context, a.id, it) })
+                        IconButton(onClick = {
+                            if (a.id == editingId) editingId = null
+                            RateAlerts.remove(context, a.id)
+                        }) {
+                            Icon(Icons.Filled.Delete, tr(S.ALERT_DELETE), tint = AppColors.TextGray)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                androidx.compose.material3.HorizontalDivider(color = AppColors.RowDark)
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    tr(if (existing != null) S.ALERT_EDIT else S.ALERT_NEW),
+                    color = AppColors.GreenLight, fontSize = 14.sp, fontWeight = FontWeight.Bold
+                )
+                Spacer(Modifier.height(8.dp))
+            } else {
+                Spacer(Modifier.height(14.dp))
+            }
             // Art des Alarms
             Row(
                 Modifier
@@ -303,14 +360,22 @@ fun AlertSheet(
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = AppColors.GreenLight, contentColor = AppColors.OnAccent)
             ) {
-                Text(tr(S.ALERT_SAVE), fontWeight = FontWeight.Bold)
+                Text(tr(if (existing != null) S.ALERT_SAVE_CHANGE else S.ALERT_ADD_NEW), fontWeight = FontWeight.Bold)
             }
             if (existing != null) {
                 TextButton(
-                    onClick = { RateAlerts.remove(context, existing.id); onDismiss() },
+                    onClick = {
+                        RateAlerts.remove(context, existing.id)
+                        if (pairList) editingId = null else onDismiss()
+                    },
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(tr(S.ALERT_DELETE), color = AppColors.Down)
+                }
+                if (pairList) {
+                    TextButton(onClick = { editingId = null }, modifier = Modifier.fillMaxWidth()) {
+                        Text(tr(S.ALERT_NEW_INSTEAD), color = AppColors.GreenLight)
+                    }
                 }
             }
         }
@@ -331,15 +396,45 @@ private fun StepBox(icon: androidx.compose.ui.graphics.vector.ImageVector, label
     }
 }
 
+/** Zustand eines Alarms als kurzer Text (aktiv, aus, ausgelöst …) */
+fun alertStatus(a: RateAlert): String = when {
+    !a.enabled && a.firedAt > 0 -> tr(S.ALERT_FIRED).replace(
+        "%s", Instant.ofEpochMilli(a.firedAt).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("dd.MM., HH:mm"))
+    )
+    !a.enabled -> tr(S.ALERT_OFF)
+    a.waiting -> tr(S.ALERT_WAITING)
+    a.once -> tr(S.ALERT_ACTIVE_ONCE)
+    else -> tr(S.ALERT_ACTIVE_REPEAT)
+}
+
 /** Glocke oben im Chart: gefüllt gelb, wenn für das Paar ein Alarm aktiv ist */
 @Composable
-fun AlertBell(active: Boolean, onClick: () -> Unit) {
+fun AlertBell(active: Boolean, count: Int = 0, onClick: () -> Unit) {
     IconButton(onClick = onClick) {
-        Icon(
-            if (active) Icons.Filled.Notifications else Icons.Outlined.NotificationsNone,
-            tr(S.ALERT),
-            tint = if (active) AlertYellow else AppColors.OnBg
-        )
+        Box {
+            Icon(
+                if (active) Icons.Filled.Notifications else Icons.Outlined.NotificationsNone,
+                tr(S.ALERT),
+                tint = if (active) AlertYellow else AppColors.OnBg
+            )
+            // v2.49: Anzahl der aktiven Alarme des Paares
+            if (count > 0) {
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = 7.dp, y = (-5).dp)
+                        .size(15.dp)
+                        .clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(AlertYellow),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        if (count > 9) "9+" else count.toString(),
+                        color = Color.Black, fontSize = 9.sp, fontWeight = FontWeight.Bold, lineHeight = 9.sp
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -443,15 +538,7 @@ fun AlertsCard(myCodes: List<String>, rate: (String, String) -> Double?) {
                     Text(tr(S.ALERT_EMPTY), color = AppColors.TextGray, fontSize = 13.5.sp, lineHeight = 19.sp)
                 }
                 list.forEach { a ->
-                    val status = when {
-                        !a.enabled && a.firedAt > 0 -> tr(S.ALERT_FIRED).replace(
-                            "%s", Instant.ofEpochMilli(a.firedAt).atZone(ZoneId.systemDefault()).format(timeFmt)
-                        )
-                        !a.enabled -> tr(S.ALERT_OFF)
-                        a.waiting -> tr(S.ALERT_WAITING)
-                        a.once -> tr(S.ALERT_ACTIVE_ONCE)
-                        else -> tr(S.ALERT_ACTIVE_REPEAT)
-                    }
+                    val status = alertStatus(a)
                     Row(
                         Modifier
                             .fillMaxWidth()

@@ -1686,8 +1686,9 @@ fun ChartScreen(
     val b = if (inverted) target else base
     val t = if (inverted) base else target
     val pairAlerts = allAlerts.orEmpty().filter { it.base == b && it.target == t }
-    val pairAlert = pairAlerts.firstOrNull { it.enabled } ?: pairAlerts.firstOrNull()
-    val alertLine = pairAlert?.takeIf { it.enabled && it.type != de.valutacheck.data.RateAlert.PCT }?.value
+    // v2.49: mehrere Alarme pro Paar, jeder Zielkurs als eigene Linie
+    val activePairAlerts = pairAlerts.count { it.enabled }
+    val alertLines = pairAlerts.filter { it.enabled && it.type != de.valutacheck.data.RateAlert.PCT }.map { it.value }
     val shownDecimals = maxOf(decimals, 4)
     // v2.42: große Kurse (ab 1.000) mit 2 Nachkommastellen, z. B. „42.952,00“ statt „42.952,0000“
     fun shownDec(v: Double): Int = if (kotlin.math.abs(v) >= 1000) 2 else shownDecimals
@@ -1826,7 +1827,7 @@ fun ChartScreen(
                 }
                 // v2.46: Glocke = Kursalarm (nur im normalen Chart), jetzt links vom Vergleich
                 if (!compare) {
-                    AlertBell(active = pairAlert?.enabled == true) { showAlertSheet = true }
+                    AlertBell(active = activePairAlerts > 0, count = activePairAlerts) { showAlertSheet = true }
                 }
                 IconButton(onClick = {
                     onCompareChange(!compare)
@@ -2085,7 +2086,7 @@ fun ChartScreen(
                         tr(S.UNAVAILABLE),
                         color = AppColors.TextGray
                     )
-                    else -> LineChart(p, Modifier.fillMaxSize(), alertLine)
+                    else -> LineChart(p, Modifier.fillMaxSize(), alertLines)
                 }
             }
 
@@ -2162,7 +2163,7 @@ fun ChartScreen(
     }
 
     if (showAlertSheet) {
-        AlertSheet(b, t, currentRate(b, t), existing = pairAlert, onDismiss = { showAlertSheet = false })
+        AlertSheet(b, t, currentRate(b, t), existing = null, onDismiss = { showAlertSheet = false }, pairList = true)
     }
 
     if (showPairSheet) {
@@ -2695,11 +2696,13 @@ private fun LanguageDialog(current: String, onPick: (String) -> Unit, onDismiss:
 }
 
 @Composable
-private fun LineChart(points: List<Pair<LocalDate, Double>>, modifier: Modifier, alertLine: Double? = null) {
+private fun LineChart(points: List<Pair<LocalDate, Double>>, modifier: Modifier, alertLines: List<Double> = emptyList()) {
     val values = points.map { it.second }
+    val alertLine = alertLines.minOrNull()
+    val alertLineHi = alertLines.maxOrNull()
     // v2.38: Zielkurs eines Kursalarms als gestrichelte Linie; die Achse reicht bis dorthin
     val min = minOf(values.min(), alertLine ?: Double.MAX_VALUE)
-    val max = maxOf(values.max(), alertLine ?: -Double.MAX_VALUE)
+    val max = maxOf(values.max(), alertLineHi ?: -Double.MAX_VALUE)
     val range = (max - min).takeIf { it > 0 } ?: (abs(max) * 0.01).takeIf { it > 0 } ?: 1.0
     // Kurse sind immer positiv: Achse nie unter 0 (z. B. kein „-4,987“)
     val lo = (min - range * 0.06).coerceAtLeast(0.0)
@@ -2807,7 +2810,7 @@ private fun LineChart(points: List<Pair<LocalDate, Double>>, modifier: Modifier,
                     close()
                 }
                 drawPath(fill, Brush.verticalGradient(listOf(accent.copy(alpha = 0.35f), Color.Transparent)))
-                alertLine?.let { av ->
+                alertLines.forEach { av ->
                     val ay = y(av)
                     drawLine(
                         AlertYellow, Offset(0f, ay), Offset(w, ay), strokeWidth = 3f,

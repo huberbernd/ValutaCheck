@@ -213,14 +213,14 @@ object RateAlerts {
         else -> 6
     }
 
-    fun describe(a: RateAlert): String {
-        val cond = when (a.type) {
-            RateAlert.ABOVE -> tr(S.ALERT_ABOVE) + " " + Fmt.number(a.value, decimalsFor(a.value))
-            RateAlert.BELOW -> tr(S.ALERT_BELOW) + " " + Fmt.number(a.value, decimalsFor(a.value))
-            else -> "± " + Fmt.number(a.value, 1) + " % " + tr(S.ALERT_IN_24H)
-        }
-        return a.base + " → " + a.target + " · " + cond
+    /** v2.49: nur die Bedingung, ohne Paar (Liste im Glocken-Fenster) */
+    fun condition(a: RateAlert): String = when (a.type) {
+        RateAlert.ABOVE -> tr(S.ALERT_ABOVE) + " " + Fmt.number(a.value, decimalsFor(a.value))
+        RateAlert.BELOW -> tr(S.ALERT_BELOW) + " " + Fmt.number(a.value, decimalsFor(a.value))
+        else -> "± " + Fmt.number(a.value, 1) + " % " + tr(S.ALERT_IN_24H)
     }
+
+    fun describe(a: RateAlert): String = a.base + " → " + a.target + " · " + condition(a)
 
     // ---------- Benachrichtigung ----------
 
