@@ -3,6 +3,10 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- v2.38 Kursalarm: Benachrichtigung (ab Android 13 fragt die App beim ersten Alarm),
+         Hintergrund-Prüfung bleibt nach einem Neustart des Handys geplant -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Nur Android 8/9: Vergleichsbild in die Galerie speichern (ab Android 10 ohne Berechtigung) -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
@@ -67,6 +71,15 @@
         </receiver>
         <receiver
             android:name=".widget.WidgetRefreshReceiver"
+            android:exported="false" />
+
+        <!-- v2.38 Kursalarm: Prüfung im Hintergrund und „Erneut in 1 Tag“ -->
+        <service
+            android:name=".data.AlertJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver
+            android:name=".data.AlertActionReceiver"
             android:exported="false" />
 
         <!-- Teilen des Vergleichsbilds (Datei im Cache-Ordner exports/) -->

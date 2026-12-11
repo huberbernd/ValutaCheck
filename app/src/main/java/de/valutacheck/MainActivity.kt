@@ -56,6 +56,8 @@ class MainActivity : ComponentActivity() {
             prefs.getString("hexCard", "")?.ifEmpty { null } ?: de.valutacheck.ui.DEFAULT_CARD_HEX,
         )
         publishShortcuts()
+        // v2.38: Hintergrund-Prüfung der Kursalarme sicherstellen (nur wenn ein Alarm aktiv ist)
+        runCatching { de.valutacheck.data.RateAlerts.schedule(this) }
         pendingShortcut.value = intent?.getStringExtra(EXTRA_SHORTCUT)
         setContent { AppTheme { App(shortcut = pendingShortcut) } }
     }
@@ -151,6 +153,11 @@ fun App(
             MainActivity.SC_EUR_USD -> { vm.shortcut("EUR", "USD"); screen = Screen.Main }
             MainActivity.SC_BTC -> { vm.shortcut("BTC", "EUR"); screen = Screen.Main }
             MainActivity.SC_BTC_CHART -> screen = Screen.Chart("BTC", "EUR")
+            else -> {
+                // v2.38: Tippen auf eine Kursalarm-Benachrichtigung öffnet den Chart des Paares
+                val p = shortcut.value?.split(":")
+                if (p != null && p.size == 3 && p[0] == "chart") screen = Screen.Chart(p[1], p[2])
+            }
         }
         shortcut.value = null
     }

@@ -91,6 +91,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.foundation.text.KeyboardOptions
@@ -682,6 +683,10 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                 }
             }
             }
+
+            // ---------- v2.38: Kursalarme (aufklappbar) ----------
+            Spacer(Modifier.height(16.dp))
+            AlertsCard(myCodes = state.selected, rate = { b, t -> state.rate(b, t) })
 
             // ---------- Theme bearbeiten (aufklappbar): Farben, Schriftgröße, Bild, Deckkraft, Reset ----------
             var themeOpen by rememberSaveable { mutableStateOf(false) }
@@ -1613,6 +1618,10 @@ fun ChartScreen(
     shared: ChartShared = remember { ChartShared() },
 ) {
     var showPairSheet by remember { mutableStateOf(false) }
+    // v2.38: Kursalarm (Glocke oben, Fenster von unten)
+    var showAlertSheet by remember { mutableStateOf(false) }
+    val alertContext = androidx.compose.ui.platform.LocalContext.current
+    val allAlerts by de.valutacheck.data.RateAlerts.flow(alertContext).collectAsState()
     // Kurs an einem frei gewählten Datum
     var pickedDate by remember { mutableStateOf<LocalDate?>(null) }
     var pickedRate by remember { mutableStateOf<Double?>(null) }
@@ -1638,6 +1647,9 @@ fun ChartScreen(
 
     val b = if (inverted) target else base
     val t = if (inverted) base else target
+    val pairAlerts = allAlerts.orEmpty().filter { it.base == b && it.target == t }
+    val pairAlert = pairAlerts.firstOrNull { it.enabled } ?: pairAlerts.firstOrNull()
+    val alertLine = pairAlert?.takeIf { it.enabled && it.type != de.valutacheck.data.RateAlert.PCT }?.value
     val shownDecimals = maxOf(decimals, 4)
     val dateFmt = DateTimeFormatter.ofPattern("dd.MM.yyyy")
     val periodText = custom?.let { it.first.format(dateFmt) + " – " + it.second.format(dateFmt) } ?: periodLong(days)
@@ -1779,6 +1791,10 @@ fun ChartScreen(
                             tint = if (compare) AppColors.GreenLight else AppColors.OnBg
                         )
                     }
+                }
+                // v2.38: Glocke = Kursalarm (nur im normalen Chart), links neben Teilen
+                if (!compare) {
+                    AlertBell(active = pairAlert?.enabled == true) { showAlertSheet = true }
                 }
                 IconButton(
                     onClick = { showExport = true },
@@ -2022,7 +2038,7 @@ fun ChartScreen(
                         tr(S.UNAVAILABLE),
                         color = AppColors.TextGray
                     )
-                    else -> LineChart(p, Modifier.fillMaxSize())
+                    else -> LineChart(p, Modifier.fillMaxSize(), alertLine)
                 }
             }
 
@@ -2096,6 +2112,10 @@ fun ChartScreen(
             Spacer(Modifier.height(24.dp))
             }
         }
+    }
+
+    if (showAlertSheet) {
+        AlertSheet(b, t, currentRate(b, t), existing = pairAlert, onDismiss = { showAlertSheet = false })
     }
 
     if (showPairSheet) {
@@ -2626,10 +2646,11 @@ private fun LanguageDialog(current: String, onPick: (String) -> Unit, onDismiss:
 }
 
 @Composable
-private fun LineChart(points: List<Pair<LocalDate, Double>>, modifier: Modifier) {
+private fun LineChart(points: List<Pair<LocalDate, Double>>, modifier: Modifier, alertLine: Double? = null) {
     val values = points.map { it.second }
-    val min = values.min()
-    val max = values.max()
+    // v2.38: Zielkurs eines Kursalarms als gestrichelte Linie; die Achse reicht bis dorthin
+    val min = minOf(values.min(), alertLine ?: Double.MAX_VALUE)
+    val max = maxOf(values.max(), alertLine ?: -Double.MAX_VALUE)
     val range = (max - min).takeIf { it > 0 } ?: (abs(max) * 0.01).takeIf { it > 0 } ?: 1.0
     // Kurse sind immer positiv: Achse nie unter 0 (z. B. kein „-4,987“)
     val lo = (min - range * 0.06).coerceAtLeast(0.0)
@@ -2690,7 +2711,7 @@ private fun LineChart(points: List<Pair<LocalDate, Double>>, modifier: Modifier)
                         contentDescription = tr(S.HISTORY) + ": " + first.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")) +
                             " " + Fmt.number(values.first(), valueDecimals) + " → " +
                             last.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")) + " " + Fmt.number(values.last(), valueDecimals) +
-                            ", " + tr(S.HIGH) + " " + Fmt.number(max, valueDecimals) + ", " + tr(S.LOW) + " " + Fmt.number(min, valueDecimals)
+                            ", " + tr(S.HIGH) + " " + Fmt.number(values.max(), valueDecimals) + ", " + tr(S.LOW) + " " + Fmt.number(values.min(), valueDecimals)
                     }
                     .pointerInput(points) {
                         // Gedrückt halten und wischen: Punkt fährt an der Linie entlang
@@ -2735,6 +2756,22 @@ private fun LineChart(points: List<Pair<LocalDate, Double>>, modifier: Modifier)
                     close()
                 }
                 drawPath(fill, Brush.verticalGradient(listOf(accent.copy(alpha = 0.35f), Color.Transparent)))
+                alertLine?.let { av ->
+                    val ay = y(av)
+                    drawLine(
+                        AlertYellow, Offset(0f, ay), Offset(w, ay), strokeWidth = 3f,
+                        pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(14f, 10f))
+                    )
+                    val label = axisMeasurer.measure(
+                        tr(S.ALERT_AT).replace("%s", Fmt.number(av, valueDecimals)),
+                        androidx.compose.ui.text.TextStyle(fontSize = 10.sp, color = AlertYellow, fontWeight = FontWeight.SemiBold)
+                    )
+                    val lx = (w - label.size.width - 8f).coerceAtLeast(0f)
+                    // Beschriftung über der Linie, ganz oben darunter
+                    val ly = if (ay - label.size.height - 6f >= 0f) ay - label.size.height - 6f else ay + 6f
+                    drawRect(Color(0xCC1A1408), Offset(lx - 6f, ly - 2f), androidx.compose.ui.geometry.Size(label.size.width + 12f, label.size.height + 4f))
+                    drawText(label, topLeft = Offset(lx, ly))
+                }
                 drawPath(line, accent, style = Stroke(width = 5f, cap = StrokeCap.Round, join = StrokeJoin.Round))
                 val ti = touchIndex
                 if (ti == null) {
@@ -2796,7 +2833,7 @@ private fun LineChart(points: List<Pair<LocalDate, Double>>, modifier: Modifier)
 /** Währungspaar im Chart wechseln: Von / Nach, ⇄ tauscht, Schnellwahl mit den eigenen Währungen */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-private fun PairSheet(
+internal fun PairSheet(
     base: String,
     target: String,
     myCodes: List<String>,

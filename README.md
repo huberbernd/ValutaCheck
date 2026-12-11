@@ -12,6 +12,7 @@ Werbefreier Währungsumrechner für Android – Kotlin + Jetpack Compose.
 - Kursverlauf-Diagramm mit festen Zeiträumen bis Max (ab 2000) und eigenem Zeitraum (Von/Bis), Hoch/Tief/Schnitt und Kurs an einem Stichtag – Quellen: fawazahmed0, EZB (Frankfurter), Nationalbank Belarus, für Krypto Binance/Kraken
 - „Vergleichen“: bis zu 6 Währungen als %-Verlauf mit Rangliste, Ergebnis als Bild teilen oder speichern
 - 3 Startbildschirm-Widgets (Liste, Schnellrechner, Kompakt), Aktualisierung etwa alle 30 Minuten
+- Kursalarm: im Chart über die Glocke anlegen (steigt über, fällt unter, ± % in 24 Std.), Übersicht unter Einstellungen → Kursalarme, Prüfung etwa alle 30 Minuten im Hintergrund
 - Kursquellen:
   - **Marktkurs** (Mittelkurs) – fawazahmed0 currency-api, Fallback open.er-api.com
   - **Notenbanken (Auswahlliste)** – offizielle Tageskurse von EZB, NBRB, Bank of Russia, NBP, NBU, ČNB, BNR, TCMB, NBK, NBG, CBU, CBAR, BNM, NBKR, Bank of Canada, Bank of Israel, Bank Negara Malaysia, Reserve Bank of Australia, Bank Indonesia sowie über Frankfurter CFETS (China), FBIL (Indien) und Bank of Thailand; fehlende Währungen per Marktkurs, Fallback auf gespeicherte Notenbankkurse bzw. Marktkurs
