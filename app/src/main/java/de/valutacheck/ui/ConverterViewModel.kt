@@ -456,7 +456,8 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
         s.copy(selected = list)
     }
 
-    fun removeCurrency(index: Int) = set { s ->
+    /** [undo] = false: ohne Rückgängig-Leiste (v2.37, Entfernen über den Papierkorb) */
+    fun removeCurrency(index: Int, undo: Boolean = true) = set { s ->
         if (s.selected.size <= 2) return@set s.copy(message = S.MSG_MIN_TWO)
         var input = s.input
         var active = s.activeIndex
@@ -471,7 +472,7 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
         if (active > index) active -= 1
         s.copy(
             selected = list, activeIndex = active.coerceIn(0, list.lastIndex), input = input,
-            lastRemoved = removed to index,
+            lastRemoved = if (undo) removed to index else null,
         )
     }
 
