@@ -430,7 +430,8 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun setSelection(codes: List<String>) = set { s ->
         val list = codes.distinct()
-        if (list.size < 2) return@set s.copy(message = S.MSG_MIN_TWO)
+        // v2.42: eine Währung genügt (Papierkorb auch bei 2), leer geht nicht
+        if (list.isEmpty()) return@set s
         if (list == s.selected) return@set s
         val activeNow = list.indexOf(s.activeCode)
         if (activeNow >= 0) return@set s.copy(selected = list, activeIndex = activeNow, lastRemoved = null)
@@ -458,7 +459,8 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
 
     /** [undo] = false: ohne Rückgängig-Leiste (v2.37, Entfernen über den Papierkorb) */
     fun removeCurrency(index: Int, undo: Boolean = true) = set { s ->
-        if (s.selected.size <= 2) return@set s.copy(message = S.MSG_MIN_TWO)
+        // v2.42: bis auf eine Währung entfernen (vorher mindestens 2)
+        if (s.selected.size <= 1 || index !in s.selected.indices) return@set s
         var input = s.input
         var active = s.activeIndex
         if (index == active) {

@@ -312,7 +312,7 @@ fun PickerScreen(
                 }
             }
             if (onDone != null) {
-                val enough = draft.size >= 2
+                val enough = draft.isNotEmpty()
                 Column(
                     Modifier
                         .fillMaxWidth()
@@ -1656,6 +1656,8 @@ fun ChartScreen(
     val pairAlert = pairAlerts.firstOrNull { it.enabled } ?: pairAlerts.firstOrNull()
     val alertLine = pairAlert?.takeIf { it.enabled && it.type != de.valutacheck.data.RateAlert.PCT }?.value
     val shownDecimals = maxOf(decimals, 4)
+    // v2.42: große Kurse (ab 1.000) mit 2 Nachkommastellen, z. B. „42.952,00“ statt „42.952,0000“
+    fun shownDec(v: Double): Int = if (kotlin.math.abs(v) >= 1000) 2 else shownDecimals
     val dateFmt = DateTimeFormatter.ofPattern("dd.MM.yyyy")
     val periodText = custom?.let { it.first.format(dateFmt) + " – " + it.second.format(dateFmt) } ?: periodLong(days)
 
@@ -1726,7 +1728,7 @@ fun ChartScreen(
             render = { CompareExport.render(context, exportPortrait, t, exportPeriod, accentArgb, lines) }
         } else {
             val pts = points?.takeIf { it.size >= 2 } ?: return
-            val bb = b; val tt = t; val dec = shownDecimals
+            val bb = b; val tt = t; val dec = shownDec(pts.last().second)
             render = { CompareExport.renderSingle(context, exportPortrait, bb, tt, exportPeriod, accentArgb, pts, dec) }
         }
         exportBusy = true
@@ -1830,7 +1832,7 @@ fun ChartScreen(
             } else {
                 val now = currentRate(b, t)
                 Text(
-                    "1 $b = " + (now?.let { Fmt.number(it, shownDecimals, fixed = true) } ?: "—") + " $t",
+                    "1 $b = " + (now?.let { Fmt.number(it, shownDec(it), fixed = true) } ?: "—") + " $t",
                     color = AppColors.OnBg, fontSize = 26.sp, fontWeight = FontWeight.Bold
                 )
                 if (p != null && p.size >= 2) {
@@ -2055,9 +2057,9 @@ fun ChartScreen(
                 }
                 Spacer(Modifier.height(16.dp))
                 val values = p.map { it.second }
-                InfoLine(tr(S.HIGH), Fmt.number(values.max(), shownDecimals, fixed = true) + " $t")
-                InfoLine(tr(S.LOW), Fmt.number(values.min(), shownDecimals, fixed = true) + " $t")
-                InfoLine(tr(S.AVG), Fmt.number(values.average(), shownDecimals, fixed = true) + " $t")
+                InfoLine(tr(S.HIGH), Fmt.number(values.max(), shownDec(values.max()), fixed = true) + " $t")
+                InfoLine(tr(S.LOW), Fmt.number(values.min(), shownDec(values.max()), fixed = true) + " $t")
+                InfoLine(tr(S.AVG), Fmt.number(values.average(), shownDec(values.max()), fixed = true) + " $t")
             }
 
             // ---------- Kurs an einem bestimmten Datum ----------
@@ -2101,7 +2103,7 @@ fun ChartScreen(
                 when {
                     pickedLoading -> CircularProgressIndicator(color = AppColors.GreenLight, modifier = Modifier.size(24.dp))
                     pickedRate != null -> Text(
-                        "1 $b = " + Fmt.number(pickedRate!!, shownDecimals, fixed = true) + " $t",
+                        "1 $b = " + Fmt.number(pickedRate!!, shownDec(pickedRate!!), fixed = true) + " $t",
                         color = AppColors.OnBg, fontSize = 20.sp, fontWeight = FontWeight.Bold
                     )
                     else -> Text(tr(S.NO_RATE_DATE), color = AppColors.TextGray, fontSize = 14.sp)
@@ -2144,7 +2146,7 @@ fun ChartScreen(
                     .fillMaxWidth()
                     .padding(start = 20.dp, end = 20.dp, bottom = 28.dp)
             ) {
-                Text(tr(S.EXPORT_TITLE), color = AppColors.OnRow, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(tr(if (compare) S.EXPORT_TITLE else S.EXPORT_CHART), color = AppColors.OnRow, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 if (compare) Text(tr(S.EXPORT_SUB), color = AppColors.TextGray, fontSize = 13.sp)
                 Spacer(Modifier.height(14.dp))
                 // Format: Hoch- oder Querformat
@@ -2483,9 +2485,11 @@ private fun MultiLineChart(
 
     // Achsenspalte nur so breit wie der längste Wert -> rechter Rand = linker Rand
     val axisMeasurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val axisStyle = androidx.compose.material3.LocalTextStyle.current.merge(androidx.compose.ui.text.TextStyle(fontSize = 10.sp, lineHeight = 14.sp))
     val axisDensity = androidx.compose.ui.platform.LocalDensity.current
     val axisWidth = with(axisDensity) {
-        yLabels.maxOf { axisMeasurer.measure(it, androidx.compose.ui.text.TextStyle(fontSize = 10.sp)).size.width }.toDp()
+        // v2.42: mit demselben Stil messen wie gezeichnet (vorher wurde die letzte Ziffer abgeschnitten)
+        yLabels.maxOf { axisMeasurer.measure(it, axisStyle).size.width }.toDp() + 2.dp
     } + 6.dp + 2.dp
     val labelPad = 7.dp
     val gridColor = Color(0xFF2E2F33)
@@ -2681,9 +2685,11 @@ private fun LineChart(points: List<Pair<LocalDate, Double>>, modifier: Modifier,
 
     // Achsenspalte nur so breit wie der längste Wert -> rechter Rand = linker Rand
     val axisMeasurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val axisStyle = androidx.compose.material3.LocalTextStyle.current.merge(androidx.compose.ui.text.TextStyle(fontSize = 10.sp, lineHeight = 14.sp))
     val axisDensity = androidx.compose.ui.platform.LocalDensity.current
     val axisWidth = with(axisDensity) {
-        yLabels.maxOf { axisMeasurer.measure(it, androidx.compose.ui.text.TextStyle(fontSize = 10.sp)).size.width }.toDp()
+        // v2.42: mit demselben Stil messen wie gezeichnet (vorher wurde die letzte Ziffer abgeschnitten)
+        yLabels.maxOf { axisMeasurer.measure(it, axisStyle).size.width }.toDp() + 2.dp
     } + 6.dp + 2.dp
     val labelPad = 7.dp
     val gridColor = Color(0xFF2E2F33)

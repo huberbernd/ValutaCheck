@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_SAVE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_MIN_TWO, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, NBRB, NBRB_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, VERSION, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, FALLBACK_NOTE, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, RATE_ON_DATE, PICK_DATE, NO_RATE_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, UPDATE_AVAILABLE, UPDATE_HINT, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, SORT_HINT, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, PICK_CANCEL_HINT, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_SAVE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION, EXPORT_CHART, ALERT_NOTIFY_OFF, ALERT_ALLOW, ALERT_WAITING, RATE_UNCHECKED, ALERT_PARSED, ALERT_ALREADY, ALERT_FAR, ALERT_STEP_DOWN, ALERT_STEP_UP }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -327,6 +327,16 @@ object I18n {
         "Alarm gespeichert",
         "An den Anfang",
         "Position %1 von %2",
+        "Chart als Bild",
+        "Benachrichtigungen sind aus. Alarme werden geprüft, können dich aber nicht erreichen.",
+        "Erlauben",
+        "Bedingung erfüllt · wartet auf Benachrichtigung",
+        "Kurs ungeprüft · Stand %s",
+        "Erkannt als %s",
+        "Der Kurs ist schon erreicht (%s). Der Alarm würde sofort melden.",
+        "Der Zielkurs liegt %s % vom aktuellen Kurs entfernt.",
+        "Zielwert verringern",
+        "Zielwert erhöhen",
     )
 
     private fun en() = arrayOf(
@@ -550,6 +560,16 @@ object I18n {
         "Alert saved",
         "Move to top",
         "Position %1 of %2",
+        "Chart as image",
+        "Notifications are off. Alerts are checked but can't reach you.",
+        "Allow",
+        "Condition met · waiting for notifications",
+        "Rate unverified · as of %s",
+        "Read as %s",
+        "The rate is already there (%s). The alert would fire right away.",
+        "The target is %s % away from the current rate.",
+        "Decrease target",
+        "Increase target",
     )
 
     private fun ru() = arrayOf(
@@ -773,6 +793,16 @@ object I18n {
         "Оповещение сохранено",
         "В начало",
         "Позиция %1 из %2",
+        "График как изображение",
+        "Уведомления выключены. Оповещения проверяются, но не дойдут до вас.",
+        "Разрешить",
+        "Условие выполнено · ждёт уведомлений",
+        "Курс не проверен · на %s",
+        "Распознано как %s",
+        "Курс уже достигнут (%s). Оповещение сработает сразу.",
+        "Цель отличается от текущего курса на %s %.",
+        "Уменьшить цель",
+        "Увеличить цель",
     )
 
     private fun be() = arrayOf(
@@ -996,6 +1026,16 @@ object I18n {
         "Апавяшчэнне захавана",
         "У пачатак",
         "Пазіцыя %1 з %2",
+        "Графік як выява",
+        "Апавяшчэнні выключаны. Абвесткі правяраюцца, але не дойдуць да вас.",
+        "Дазволіць",
+        "Умова выканана · чакае апавяшчэнняў",
+        "Курс не правераны · на %s",
+        "Распазнана як %s",
+        "Курс ужо дасягнуты (%s). Абвестка спрацуе адразу.",
+        "Мэта адрозніваецца ад бягучага курсу на %s %.",
+        "Паменшыць мэту",
+        "Павялічыць мэту",
     )
 
     private fun uk() = arrayOf(
@@ -1219,6 +1259,16 @@ object I18n {
         "Сповіщення збережено",
         "На початок",
         "Позиція %1 з %2",
+        "Графік як зображення",
+        "Сповіщення вимкнено. Сигнали перевіряються, але не дійдуть до вас.",
+        "Дозволити",
+        "Умову виконано · чекає на сповіщення",
+        "Курс не перевірено · на %s",
+        "Розпізнано як %s",
+        "Курс уже досягнуто (%s). Сигнал спрацює одразу.",
+        "Ціль відрізняється від поточного курсу на %s %.",
+        "Зменшити ціль",
+        "Збільшити ціль",
     )
 
     private fun pl() = arrayOf(
@@ -1442,6 +1492,16 @@ object I18n {
         "Alert zapisany",
         "Na początek",
         "Pozycja %1 z %2",
+        "Wykres jako obraz",
+        "Powiadomienia są wyłączone. Alerty są sprawdzane, ale do Ciebie nie dotrą.",
+        "Zezwól",
+        "Warunek spełniony · czeka na powiadomienia",
+        "Kurs niesprawdzony · stan %s",
+        "Odczytano jako %s",
+        "Kurs już osiągnięty (%s). Alert zadziała od razu.",
+        "Cel jest %s % od bieżącego kursu.",
+        "Zmniejsz cel",
+        "Zwiększ cel",
     )
 
     private fun lt() = arrayOf(
@@ -1665,6 +1725,16 @@ object I18n {
         "Įspėjimas išsaugotas",
         "Į pradžią",
         "Pozicija %1 iš %2",
+        "Grafikas kaip vaizdas",
+        "Pranešimai išjungti. Įspėjimai tikrinami, bet jūsų nepasieks.",
+        "Leisti",
+        "Sąlyga įvykdyta · laukia pranešimų",
+        "Kursas nepatikrintas · %s",
+        "Atpažinta kaip %s",
+        "Kursas jau pasiektas (%s). Įspėjimas suveiktų iš karto.",
+        "Tikslas nutolęs %s % nuo dabartinio kurso.",
+        "Sumažinti tikslą",
+        "Padidinti tikslą",
     )
 
     private fun lv() = arrayOf(
@@ -1888,6 +1958,16 @@ object I18n {
         "Brīdinājums saglabāts",
         "Uz sākumu",
         "Pozīcija %1 no %2",
+        "Grafiks kā attēls",
+        "Paziņojumi ir izslēgti. Brīdinājumi tiek pārbaudīti, bet jūs nesasniegs.",
+        "Atļaut",
+        "Nosacījums izpildīts · gaida paziņojumus",
+        "Kurss nav pārbaudīts · %s",
+        "Atpazīts kā %s",
+        "Kurss jau sasniegts (%s). Brīdinājums nostrādātu uzreiz.",
+        "Mērķis atšķiras no pašreizējā kursa par %s %.",
+        "Samazināt mērķi",
+        "Palielināt mērķi",
     )
 
     private fun et() = arrayOf(
@@ -2111,6 +2191,16 @@ object I18n {
         "Teavitus salvestatud",
         "Algusesse",
         "Asukoht %1/%2",
+        "Graafik pildina",
+        "Teavitused on välja lülitatud. Hoiatusi kontrollitakse, kuid need ei jõua sinuni.",
+        "Luba",
+        "Tingimus täidetud · ootab teavitusi",
+        "Kurss kontrollimata · seis %s",
+        "Tuvastatud kui %s",
+        "Kurss on juba saavutatud (%s). Hoiatus käivituks kohe.",
+        "Siht on praegusest kursist %s % kaugusel.",
+        "Vähenda sihti",
+        "Suurenda sihti",
     )
 
     private fun fr() = arrayOf(
@@ -2334,6 +2424,16 @@ object I18n {
         "Alerte enregistrée",
         "Placer en premier",
         "Position %1 sur %2",
+        "Graphique en image",
+        "Les notifications sont désactivées. Les alertes sont vérifiées mais ne peuvent pas vous atteindre.",
+        "Autoriser",
+        "Condition remplie · en attente des notifications",
+        "Cours non vérifié · au %s",
+        "Lu comme %s",
+        "Le cours est déjà atteint (%s). L'alerte se déclencherait immédiatement.",
+        "L'objectif est à %s % du cours actuel.",
+        "Diminuer l'objectif",
+        "Augmenter l'objectif",
     )
 
     private fun es() = arrayOf(
@@ -2557,6 +2657,16 @@ object I18n {
         "Alerta guardada",
         "Mover al principio",
         "Posición %1 de %2",
+        "Gráfico como imagen",
+        "Las notificaciones están desactivadas. Las alertas se comprueban, pero no te llegarán.",
+        "Permitir",
+        "Condición cumplida · esperando notificaciones",
+        "Cambio sin verificar · a %s",
+        "Interpretado como %s",
+        "El cambio ya se alcanzó (%s). La alerta saltaría enseguida.",
+        "El objetivo está a %s % del cambio actual.",
+        "Reducir objetivo",
+        "Aumentar objetivo",
     )
 
     private fun it() = arrayOf(
@@ -2780,6 +2890,16 @@ object I18n {
         "Avviso salvato",
         "Sposta in cima",
         "Posizione %1 di %2",
+        "Grafico come immagine",
+        "Le notifiche sono disattivate. Gli avvisi vengono controllati ma non possono raggiungerti.",
+        "Consenti",
+        "Condizione soddisfatta · in attesa delle notifiche",
+        "Cambio non verificato · al %s",
+        "Interpretato come %s",
+        "Il cambio è già raggiunto (%s). L'avviso scatterebbe subito.",
+        "L'obiettivo dista %s % dal cambio attuale.",
+        "Riduci obiettivo",
+        "Aumenta obiettivo",
     )
 
     private fun pt() = arrayOf(
@@ -3003,6 +3123,16 @@ object I18n {
         "Alerta guardado",
         "Mover para o início",
         "Posição %1 de %2",
+        "Gráfico como imagem",
+        "As notificações estão desativadas. Os alertas são verificados, mas não chegam até você.",
+        "Permitir",
+        "Condição atingida · aguardando notificações",
+        "Cotação não verificada · em %s",
+        "Interpretado como %s",
+        "A cotação já foi atingida (%s). O alerta dispararia imediatamente.",
+        "O alvo está a %s % da cotação atual.",
+        "Diminuir alvo",
+        "Aumentar alvo",
     )
 
     private fun nl() = arrayOf(
@@ -3226,6 +3356,16 @@ object I18n {
         "Alarm opgeslagen",
         "Naar boven",
         "Positie %1 van %2",
+        "Grafiek als afbeelding",
+        "Meldingen staan uit. Alarmen worden gecontroleerd, maar bereiken je niet.",
+        "Toestaan",
+        "Voorwaarde vervuld · wacht op meldingen",
+        "Koers niet gecontroleerd · stand %s",
+        "Gelezen als %s",
+        "De koers is al bereikt (%s). Het alarm gaat meteen af.",
+        "Het doel ligt %s % van de huidige koers.",
+        "Doel verlagen",
+        "Doel verhogen",
     )
 
     private fun tr() = arrayOf(
@@ -3449,6 +3589,16 @@ object I18n {
         "Alarm kaydedildi",
         "En başa taşı",
         "Sıra %1 / %2",
+        "Grafik resim olarak",
+        "Bildirimler kapalı. Alarmlar kontrol ediliyor ama size ulaşamıyor.",
+        "İzin ver",
+        "Koşul sağlandı · bildirim bekleniyor",
+        "Kur doğrulanmadı · %s itibarıyla",
+        "%s olarak okundu",
+        "Kur zaten ulaşıldı (%s). Alarm hemen tetiklenir.",
+        "Hedef mevcut kurdan %s % uzakta.",
+        "Hedefi azalt",
+        "Hedefi artır",
     )
 
     private fun cs() = arrayOf(
@@ -3672,6 +3822,16 @@ object I18n {
         "Alarm uložen",
         "Na začátek",
         "Pozice %1 z %2",
+        "Graf jako obrázek",
+        "Oznámení jsou vypnutá. Upozornění se kontrolují, ale nedostanou se k vám.",
+        "Povolit",
+        "Podmínka splněna · čeká na oznámení",
+        "Kurz neověřen · stav %s",
+        "Rozpoznáno jako %s",
+        "Kurz už je dosažen (%s). Upozornění by se spustilo hned.",
+        "Cíl je %s % od aktuálního kurzu.",
+        "Snížit cíl",
+        "Zvýšit cíl",
     )
 
     private fun hu() = arrayOf(
@@ -3895,6 +4055,16 @@ object I18n {
         "Riasztás mentve",
         "Az elejére",
         "%1. hely a(z) %2 közül",
+        "Grafikon képként",
+        "Az értesítések ki vannak kapcsolva. A riasztásokat ellenőrizzük, de nem érnek el hozzád.",
+        "Engedélyezés",
+        "Feltétel teljesült · értesítésre vár",
+        "Árfolyam nem ellenőrzött · %s",
+        "Értelmezve: %s",
+        "Az árfolyam már elérte (%s). A riasztás azonnal szólna.",
+        "A cél %s %-ra van a jelenlegi árfolyamtól.",
+        "Cél csökkentése",
+        "Cél növelése",
     )
 
     private fun ro() = arrayOf(
@@ -4118,6 +4288,16 @@ object I18n {
         "Alertă salvată",
         "Mută la început",
         "Poziția %1 din %2",
+        "Grafic ca imagine",
+        "Notificările sunt dezactivate. Alertele sunt verificate, dar nu ajung la tine.",
+        "Permite",
+        "Condiție îndeplinită · așteaptă notificări",
+        "Curs neverificat · la %s",
+        "Interpretat ca %s",
+        "Cursul este deja atins (%s). Alerta s-ar declanșa imediat.",
+        "Ținta este la %s % de cursul actual.",
+        "Scade ținta",
+        "Crește ținta",
     )
 
     private fun bg() = arrayOf(
@@ -4341,6 +4521,16 @@ object I18n {
         "Известието е запазено",
         "В началото",
         "Позиция %1 от %2",
+        "Графика като изображение",
+        "Известията са изключени. Сигналите се проверяват, но няма да стигнат до вас.",
+        "Разреши",
+        "Условието е изпълнено · чака известия",
+        "Курсът не е проверен · към %s",
+        "Разпознато като %s",
+        "Курсът вече е достигнат (%s). Сигналът ще се задейства веднага.",
+        "Целта е на %s % от текущия курс.",
+        "Намали целта",
+        "Увеличи целта",
     )
 
     private fun el() = arrayOf(
@@ -4564,6 +4754,16 @@ object I18n {
         "Η ειδοποίηση αποθηκεύτηκε",
         "Στην αρχή",
         "Θέση %1 από %2",
+        "Γράφημα ως εικόνα",
+        "Οι ειδοποιήσεις είναι απενεργοποιημένες. Οι συναγερμοί ελέγχονται αλλά δεν μπορούν να σας φτάσουν.",
+        "Να επιτρέπεται",
+        "Η συνθήκη ισχύει · αναμονή ειδοποιήσεων",
+        "Ισοτιμία μη επαληθευμένη · στις %s",
+        "Αναγνωρίστηκε ως %s",
+        "Η ισοτιμία έχει ήδη επιτευχθεί (%s). Ο συναγερμός θα ενεργοποιούνταν αμέσως.",
+        "Ο στόχος απέχει %s % από την τρέχουσα ισοτιμία.",
+        "Μείωση στόχου",
+        "Αύξηση στόχου",
     )
 
     private fun sv() = arrayOf(
@@ -4787,6 +4987,16 @@ object I18n {
         "Larmet har sparats",
         "Flytta överst",
         "Position %1 av %2",
+        "Diagram som bild",
+        "Aviseringar är avstängda. Larmen kontrolleras men kan inte nå dig.",
+        "Tillåt",
+        "Villkoret uppfyllt · väntar på aviseringar",
+        "Kursen ej kontrollerad · per %s",
+        "Tolkat som %s",
+        "Kursen är redan nådd (%s). Larmet skulle utlösas direkt.",
+        "Målet ligger %s % från aktuell kurs.",
+        "Sänk målet",
+        "Höj målet",
     )
 
     private fun fi() = arrayOf(
@@ -5010,6 +5220,16 @@ object I18n {
         "Hälytys tallennettu",
         "Siirrä alkuun",
         "Sijainti %1/%2",
+        "Kaavio kuvana",
+        "Ilmoitukset ovat pois päältä. Hälytyksiä tarkistetaan, mutta ne eivät tavoita sinua.",
+        "Salli",
+        "Ehto täyttyi · odottaa ilmoituksia",
+        "Kurssi tarkistamatta · %s",
+        "Tulkittu: %s",
+        "Kurssi on jo saavutettu (%s). Hälytys laukeaisi heti.",
+        "Tavoite on %s % nykyisestä kurssista.",
+        "Pienennä tavoitetta",
+        "Suurenna tavoitetta",
     )
 
     private fun kk() = arrayOf(
@@ -5233,6 +5453,16 @@ object I18n {
         "Ескерту сақталды",
         "Басына",
         "%2 ішінен %1-орын",
+        "График сурет ретінде",
+        "Хабарландырулар өшірулі. Ескертулер тексеріледі, бірақ сізге жетпейді.",
+        "Рұқсат ету",
+        "Шарт орындалды · хабарландыру күтуде",
+        "Бағам тексерілмеген · %s",
+        "%s деп танылды",
+        "Бағам әлдеқашан жетті (%s). Ескерту бірден іске қосылады.",
+        "Мақсат ағымдағы бағамнан %s % алыс.",
+        "Мақсатты азайту",
+        "Мақсатты көбейту",
     )
 
     private fun ka() = arrayOf(
@@ -5456,6 +5686,16 @@ object I18n {
         "შეტყობინება შენახულია",
         "თავში გადატანა",
         "პოზიცია %1 / %2",
+        "დიაგრამა სურათად",
+        "შეტყობინებები გამორთულია. გაფრთხილებები მოწმდება, მაგრამ ვერ მოგწვდებათ.",
+        "დაშვება",
+        "პირობა შესრულდა · ელოდება შეტყობინებებს",
+        "კურსი შეუმოწმებელია · %s",
+        "ამოცნობილია როგორც %s",
+        "კურსი უკვე მიღწეულია (%s). გაფრთხილება მაშინვე ამოქმედდება.",
+        "მიზანი მიმდინარე კურსიდან %s %-ითაა დაშორებული.",
+        "მიზნის შემცირება",
+        "მიზნის გაზრდა",
     )
 
     private fun zh() = arrayOf(
@@ -5679,6 +5919,16 @@ object I18n {
         "提醒已保存",
         "移到顶部",
         "第 %1 位，共 %2 位",
+        "图表导出为图片",
+        "通知已关闭。提醒仍会检查，但无法通知你。",
+        "允许",
+        "条件已满足 · 等待通知",
+        "汇率未核实 · 截至 %s",
+        "识别为 %s",
+        "汇率已达到（%s）。提醒会立即触发。",
+        "目标与当前汇率相差 %s %。",
+        "降低目标",
+        "提高目标",
     )
 
     private fun ja() = arrayOf(
@@ -5902,6 +6152,16 @@ object I18n {
         "アラートを保存しました",
         "先頭へ移動",
         "%2 件中 %1 番目",
+        "チャートを画像に",
+        "通知がオフです。アラートは確認されますが、届きません。",
+        "許可",
+        "条件達成・通知待ち",
+        "レート未確認・%s 時点",
+        "%s と認識",
+        "すでに到達しています（%s）。すぐに通知されます。",
+        "目標は現在のレートから %s % 離れています。",
+        "目標を下げる",
+        "目標を上げる",
     )
 
     private fun ko() = arrayOf(
@@ -6125,6 +6385,16 @@ object I18n {
         "알림이 저장되었습니다",
         "맨 위로",
         "%2개 중 %1번째",
+        "차트를 이미지로",
+        "알림이 꺼져 있습니다. 알림 조건은 확인되지만 전달되지 않습니다.",
+        "허용",
+        "조건 충족 · 알림 대기 중",
+        "환율 미확인 · %s 기준",
+        "%s(으)로 인식",
+        "이미 도달한 환율입니다(%s). 알림이 바로 울립니다.",
+        "목표가 현재 환율과 %s % 차이 납니다.",
+        "목표 낮추기",
+        "목표 높이기",
     )
 
     private fun ar() = arrayOf(
@@ -6348,6 +6618,16 @@ object I18n {
         "تم حفظ التنبيه",
         "نقل إلى الأعلى",
         "الموضع %1 من %2",
+        "الرسم البياني كصورة",
+        "الإشعارات متوقفة. يتم فحص التنبيهات لكنها لن تصل إليك.",
+        "سماح",
+        "الشرط متحقق · بانتظار الإشعارات",
+        "سعر غير متحقق منه · بتاريخ %s",
+        "فُهم على أنه %s",
+        "السعر وصل بالفعل (%s). سيُطلق التنبيه فورًا.",
+        "الهدف يبعد %s % عن السعر الحالي.",
+        "خفض الهدف",
+        "رفع الهدف",
     )
 
     private fun he() = arrayOf(
@@ -6571,6 +6851,16 @@ object I18n {
         "ההתראה נשמרה",
         "העבר להתחלה",
         "מיקום %1 מתוך %2",
+        "תרשים כתמונה",
+        "ההתראות כבויות. ההתראות נבדקות אך לא יגיעו אליך.",
+        "אפשר",
+        "התנאי התקיים · ממתין להתראות",
+        "שער לא מאומת · נכון ל-%s",
+        "זוהה כ-%s",
+        "השער כבר הושג (%s). ההתראה תופעל מיד.",
+        "היעד רחוק %s % מהשער הנוכחי.",
+        "הקטן יעד",
+        "הגדל יעד",
     )
 
     private fun hi() = arrayOf(
@@ -6794,6 +7084,16 @@ object I18n {
         "अलर्ट सहेजा गया",
         "सबसे ऊपर ले जाएँ",
         "%2 में से स्थान %1",
+        "चार्ट को चित्र के रूप में",
+        "सूचनाएँ बंद हैं। अलर्ट जाँचे जाते हैं, पर आप तक नहीं पहुँचेंगे।",
+        "अनुमति दें",
+        "शर्त पूरी · सूचनाओं की प्रतीक्षा",
+        "दर असत्यापित · %s तक",
+        "%s के रूप में पढ़ा गया",
+        "दर पहले ही पहुँच चुकी है (%s)। अलर्ट तुरंत आएगा।",
+        "लक्ष्य मौजूदा दर से %s % दूर है।",
+        "लक्ष्य घटाएँ",
+        "लक्ष्य बढ़ाएँ",
     )
 
     private fun vi() = arrayOf(
@@ -7017,6 +7317,16 @@ object I18n {
         "Đã lưu cảnh báo",
         "Chuyển lên đầu",
         "Vị trí %1 trên %2",
+        "Biểu đồ dạng ảnh",
+        "Thông báo đang tắt. Cảnh báo vẫn được kiểm tra nhưng không đến được bạn.",
+        "Cho phép",
+        "Đã đạt điều kiện · chờ thông báo",
+        "Tỷ giá chưa xác minh · tính đến %s",
+        "Hiểu là %s",
+        "Tỷ giá đã đạt (%s). Cảnh báo sẽ báo ngay.",
+        "Mục tiêu cách tỷ giá hiện tại %s %.",
+        "Giảm mục tiêu",
+        "Tăng mục tiêu",
     )
 
 }

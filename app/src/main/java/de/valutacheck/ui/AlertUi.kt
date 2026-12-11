@@ -74,20 +74,28 @@ private fun plain(v: Double, decimals: Int): String =
 
 /**
  * Eingabe lesen: Dezimaltrennzeichen der Sprache, Punkt oder Komma.
- * Ein einzelnes fremdes Trennzeichen gilt als Komma, außer es folgen genau 3 Ziffern (Tausender).
+ * Ein einzelnes fremdes Trennzeichen gilt als Komma.
+ * v2.42: Ein einzelnes fremdes Trennzeichen mit genau 3 Ziffern danach („1.085“) ist mehrdeutig.
+ * Dann gewinnt die Lesart, die näher am aktuellen Kurs [near] liegt (1,085 oder 1085). Ohne [near] wie bisher
+ * Tausender. Zweiter Wert = true, wenn mehrdeutig war (die App zeigt dann „Erkannt als …“).
  */
-private fun parseNum(raw: String): Double? {
+private fun parseNumInfo(raw: String, near: Double?): Pair<Double, Boolean>? {
     val sep = Fmt.decimalSep
-    var s = raw.trim().replace(" ", "").replace(" ", "").replace("'", "")
-    if (s.isEmpty()) return null
-    s = if (s.contains(sep)) {
-        s.filter { it.isDigit() || it == sep }.replace(sep, '.')
-    } else {
-        val other = s.filter { it == '.' || it == ',' }
-        if (other.length == 1 && s.substringAfterLast(other[0]).length != 3) s.replace(other[0], '.')
-        else s.filter { it.isDigit() }
+    val s0 = raw.trim().replace(" ", "").replace("\u00A0", "").replace("'", "")
+    if (s0.isEmpty()) return null
+    fun ok(d: Double?) = d?.takeIf { it > 0 && it.isFinite() }
+    if (s0.contains(sep)) {
+        return ok(s0.filter { it.isDigit() || it == sep }.replace(sep, '.').toDoubleOrNull())?.let { it to false }
     }
-    return s.toDoubleOrNull()?.takeIf { it > 0 && it.isFinite() }
+    val other = s0.filter { it == '.' || it == ',' }
+    if (other.length != 1) return ok(s0.filter { it.isDigit() }.toDoubleOrNull())?.let { it to false }
+    val asDecimal = ok(s0.replace(other[0], '.').toDoubleOrNull())
+    if (s0.substringAfterLast(other[0]).length != 3) return asDecimal?.let { it to false }
+    val asThousands = ok(s0.filter { it.isDigit() }.toDoubleOrNull())
+    if (near == null || near <= 0 || asDecimal == null || asThousands == null) return asThousands?.let { it to false }
+    val dDec = kotlin.math.abs(kotlin.math.ln(asDecimal / near))
+    val dTh = kotlin.math.abs(kotlin.math.ln(asThousands / near))
+    return (if (dDec < dTh) asDecimal else asThousands) to true
 }
 
 private fun defaultValue(type: Int, rate: Double?): Double = when (type) {
@@ -117,7 +125,9 @@ fun AlertSheet(
         mutableStateOf(fmtFor(type, existing?.value ?: defaultValue(type, currentRate)))
     }
     var once by rememberSaveable { mutableStateOf(existing?.once ?: true) }
-    val value = parseNum(text)
+    // v2.42: mehrdeutige Eingaben („1.085“) passend zum aktuellen Kurs lesen
+    val parsed = parseNumInfo(text, if (type == RateAlert.PCT) null else currentRate)
+    val value = parsed?.first
 
     fun toast(key: S) = Toast.makeText(context, tr(key), Toast.LENGTH_LONG).show()
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -224,9 +234,9 @@ fun AlertSheet(
                     else (v + (currentRate ?: v) * 0.005 * dir).coerceAtLeast(0.0)
                     if (nv > 0) text = fmtFor(type, nv)
                 }
-                StepBox(Icons.Filled.Remove) { step(-1) }
+                StepBox(Icons.Filled.Remove, tr(S.ALERT_STEP_DOWN)) { step(-1) }
                 Spacer(Modifier.width(6.dp))
-                StepBox(Icons.Filled.Add) { step(1) }
+                StepBox(Icons.Filled.Add, tr(S.ALERT_STEP_UP)) { step(1) }
             }
             Spacer(Modifier.height(8.dp))
             val hint = if (type == RateAlert.PCT) tr(S.ALERT_PCT_HINT)
@@ -237,6 +247,37 @@ fun AlertSheet(
                     .replace("{pct}", diff?.let { (if (it >= 0) "+" else "−") + Fmt.number(abs(it), 2) + " %" } ?: "—")
             }
             Text(hint, color = AppColors.TextGray, fontSize = 12.5.sp, lineHeight = 17.sp)
+            // v2.42: wie wurde eine mehrdeutige Eingabe gelesen?
+            if (parsed != null && parsed.second && value != null) {
+                Text(
+                    tr(S.ALERT_PARSED).replace("%s", Fmt.number(value, dec, fixed = true)),
+                    color = AppColors.TextGray, fontSize = 12.5.sp, lineHeight = 17.sp
+                )
+            }
+            // v2.42: Warnung, wenn der Zielkurs schon erreicht ist oder sehr weit weg liegt
+            if (type != RateAlert.PCT && value != null && currentRate != null && currentRate > 0) {
+                val now = Fmt.number(currentRate, dec, fixed = true)
+                val warn = when {
+                    type == RateAlert.ABOVE && currentRate >= value -> tr(S.ALERT_ALREADY).replace("%s", now)
+                    type == RateAlert.BELOW && currentRate <= value -> tr(S.ALERT_ALREADY).replace("%s", now)
+                    abs(value / currentRate - 1) > 0.5 ->
+                        tr(S.ALERT_FAR).replace("%s", Fmt.number(abs(value / currentRate - 1) * 100, 0))
+                    else -> null
+                }
+                if (warn != null) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "⚠ $warn",
+                        color = Color(0xFFF6C070), fontSize = 13.sp, lineHeight = 18.sp,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFF2B200B))
+                            .border(1.dp, Color(0xFF6B4A1A), RoundedCornerShape(10.dp))
+                            .padding(10.dp)
+                    )
+                }
+            }
             Spacer(Modifier.height(6.dp))
             // Wie oft kommen neue Kurse? (Fiat einmal pro Werktag, Krypto live)
             val crypto = Currencies.isCrypto(base) || Currencies.isCrypto(target)
@@ -277,7 +318,7 @@ fun AlertSheet(
 }
 
 @Composable
-private fun StepBox(icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+private fun StepBox(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
     Box(
         Modifier
             .size(48.dp)
@@ -286,7 +327,7 @@ private fun StepBox(icon: androidx.compose.ui.graphics.vector.ImageVector, onCli
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, null, tint = AppColors.OnRow)
+        Icon(icon, label, tint = AppColors.OnRow)
     }
 }
 
@@ -302,6 +343,47 @@ fun AlertBell(active: Boolean, onClick: () -> Unit) {
     }
 }
 
+/** v2.42: gelber Hinweis „Benachrichtigungen sind aus“ mit Knopf „Erlauben“ */
+@Composable
+private fun NotifyOffBox(onAllow: () -> Unit) {
+    val orange = Color(0xFFF2A33A)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color(0xFF2B200B))
+            .border(1.dp, Color(0xFF6B4A1A), RoundedCornerShape(10.dp))
+            .padding(12.dp)
+    ) {
+        Text("⚠ " + tr(S.ALERT_NOTIFY_OFF), color = Color(0xFFF6C070), fontSize = 13.sp, lineHeight = 18.sp)
+        Spacer(Modifier.height(8.dp))
+        Box(
+            Modifier
+                .clip(RoundedCornerShape(8.dp))
+                .background(orange)
+                .clickable(onClick = onAllow)
+                .padding(horizontal = 14.dp, vertical = 8.dp)
+        ) {
+            Text(tr(S.ALERT_ALLOW), color = Color.Black, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+/** Android-Einstellungen „Benachrichtigungen“ dieser App öffnen */
+private fun openNotificationSettings(context: android.content.Context) {
+    val i = android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+        .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
+        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(i) }.onFailure {
+        runCatching {
+            context.startActivity(
+                android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:" + context.packageName))
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+    }
+}
+
 /** Karte „Kursalarme“ in den Einstellungen: Liste, an/aus, löschen, bearbeiten, neu anlegen */
 @Composable
 fun AlertsCard(myCodes: List<String>, rate: (String, String) -> Double?) {
@@ -313,6 +395,13 @@ fun AlertsCard(myCodes: List<String>, rate: (String, String) -> Double?) {
     var pickPair by remember { mutableStateOf(false) }
     var newPair by remember { mutableStateOf<Pair<String, String>?>(null) }
     val timeFmt = DateTimeFormatter.ofPattern("dd.MM., HH:mm")
+    // v2.42: Benachrichtigungen aus? Beim Zurückkehren aus den Android-Einstellungen neu prüfen
+    var deliverable by remember { mutableStateOf(RateAlerts.canDeliver(context)) }
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        deliverable = RateAlerts.canDeliver(context)
+        onPauseOrDispose { }
+    }
+    val showNotifyOff = !deliverable && list.any { it.enabled }
 
     Column(
         Modifier
@@ -346,6 +435,10 @@ fun AlertsCard(myCodes: List<String>, rate: (String, String) -> Double?) {
                     .fillMaxWidth()
                     .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
             ) {
+                if (showNotifyOff) {
+                    NotifyOffBox { openNotificationSettings(context) }
+                    Spacer(Modifier.height(10.dp))
+                }
                 if (list.isEmpty()) {
                     Text(tr(S.ALERT_EMPTY), color = AppColors.TextGray, fontSize = 13.5.sp, lineHeight = 19.sp)
                 }
@@ -355,6 +448,7 @@ fun AlertsCard(myCodes: List<String>, rate: (String, String) -> Double?) {
                             "%s", Instant.ofEpochMilli(a.firedAt).atZone(ZoneId.systemDefault()).format(timeFmt)
                         )
                         !a.enabled -> tr(S.ALERT_OFF)
+                        a.waiting -> tr(S.ALERT_WAITING)
                         a.once -> tr(S.ALERT_ACTIVE_ONCE)
                         else -> tr(S.ALERT_ACTIVE_REPEAT)
                     }
