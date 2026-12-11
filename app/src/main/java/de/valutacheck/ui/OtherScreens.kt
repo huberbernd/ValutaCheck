@@ -449,9 +449,9 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                     .padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Filled.Tune, null, tint = AppColors.GreenLight)
+                Icon(Icons.Filled.Tune, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
                 Spacer(Modifier.width(12.dp))
-                Text(tr(S.SYSTEM_SETTINGS), color = AppColors.OnRow, fontSize = 17.sp, modifier = Modifier.weight(1f))
+                Text(tr(S.SYSTEM_SETTINGS), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg), fontSize = 17.sp, modifier = Modifier.weight(1f))
                 Icon(
                     if (systemOpen) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
                     null, tint = AppColors.TextGray
@@ -701,7 +701,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Kopfzeile „Theme bearbeiten“ bleibt immer lesbar, auch bei verstellten Farben
-                Icon(Icons.Filled.Palette, null, tint = AppColors.readableOn(AppColors.GreenLight, AppColors.CardBg))
+                Icon(Icons.Filled.Palette, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
                 Spacer(Modifier.width(12.dp))
                 Text(
                     tr(S.THEME_EDIT), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg),
@@ -796,14 +796,14 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                 HexColorRow(tr(S.BG_COLOR), state.hexBg, AppColors.MainBg) {
                     vm.setHex(ConverterViewModel.HexTarget.BG, it)
                 }
-                HexColorRow(tr(S.ROWS), state.hexRow, AppColors.RowDark) {
+                HexColorRow(tr(S.ROWS), state.hexRow, AppColors.MainRowDark) {
                     vm.setHex(ConverterViewModel.HexTarget.ROW, it)
                 }
                 HexColorRow(tr(S.KEYPAD), state.hexKey, AppColors.KeyBg) {
                     vm.setHex(ConverterViewModel.HexTarget.KEY, it)
                 }
                 // Textfarbe: Währungen/Beträge, Tastenzahlen, Schnellwahlzahlen
-                HexColorRow(tr(S.TEXT_COLOR), state.hexText, AppColors.RowText) {
+                HexColorRow(tr(S.TEXT_COLOR), state.hexText, AppColors.MainRowText) {
                     vm.setHex(ConverterViewModel.HexTarget.TEXT, it)
                 }
                 // Hintergrund nur der Einstellungsseite (leer = Standard Schwarz)
@@ -991,9 +991,9 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                             .padding(horizontal = 16.dp, vertical = 16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Filled.Favorite, null, tint = AppColors.GreenLight)
+                        Icon(Icons.Filled.Favorite, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
                         Spacer(Modifier.width(12.dp))
-                        Text(tr(S.SUPPORT), color = AppColors.OnRow, fontSize = 17.sp, modifier = Modifier.weight(1f))
+                        Text(tr(S.SUPPORT), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg), fontSize = 17.sp, modifier = Modifier.weight(1f))
                         Icon(
                             if (supportOpen) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
                             null, tint = AppColors.TextGray
@@ -1026,9 +1026,9 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                     .padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Filled.Info, null, tint = AppColors.GreenLight)
+                Icon(Icons.Filled.Info, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
                 Spacer(Modifier.width(12.dp))
-                Text(tr(S.ABOUT), color = AppColors.OnRow, fontSize = 17.sp, modifier = Modifier.weight(1f))
+                Text(tr(S.ABOUT), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg), fontSize = 17.sp, modifier = Modifier.weight(1f))
                 Icon(
                     if (aboutOpen) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
                     null, tint = AppColors.TextGray
@@ -1399,7 +1399,7 @@ private fun UpdateCard(vm: ConverterViewModel) {
                 st is de.valutacheck.data.InstallState.Ready -> Icon(Icons.Filled.CheckCircle, null, tint = accent)
                 checking -> CircularProgressIndicator(Modifier.size(20.dp), color = accent, strokeWidth = 2.dp)
                 u != null -> Icon(Icons.Filled.Download, null, tint = accent)
-                else -> Icon(Icons.Filled.CheckCircle, null, tint = AppColors.GreenLight)
+                else -> Icon(Icons.Filled.CheckCircle, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
             }
         }
         Spacer(Modifier.width(12.dp))
@@ -1439,7 +1439,7 @@ private fun UpdateCard(vm: ConverterViewModel) {
                         color = AppColors.TextGray, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp)
                     )
                 }
-                else -> Text(tr(S.UP_TO_DATE), color = AppColors.OnRow, fontSize = 17.sp, maxLines = 2)
+                else -> Text(tr(S.UP_TO_DATE), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg), fontSize = 17.sp, maxLines = 2)
             }
         }
     }

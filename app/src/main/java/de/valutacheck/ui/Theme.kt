@@ -128,8 +128,18 @@ object AppColors {
     val Bg: Color get() = if (fixedBg) SettingsBg else MainBg
     /** Hintergrund der Einstellungsseite: eigene Hex-Farbe oder Standard */
     val SettingsBg: Color get() = customSettingsBg ?: ThemeOptions.backgrounds.getOrElse(DEFAULT_BG) { ThemeOptions.backgrounds[0] }.bg
-    val RowDark: Color get() = customRow ?: style.rowDark
-    val RowActive: Color get() = customRow?.let { shift(it, 0.08f) } ?: style.rowActive
+    /** Standard-Stil (Schwarz) – gilt auf der Einstellungsseite für Zeilen/Felder, egal welches Theme gewählt ist */
+    private val defaultStyle: BgStyle
+        get() = ThemeOptions.backgrounds.getOrElse(DEFAULT_BG) { ThemeOptions.backgrounds[0] }
+    /** Vom Nutzer gewählte Zeilenfarbe (Hauptseite, Vorschau im Farbfeld) */
+    val MainRowDark: Color get() = customRow ?: style.rowDark
+    /** Text-/Zahlenfarbe der Hauptseite (Vorschau im Farbfeld „Textfarbe“) */
+    val MainRowText: Color get() = customText ?: onColor(MainRowDark)
+    // v2.34: Auf der Einstellungsseite bleiben Zeilen und Felder dunkel (Standard). Sonst wurden bei hellen
+    // Zeilenfarben (z. B. Vorlage „Hell“) die Titel dunkel auf dunkler Karte und damit unsichtbar.
+    val RowDark: Color get() = if (fixedBg) defaultStyle.rowDark else MainRowDark
+    val RowActive: Color get() = if (fixedBg) defaultStyle.rowActive
+        else customRow?.let { shift(it, 0.08f) } ?: style.rowActive
     val KeyBg: Color get() = customKey ?: style.key
     /** Abgesetzte Karten in den Einstellungen (zwischen Hintergrund und Zeilenfarbe) */
     val CardBg: Color get() = customCard ?: Color(0xFF161616)
