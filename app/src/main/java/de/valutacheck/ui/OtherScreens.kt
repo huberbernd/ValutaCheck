@@ -83,6 +83,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -211,6 +212,10 @@ fun PickerScreen(
      * „Fertig · n Währungen“ unten übernimmt die Auswahl (Zurück bricht ab).
      */
     onDone: ((List<String>) -> Unit)? = null,
+    /** Mehrfachauswahl: höchstens so viele (v2.45: Vergleich max. 6), übrige werden blass */
+    maxCount: Int = Int.MAX_VALUE,
+    /** Mehrfachauswahl: „Fertig“ auch ohne Auswahl (Vergleich darf leer sein) */
+    allowEmpty: Boolean = false,
 ) {
     var query by remember { mutableStateOf("") }
     val multi = onDone != null
@@ -218,8 +223,9 @@ fun PickerScreen(
     val draft = remember { androidx.compose.runtime.mutableStateListOf<String>().apply { addAll(selected) } }
     val rowSelected: List<String> = if (multi) draft else selected
     val rowClick: (String) -> Unit = if (multi) { code ->
-        if (code in draft) draft.remove(code) else draft.add(code)
+        if (code in draft) draft.remove(code) else if (draft.size < maxCount) draft.add(code)
     } else onPick
+    val full = multi && draft.size >= maxCount
     var tab by remember { mutableIntStateOf(0) }   // 0 = Währungen, 1 = Krypto
     Scaffold(
         containerColor = AppColors.Bg,
@@ -279,7 +285,7 @@ fun PickerScreen(
                     c.name.contains(q, ignoreCase = true) ||
                     Currencies.displayName(c.code, loc).contains(q, ignoreCase = true)
             // Mehrfachauswahl: Gewählte rücken nach oben (in Reihenfolge der Auswahl), sonst die angehefteten
-            val top = if (multi) draft.toList() else pinned
+            val top = if (multi) draft.toList() + pinned.filter { it !in draft } else pinned
             fun sortPinned(l: List<de.valutacheck.data.CurrencyInfo>) =
                 if (top.isEmpty()) l
                 else l.sortedBy { c -> top.indexOf(c.code).let { i -> if (i < 0) Int.MAX_VALUE else i } }
@@ -295,7 +301,7 @@ fun PickerScreen(
                 contentPadding = PaddingValues(bottom = 24.dp)
             ) {
                 items(list, key = { it.code }) { c ->
-                    Box(Modifier.animateItem()) { Column { PickerRow(c, available, rowSelected, rowClick, multi) } }
+                    Box(Modifier.animateItem()) { Column { PickerRow(c, available, rowSelected, rowClick, multi, dim = full && c.code !in draft) } }
                 }
                 if (others.isNotEmpty()) {
                     item(key = "other_header") {
@@ -307,12 +313,12 @@ fun PickerScreen(
                         )
                     }
                     items(others, key = { "o_" + it.code }) { c ->
-                        Box(Modifier.animateItem()) { Column { PickerRow(c, available, rowSelected, rowClick, multi) } }
+                        Box(Modifier.animateItem()) { Column { PickerRow(c, available, rowSelected, rowClick, multi, dim = full && c.code !in draft) } }
                     }
                 }
             }
             if (onDone != null) {
-                val enough = draft.isNotEmpty()
+                val enough = allowEmpty || draft.isNotEmpty()
                 Column(
                     Modifier
                         .fillMaxWidth()
@@ -349,6 +355,8 @@ private fun PickerRow(
     selected: List<String>,
     onPick: (String) -> Unit,
     multi: Boolean = false,
+    /** v2.45: Höchstzahl erreicht – Zeile blass und nicht antippbar */
+    dim: Boolean = false,
 ) {
     val loc = I18n.locale
     val missing = available != null && c.code !in available
@@ -357,7 +365,8 @@ private fun PickerRow(
         Modifier
             .fillMaxWidth()
             .then(if (multi && isSel) Modifier.background(AppColors.GreenLight.copy(alpha = 0.10f)) else Modifier)
-            .clickable { onPick(c.code) }
+            .clickable(enabled = !dim) { onPick(c.code) }
+            .alpha(if (dim) 0.35f else 1f)
             .padding(horizontal = 16.dp, vertical = 10.3.dp),   // 5 % geringerer Zeilenabstand
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -1763,12 +1772,17 @@ fun ChartScreen(
             available = null,
             title = tr(S.ADD_CURRENCY),
             onBack = { showAddDialog = false },
-            onPick = { code ->
-                if (code != t && code !in compareCodes && compareCodes.size < COMPARE_MAX) compareCodes.add(code)
-                showAddDialog = false
-            },
+            onPick = { },
             pinned = myCodes,
             exclude = setOf(t),
+            // v2.45: Mehrfachauswahl wie auf der Hauptseite, höchstens COMPARE_MAX
+            onDone = { codes ->
+                compareCodes.clear()
+                compareCodes.addAll(codes.filter { it != t }.distinct().take(COMPARE_MAX))
+                showAddDialog = false
+            },
+            maxCount = COMPARE_MAX,
+            allowEmpty = true,
         )
         return
     }
