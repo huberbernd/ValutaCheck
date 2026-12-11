@@ -121,6 +121,181 @@ object CompareExport {
         return bmp
     }
 
+    /**
+     * v2.35: Einzelner Chart als Bild – Währungspaar, Zeitraum, aktueller Kurs mit Veränderung,
+     * Verlauf (absolute Kurse) und Hoch/Tief/Schnitt. Gleicher Stil wie der Vergleich.
+     */
+    fun renderSingle(
+        ctx: Context,
+        portrait: Boolean,
+        base: String,
+        target: String,
+        periodText: String,
+        accent: Int,
+        points: List<Pair<LocalDate, Double>>,
+        decimals: Int,
+    ): Bitmap {
+        val w: Int
+        val h: Int
+        if (portrait) {
+            w = (360 * PX).toInt()
+            h = ((16 + 28 + 34 + 20 + 40 + 16 + 240 + 40 + 40) * PX).toInt()
+        } else {
+            w = (640 * PX).toInt()
+            h = (360 * PX).toInt()
+        }
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        c.drawColor(BG)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        val pad = 16 * PX
+        val logo = 28 * PX
+        val top = 16 * PX
+        val values = points.map { it.second }
+        val last = values.lastOrNull() ?: 0.0
+        val change = if (values.size >= 2 && values.first() != 0.0) (last / values.first() - 1) * 100 else 0.0
+        fun num(v: Double) = Fmt.number(v, decimals, fixed = true)
+        val title = "$base → $target"
+        val rateStr = num(last) + " " + target
+        val pctStr = pctText(change)
+        val pctColor = if (change >= 0) UP else DOWN
+        val stats = listOf(
+            tr(S.HIGH) to num(values.maxOrNull() ?: 0.0),
+            tr(S.LOW) to num(values.minOrNull() ?: 0.0),
+            tr(S.AVG) to num(if (values.isEmpty()) 0.0 else values.average()),
+        )
+        val source = tr(S.SOURCE) + ": " + tr(S.MARKET) + " · " + tr(S.NO_WARRANTY)
+        val today = LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+
+        drawLogo(ctx, c, pad, top, logo)
+        text(c, p, "ValutaCheck", pad + logo + 10 * PX, top + logo * 0.7f, 16 * PX, WHITE, bold = true)
+
+        if (portrait) {
+            var y = top + logo + 34 * PX
+            text(c, p, title, pad, y, 21 * PX, WHITE, bold = true, maxWidth = w - 2 * pad)
+            y += 20 * PX
+            text(c, p, periodText, pad, y, 13 * PX, GRAY, maxWidth = w - 2 * pad)
+            y += 34 * PX
+            text(c, p, rateStr, pad, y, 24 * PX, WHITE, bold = true, maxWidth = w - 2 * pad - 80 * PX)
+            textRight(c, p, pctStr, w - pad, y, 15 * PX, pctColor, bold = true)
+            y += 16 * PX
+            val chart = RectF(pad, y, w - pad, y + 240 * PX)
+            drawSingleChart(c, p, chart, points, accent, decimals)
+            y = chart.bottom + 28 * PX
+            drawStats(c, p, pad, w - pad, y, stats)
+            y += 14 * PX
+            p.color = LINE
+            c.drawRect(0f, y, w.toFloat(), y + PX, p)
+            val fy = h - 16 * PX
+            text(c, p, source, pad, fy, 10 * PX, GRAY, maxWidth = w - 2 * pad - 70 * PX)
+            textRight(c, p, today, w - pad, fy, 10 * PX, GRAY)
+        } else {
+            val nameW = measure(p, "ValutaCheck", 16 * PX, true)
+            val tx = pad + logo + 10 * PX + nameW + 16 * PX
+            val periodW = measure(p, periodText, 12 * PX, false)
+            text(c, p, title, tx, top + logo * 0.7f, 16 * PX, WHITE, bold = true, maxWidth = w - pad - periodW - 16 * PX - tx)
+            textRight(c, p, periodText, w - pad, top + logo * 0.7f, 12 * PX, GRAY)
+            val chart = RectF(pad, top + logo + 14 * PX, pad + 420 * PX, h - 34 * PX)
+            drawSingleChart(c, p, chart, points, accent, decimals)
+            val rx = chart.right + 18 * PX
+            val rr = w - pad
+            var y = chart.top + 30 * PX
+            text(c, p, rateStr, rx, y, 20 * PX, WHITE, bold = true, maxWidth = rr - rx)
+            y += 24 * PX
+            text(c, p, pctStr, rx, y, 15 * PX, pctColor, bold = true)
+            y += 34 * PX
+            stats.forEach { (label, v) ->
+                text(c, p, label, rx, y, 12 * PX, GRAY)
+                textRight(c, p, v, rr, y, 13 * PX, WHITE, bold = true)
+                y += 26 * PX
+            }
+            val fy = h - 13 * PX
+            text(c, p, source, pad, fy, 10 * PX, GRAY, maxWidth = w - 2 * pad - 80 * PX)
+            textRight(c, p, today, w - pad, fy, 10 * PX, GRAY)
+        }
+        return bmp
+    }
+
+    private fun drawStats(c: Canvas, p: Paint, left: Float, right: Float, y: Float, stats: List<Pair<String, String>>) {
+        val colW = (right - left) / stats.size
+        stats.forEachIndexed { i, (label, v) ->
+            val x = left + colW * i
+            text(c, p, label, x, y - 16 * PX, 11 * PX, GRAY)
+            text(c, p, v, x, y, 14 * PX, WHITE, bold = true, maxWidth = colW - 6 * PX)
+        }
+    }
+
+    private fun drawSingleChart(
+        c: Canvas, p: Paint, r: RectF, points: List<Pair<LocalDate, Double>>, accent: Int, decimals: Int,
+    ) {
+        p.style = Paint.Style.FILL
+        p.color = CARD
+        c.drawRoundRect(r, 14 * PX, 14 * PX, p)
+        if (points.size < 2) return
+        val labelW = points.maxOf { measure(p, Fmt.number(it.second, decimals, fixed = true), 10 * PX, false) }
+        val area = RectF(r.left + 10 * PX, r.top + 12 * PX, r.right - labelW - 14 * PX, r.bottom - 28 * PX)
+        val x0 = points.first().first.toEpochDay()
+        val x1 = points.last().first.toEpochDay().coerceAtLeast(x0 + 1)
+        val mn = points.minOf { it.second }
+        val mx = points.maxOf { it.second }
+        val range = (mx - mn).takeIf { it > 0 } ?: (mx.coerceAtLeast(1e-9) * 0.01)
+        val lo = mn - range * 0.08
+        val hi = mx + range * 0.08
+        fun y(v: Double) = (area.bottom - (v - lo) / (hi - lo) * area.height()).toFloat()
+        fun x(d: Long) = (area.left + (d - x0).toDouble() / (x1 - x0) * area.width()).toFloat()
+
+        val step = (hi - lo) / 3
+        p.strokeWidth = PX * 0.6f
+        for (i in 0..3) {
+            val v = lo + step * i
+            p.color = GRID
+            p.style = Paint.Style.STROKE
+            c.drawLine(area.left, y(v), area.right, y(v), p)
+            p.style = Paint.Style.FILL
+            text(c, p, Fmt.number(v, decimals, fixed = true), area.right + 6 * PX, y(v) + 3.5f * PX, 10 * PX, GRAY)
+        }
+        val first = LocalDate.ofEpochDay(x0)
+        val span = x1 - x0
+        val fmt = DateTimeFormatter.ofPattern(
+            when {
+                span > 3 * 365 -> "yyyy"
+                span > 120 -> "MM.yy"
+                else -> "dd.MM."
+            }
+        )
+        p.style = Paint.Style.FILL
+        for (i in 0..3) {
+            val d = first.plusDays(span * i / 3)
+            val label = d.format(fmt)
+            val tw = measure(p, label, 10 * PX, false)
+            val lx = (x(d.toEpochDay()) - tw / 2).coerceIn(area.left, area.right - tw)
+            text(c, p, label, lx, r.bottom - 10 * PX, 10 * PX, GRAY)
+        }
+        // Fläche unter der Linie, leicht in Akzentfarbe
+        val path = Path()
+        points.forEachIndexed { i, (d, v) ->
+            val px = x(d.toEpochDay()); val py = y(v)
+            if (i == 0) path.moveTo(px, py) else path.lineTo(px, py)
+        }
+        val fill = Path(path).apply {
+            lineTo(x(points.last().first.toEpochDay()), area.bottom)
+            lineTo(x(points.first().first.toEpochDay()), area.bottom)
+            close()
+        }
+        p.style = Paint.Style.FILL
+        p.color = (accent and 0x00FFFFFF) or 0x22000000
+        c.drawPath(fill, p)
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 2.2f * PX
+        p.strokeCap = Paint.Cap.ROUND
+        p.strokeJoin = Paint.Join.ROUND
+        p.color = accent
+        c.drawPath(path, p)
+        p.style = Paint.Style.FILL
+        val (ld, lv) = points.last()
+        c.drawCircle(x(ld.toEpochDay()), y(lv), 3.2f * PX, p)
+    }
+
     private fun pct(l: ExportLine): Double = (l.points.last().second / l.points.first().second - 1) * 100
 
     private fun pctText(v: Double, digits: Int = 1): String {
@@ -298,7 +473,7 @@ object CompareExport {
     }
 
     private fun fileName(): String =
-        "ValutaCheck-Vergleich-" + java.time.LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".png"
+        "ValutaCheck-Chart-" + java.time.LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".png"
 
     /** Bild für das Teilen in den Cache schreiben (im Hintergrund aufrufen) */
     fun writeShareFile(ctx: Context, bmp: Bitmap): android.net.Uri {

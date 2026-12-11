@@ -449,9 +449,9 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                     .padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Filled.Tune, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
+                Icon(Icons.Filled.Tune, null, tint = AppColors.CardTitle)
                 Spacer(Modifier.width(12.dp))
-                Text(tr(S.SYSTEM_SETTINGS), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg), fontSize = 17.sp, modifier = Modifier.weight(1f))
+                Text(tr(S.SYSTEM_SETTINGS), color = AppColors.CardTitle, fontSize = 17.sp, modifier = Modifier.weight(1f))
                 Icon(
                     if (systemOpen) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
                     null, tint = AppColors.TextGray
@@ -701,10 +701,10 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Kopfzeile „Theme bearbeiten“ bleibt immer lesbar, auch bei verstellten Farben
-                Icon(Icons.Filled.Palette, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
+                Icon(Icons.Filled.Palette, null, tint = AppColors.CardTitle)
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    tr(S.THEME_EDIT), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg),
+                    tr(S.THEME_EDIT), color = AppColors.CardTitle,
                     fontSize = 17.sp, modifier = Modifier.weight(1f)
                 )
                 Icon(
@@ -991,9 +991,9 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                             .padding(horizontal = 16.dp, vertical = 16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Filled.Favorite, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
+                        Icon(Icons.Filled.Favorite, null, tint = AppColors.CardTitle)
                         Spacer(Modifier.width(12.dp))
-                        Text(tr(S.SUPPORT), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg), fontSize = 17.sp, modifier = Modifier.weight(1f))
+                        Text(tr(S.SUPPORT), color = AppColors.CardTitle, fontSize = 17.sp, modifier = Modifier.weight(1f))
                         Icon(
                             if (supportOpen) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
                             null, tint = AppColors.TextGray
@@ -1026,9 +1026,9 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                     .padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Filled.Info, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
+                Icon(Icons.Filled.Info, null, tint = AppColors.CardTitle)
                 Spacer(Modifier.width(12.dp))
-                Text(tr(S.ABOUT), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg), fontSize = 17.sp, modifier = Modifier.weight(1f))
+                Text(tr(S.ABOUT), color = AppColors.CardTitle, fontSize = 17.sp, modifier = Modifier.weight(1f))
                 Icon(
                     if (aboutOpen) Icons.Filled.ArrowDropUp else Icons.Filled.ArrowDropDown,
                     null, tint = AppColors.TextGray
@@ -1129,7 +1129,7 @@ private fun TemplateTile(t: ThemeTemplate, selected: Boolean, onClick: () -> Uni
         Spacer(Modifier.height(4.dp))
         Text(
             name, fontSize = 12.sp, maxLines = 1,
-            color = if (selected) AppColors.readableOn(AppColors.OnRow, AppColors.CardBg) else AppColors.CardHint,
+            color = if (selected) AppColors.CardTitle else AppColors.CardHint,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
         )
     }
@@ -1399,7 +1399,7 @@ private fun UpdateCard(vm: ConverterViewModel) {
                 st is de.valutacheck.data.InstallState.Ready -> Icon(Icons.Filled.CheckCircle, null, tint = accent)
                 checking -> CircularProgressIndicator(Modifier.size(20.dp), color = accent, strokeWidth = 2.dp)
                 u != null -> Icon(Icons.Filled.Download, null, tint = accent)
-                else -> Icon(Icons.Filled.CheckCircle, null, tint = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg))
+                else -> Icon(Icons.Filled.CheckCircle, null, tint = AppColors.CardTitle)
             }
         }
         Spacer(Modifier.width(12.dp))
@@ -1439,7 +1439,7 @@ private fun UpdateCard(vm: ConverterViewModel) {
                         color = AppColors.TextGray, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp)
                     )
                 }
-                else -> Text(tr(S.UP_TO_DATE), color = AppColors.readableOn(AppColors.OnRow, AppColors.CardBg), fontSize = 17.sp, maxLines = 2)
+                else -> Text(tr(S.UP_TO_DATE), color = AppColors.CardTitle, fontSize = 17.sp, maxLines = 2)
             }
         }
     }
@@ -1698,16 +1698,24 @@ fun ChartScreen(
     val exportPeriod = periodText
     /** Bild im Hintergrund zeichnen, dann [action] ausführen (Dateizugriffe darin im Hintergrund) */
     fun withExportBitmap(action: suspend (android.graphics.Bitmap) -> Unit) {
-        val lines = compareCodes.filter { it != t }.mapNotNull { code ->
-            compareData[code]?.let { ExportLine(code, compareColor(compareCodes.indexOf(code)).toArgb(), it) }
+        if (exportBusy) return
+        // v2.35: Im Vergleich alle Linien, im normalen Chart der einzelne Verlauf
+        val render: () -> android.graphics.Bitmap
+        if (compare) {
+            val lines = compareCodes.filter { it != t }.mapNotNull { code ->
+                compareData[code]?.let { ExportLine(code, compareColor(compareCodes.indexOf(code)).toArgb(), it) }
+            }
+            if (lines.isEmpty()) return
+            render = { CompareExport.render(context, exportPortrait, t, exportPeriod, accentArgb, lines) }
+        } else {
+            val pts = points?.takeIf { it.size >= 2 } ?: return
+            val bb = b; val tt = t; val dec = shownDecimals
+            render = { CompareExport.renderSingle(context, exportPortrait, bb, tt, exportPeriod, accentArgb, pts, dec) }
         }
-        if (lines.isEmpty() || exportBusy) return
         exportBusy = true
         scope.launch {
             val bmp = runCatching {
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
-                    CompareExport.render(context, exportPortrait, t, exportPeriod, accentArgb, lines)
-                }
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { render() }
             }.getOrNull()
             exportBusy = false
             if (bmp != null) action(bmp)
@@ -1750,6 +1758,19 @@ fun ChartScreen(
         containerColor = AppColors.Bg,
         topBar = {
             AppTopBar("$b → $t", onBack, onTitleClick = { showPairSheet = true }) {
+                // v2.35: Reihenfolge von rechts: Vergleich ganz rechts, links daneben Teilen/Speichern,
+                // nur im normalen Chart weiter links das Wechsel-Symbol
+                if (!compare) {
+                    IconButton(onClick = { inverted = !inverted }) {
+                        Icon(Icons.Filled.SwapHoriz, tr(S.SWAP))
+                    }
+                }
+                IconButton(
+                    onClick = { showExport = true },
+                    enabled = if (compare) compareData.isNotEmpty() else (points?.size ?: 0) >= 2
+                ) {
+                    Icon(Icons.Filled.Share, tr(S.EXPORT_TITLE))
+                }
                 IconButton(onClick = {
                     onCompareChange(!compare)
                 }) {
@@ -1763,20 +1784,6 @@ fun ChartScreen(
                             CompareIcon, tr(S.COMPARE),
                             tint = if (compare) AppColors.GreenLight else AppColors.OnBg
                         )
-                    }
-                }
-                // Teilen ganz rechts, Vergleichs-Symbol bleibt an derselben Stelle wie im normalen Chart
-                if (compare) {
-                    IconButton(
-                        onClick = { showExport = true },
-                        enabled = compareData.isNotEmpty()
-                    ) {
-                        Icon(Icons.Filled.Share, tr(S.EXPORT_TITLE))
-                    }
-                }
-                if (!compare) {
-                    IconButton(onClick = { inverted = !inverted }) {
-                        Icon(Icons.Filled.SwapHoriz, tr(S.SWAP))
                     }
                 }
             }
@@ -2113,7 +2120,7 @@ fun ChartScreen(
                     .padding(start = 20.dp, end = 20.dp, bottom = 28.dp)
             ) {
                 Text(tr(S.EXPORT_TITLE), color = AppColors.OnRow, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                Text(tr(S.EXPORT_SUB), color = AppColors.TextGray, fontSize = 13.sp)
+                if (compare) Text(tr(S.EXPORT_SUB), color = AppColors.TextGray, fontSize = 13.sp)
                 Spacer(Modifier.height(14.dp))
                 // Format: Hoch- oder Querformat
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

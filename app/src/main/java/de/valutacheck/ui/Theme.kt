@@ -175,6 +175,14 @@ object AppColors {
     fun readableOn(fg: Color, bg: Color, fallback: Color = onColor(bg)): Color =
         if (contrast(fg, bg) >= 3f) fg else fallback
 
+    /**
+     * v2.35: Titel und Symbole der Einstellungskarten folgen der Akzentfarbe.
+     * Bei hellen Vorlagen (z. B. „Hell“) bleiben sie weiß, weil die Einstellungsseite immer dunkel ist.
+     */
+    val CardTitle: Color get() =
+        if (MainBg.luminance() > 0.5f || MainRowDark.luminance() > 0.5f) onColor(CardBg)
+        else readableOn(GreenLight, CardBg)
+
     /** Grauer Hinweistext auf einer Karte, falls [TextGray] dort nicht lesbar ist */
     val CardHint: Color get() = if (CardBg.luminance() > 0.5f) Color(0xFF5E5E63) else Color(0xFF9A9A9E)
 
