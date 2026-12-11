@@ -629,7 +629,8 @@ private fun CurrencyRow(
 ) {
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
-    // Nach links wischen = entfernen. Nach rechts bleibt frei (Wechsel zu den Einstellungen).
+    // v2.25: Nach rechts wischen = entfernen. Nach links geht an den Bildschirm-Wechsel (Chart);
+    // die Einstellungen öffnen sich mit Wischen nach rechts außerhalb der Zeilen.
     val swipe = remember(code) { androidx.compose.animation.core.Animatable(0f) }
     var widthPx by remember { mutableStateOf(1f) }
     val canRemoveState = androidx.compose.runtime.rememberUpdatedState(canRemove)
@@ -645,26 +646,26 @@ private fun CurrencyRow(
                     val down = awaitFirstDown(requireUnconsumed = false)
                     var start: androidx.compose.ui.input.pointer.PointerInputChange? = null
                     start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
-                        // nur Wischen nach links übernehmen, nach rechts geht an den Bildschirm-Wechsel
-                        if (over < 0f || swipe.value < 0f) {
+                        // nur Wischen nach rechts übernehmen, nach links geht an den Bildschirm-Wechsel
+                        if (over > 0f || swipe.value > 0f) {
                             change.consume()
-                            scope.launch { swipe.snapTo((swipe.value + over).coerceAtMost(0f)) }
+                            scope.launch { swipe.snapTo((swipe.value + over).coerceAtLeast(0f)) }
                         }
                     }
                     if (start != null) {
                         val ok = horizontalDrag(start.id) { change ->
-                            val nx = (swipe.value + change.positionChange().x).coerceIn(-widthPx, 0f)
+                            val nx = (swipe.value + change.positionChange().x).coerceIn(0f, widthPx)
                             change.consume()
-                            scope.launch { swipe.snapTo(if (canRemoveState.value) nx else nx.coerceAtLeast(-widthPx * 0.15f)) }
+                            scope.launch { swipe.snapTo(if (canRemoveState.value) nx else nx.coerceAtMost(widthPx * 0.15f)) }
                         }
-                        val remove = ok && canRemoveState.value && swipe.value < -widthPx * 0.35f
+                        val remove = ok && canRemoveState.value && swipe.value > widthPx * 0.35f
                         scope.launch {
                             if (remove) {
                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                swipe.animateTo(-widthPx, androidx.compose.animation.core.tween(150))
+                                swipe.animateTo(widthPx, androidx.compose.animation.core.tween(150))
                                 onRemoveState.value()
                             } else {
-                                if (!canRemoveState.value && swipe.value < -widthPx * 0.1f) onRemoveState.value() // Hinweis „mindestens zwei“
+                                if (!canRemoveState.value && swipe.value > widthPx * 0.1f) onRemoveState.value() // Hinweis „mindestens zwei“
                                 swipe.animateTo(0f)
                             }
                         }
@@ -674,12 +675,12 @@ private fun CurrencyRow(
     ) {
         // rote Fläche „Entfernen 🗑“ hinter der Zeile
         Row(
-            Modifier.align(Alignment.CenterEnd).padding(end = 18.dp),
+            Modifier.align(Alignment.CenterStart).padding(start = 18.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(tr(S.REMOVE), color = Color(0xFFFFB3B3), fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.width(6.dp))
             Icon(Icons.Filled.Delete, null, tint = Color(0xFFFFB3B3), modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(tr(S.REMOVE), color = Color(0xFFFFB3B3), fontSize = 14.sp, fontWeight = FontWeight.Bold)
         }
         Box(Modifier.fillMaxSize().graphicsLayer { translationX = swipe.value }) {
         Row(
