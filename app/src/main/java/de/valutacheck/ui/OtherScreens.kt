@@ -221,13 +221,17 @@ fun PickerScreen(
     maxCount: Int = Int.MAX_VALUE,
     /** Mehrfachauswahl: „Fertig“ auch ohne Auswahl (Vergleich darf leer sein) */
     allowEmpty: Boolean = false,
+    /** v2.64: Aussehen wie die Mehrfachauswahl, aber nur eine Währung (Antippen setzt den Haken um) */
+    singlePick: Boolean = false,
 ) {
     var query by remember { mutableStateOf("") }
     val multi = onDone != null
     // Entwurf der Auswahl: bisherige in alter Reihenfolge, neue werden hinten angehängt
     val draft = remember { androidx.compose.runtime.mutableStateListOf<String>().apply { addAll(selected) } }
     val rowSelected: List<String> = if (multi) draft else selected
-    val rowClick: (String) -> Unit = if (multi) { code ->
+    val rowClick: (String) -> Unit = if (multi && singlePick) { code ->
+        draft.clear(); draft.add(code)
+    } else if (multi) { code ->
         if (code in draft) draft.remove(code) else if (draft.size < maxCount) draft.add(code)
     } else onPick
     val full = multi && draft.size >= maxCount
@@ -3029,13 +3033,16 @@ internal fun PairSheet(
             onDismissRequest = { showAll = false },
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
         ) {
+            // v2.64: gleicher Stil wie die +-Seite (Kreise, Zahlen in den Reitern, „Fertig“), eine Währung
             PickerScreen(
                 selected = listOf(if (side == 0) from else to),
                 available = null,
                 title = tr(S.CURRENCY_PAIR),
                 onBack = { showAll = false },
-                onPick = { code -> pick(code); showAll = false },
+                onPick = { },
                 pinned = myCodes,
+                onDone = { codes -> codes.firstOrNull()?.let { pick(it) }; showAll = false },
+                singlePick = true,
             )
         }
     }
