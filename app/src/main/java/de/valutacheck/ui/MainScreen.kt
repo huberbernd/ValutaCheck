@@ -394,7 +394,7 @@ fun MainScreen(
                                 code = code,
                                 rowHeight = rowHeight,
                                 valueText = text,
-                                placeholder = if (active) Fmt.inputPlaceholder(state.input, state.decimals) else "",
+                                placeholder = if (active) Fmt.inputPlaceholder(state.input, state.decimals, state.wholeNoComma) else "",
                                 scale = state.textScale,
                                 active = active,
                                 afterFee = state.afterFeeFor(i)?.let {

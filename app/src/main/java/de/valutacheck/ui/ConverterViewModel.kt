@@ -31,6 +31,8 @@ data class UiState(
     val keypadVisible: Boolean = true,
     val calcMode: Boolean = false,
     val decimals: Int = 4,
+    /** Ganze Zahlen in der Eingabezeile ohne Komma/blasse Nachkommastellen */
+    val wholeNoComma: Boolean = true,
     val source: String = RateSources.MARKET,
     val autoRefresh: Boolean = true,
     val prefetchWifi: Boolean = true,
@@ -213,6 +215,7 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
             input = input,
             snapshot = repo.loadCached(),
             decimals = prefs.getInt("decimals", 4),
+            wholeNoComma = prefs.getBoolean("wholeNoComma", true),
             source = RateSources.normalize(prefs.getString("source", RateSources.MARKET)),
             autoRefresh = prefs.getBoolean("autoRefresh", true),
             prefetchWifi = prefs.getBoolean("prefetchWifi", true),
@@ -246,6 +249,7 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
         "active" to s.activeIndex,
         "input" to s.input,
         "decimals" to s.decimals,
+        "wholeNoComma" to s.wholeNoComma,
         "source" to s.source,
         "autoRefresh" to s.autoRefresh,
         "prefetchWifi" to s.prefetchWifi,
@@ -712,6 +716,7 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
     // ---------- Einstellungen ----------
 
     fun setDecimals(d: Int) = set { it.copy(decimals = d) }
+    fun setWholeNoComma(b: Boolean) = set { it.copy(wholeNoComma = b) }
 
     fun setAutoRefresh(b: Boolean) = set { it.copy(autoRefresh = b) }
     fun setPrefetchWifi(b: Boolean) = set { it.copy(prefetchWifi = b) }

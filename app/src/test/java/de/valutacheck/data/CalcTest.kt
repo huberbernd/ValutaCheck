@@ -70,6 +70,8 @@ class CalcTest {
         assertEquals("", Fmt.inputPlaceholder("100.1234", 3))
         assertEquals("", Fmt.inputPlaceholder("100", 0))
         assertEquals("", Fmt.inputPlaceholder("100" + Expr.PLUS + "5", 3))
+        assertEquals("", Fmt.inputPlaceholder("100", 3, wholeNoComma = true))
+        assertEquals("00", Fmt.inputPlaceholder("100.5", 3, wholeNoComma = true))
     }
 
     @Test
