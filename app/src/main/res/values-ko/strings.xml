@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">목록</string>
+    <string name="widget_calc_label">빠른 계산기</string>
+    <string name="widget_compact_label">컴팩트</string>
+    <string name="widget_list_desc">높이에 따라 목록의 통화 2~7개, 큰 새로고침 버튼 포함.</string>
+    <string name="widget_calc_desc">상위 통화(높이에 따라 2~7개)와 둥근 빠른 버튼 4개.</string>
+    <string name="widget_compact_desc">목록의 통화 2개와 새로고침 버튼(3×1 권장) – 높이면 최대 7개.</string>
+    <string name="widget_refresh">새로고침</string>
+</resources>

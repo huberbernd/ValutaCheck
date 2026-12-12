@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Liste</string>
+    <string name="widget_calc_label">Hızlı hesap makinesi</string>
+    <string name="widget_compact_label">Kompakt</string>
+    <string name="widget_list_desc">Yüksekliğe göre listenizden 2 ila 7 para birimi, büyük yenileme düğmesiyle.</string>
+    <string name="widget_calc_desc">İlk para birimleriniz (yüksekliğe göre 2 ila 7) dört yuvarlak hızlı değer düğmesiyle.</string>
+    <string name="widget_compact_desc">Listenizden iki para birimi ve yenileme düğmesi (en iyi 3×1) – 7 taneye kadar görmek için uzatın.</string>
+    <string name="widget_refresh">Yenile</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Sąrašas</string>
+    <string name="widget_calc_label">Greitasis skaičiuotuvas</string>
+    <string name="widget_compact_label">Kompaktiškas</string>
+    <string name="widget_list_desc">Nuo 2 iki 7 jūsų sąrašo valiutų pagal aukštį, su dideliu atnaujinimo mygtuku.</string>
+    <string name="widget_calc_desc">Pirmosios jūsų valiutos (nuo 2 iki 7 pagal aukštį) su keturiais apvaliais greitaisiais mygtukais.</string>
+    <string name="widget_compact_desc">Dvi sąrašo valiutos su atnaujinimo mygtuku (geriausia 3×1) – ištempkite aukštyn, kad būtų iki 7.</string>
+    <string name="widget_refresh">Atnaujinti</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">רשימה</string>
+    <string name="widget_calc_label">מחשבון מהיר</string>
+    <string name="widget_compact_label">קומפקטי</string>
+    <string name="widget_list_desc">2 עד 7 מטבעות מהרשימה שלך לפי הגובה, עם כפתור רענון גדול.</string>
+    <string name="widget_calc_desc">המטבעות הראשונים שלך (2 עד 7 לפי הגובה) עם ארבעה כפתורים עגולים לערכים מהירים.</string>
+    <string name="widget_compact_desc">שני מטבעות מהרשימה שלך עם כפתור רענון (הכי טוב 3×1) – הגדל לגובה כדי להציג עד 7.</string>
+    <string name="widget_refresh">רענון</string>
+</resources>

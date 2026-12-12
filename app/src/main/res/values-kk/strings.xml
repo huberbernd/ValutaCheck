@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Тізім</string>
+    <string name="widget_calc_label">Жылдам калькулятор</string>
+    <string name="widget_compact_label">Ықшам</string>
+    <string name="widget_list_desc">Биіктігіне қарай тізіміңізден 2-ден 7-ге дейін валюта, үлкен жаңарту түймесімен.</string>
+    <string name="widget_calc_desc">Алғашқы валюталарыңыз (биіктігіне қарай 2-ден 7-ге дейін) төрт дөңгелек жылдам түймемен.</string>
+    <string name="widget_compact_desc">Тізіміңізден екі валюта жаңарту түймесімен (ең жақсысы 3×1) – 7-ге дейін көрсету үшін биіктетіңіз.</string>
+    <string name="widget_refresh">Жаңарту</string>
+</resources>

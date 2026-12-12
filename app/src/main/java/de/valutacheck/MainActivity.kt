@@ -47,6 +47,8 @@ class MainActivity : ComponentActivity() {
         AppColors.accentIndex = prefs.getInt("accent", de.valutacheck.ui.DEFAULT_ACCENT)
         AppColors.bgIndex = prefs.getInt("bgStyle", de.valutacheck.ui.DEFAULT_BG)
         I18n.lang = prefs.getString("language", "system") ?: "system"
+        // v2.75: Kanalname „Kursalarme“ an die aktuelle Sprache anpassen (auch nach Wechsel der Systemsprache)
+        de.valutacheck.data.RateAlerts.refreshChannelName(this)
         AppColors.applyCustom(
             prefs.getString("hexAccent", "") ?: "",
             prefs.getString("hexBg", "") ?: "",

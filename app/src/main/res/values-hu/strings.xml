@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Lista</string>
+    <string name="widget_calc_label">Gyors számológép</string>
+    <string name="widget_compact_label">Kompakt</string>
+    <string name="widget_list_desc">A listád 2–7 pénzneme a magasságtól függően, nagy frissítés gombbal.</string>
+    <string name="widget_calc_desc">Az első pénznemeid (2–7 a magasságtól függően) négy kerek gyorsgombbal.</string>
+    <string name="widget_compact_desc">A listád két pénzneme frissítés gombbal (legjobb 3×1-ben) – húzd magasabbra, és akár 7 is látszik.</string>
+    <string name="widget_refresh">Frissítés</string>
+</resources>

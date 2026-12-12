@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Lista</string>
+    <string name="widget_calc_label">Szybki kalkulator</string>
+    <string name="widget_compact_label">Kompaktowy</string>
+    <string name="widget_list_desc">Od 2 do 7 walut z listy, zależnie od wysokości, z dużym przyciskiem odświeżania.</string>
+    <string name="widget_calc_desc">Twoje pierwsze waluty (od 2 do 7 zależnie od wysokości) z czterema okrągłymi przyciskami szybkiego wyboru.</string>
+    <string name="widget_compact_desc">Dwie waluty z listy z przyciskiem odświeżania (najlepiej 3×1) – rozciągnij wyżej, aby pokazać do 7.</string>
+    <string name="widget_refresh">Odśwież</string>
+</resources>

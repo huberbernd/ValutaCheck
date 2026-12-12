@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">სია</string>
+    <string name="widget_calc_label">სწრაფი კალკულატორი</string>
+    <string name="widget_compact_label">კომპაქტური</string>
+    <string name="widget_list_desc">თქვენი სიიდან 2-დან 7-მდე ვალუტა სიმაღლის მიხედვით, განახლების დიდი ღილაკით.</string>
+    <string name="widget_calc_desc">თქვენი პირველი ვალუტები (2-დან 7-მდე სიმაღლის მიხედვით) ოთხი მრგვალი სწრაფი ღილაკით.</string>
+    <string name="widget_compact_desc">ორი ვალუტა თქვენი სიიდან განახლების ღილაკით (საუკეთესოა 3×1) – გაწიეთ მაღლა 7-მდე საჩვენებლად.</string>
+    <string name="widget_refresh">განახლება</string>
+</resources>

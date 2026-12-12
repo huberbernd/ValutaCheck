@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">リスト</string>
+    <string name="widget_calc_label">クイック電卓</string>
+    <string name="widget_compact_label">コンパクト</string>
+    <string name="widget_list_desc">高さに応じてリストの通貨を 2～7 件表示、大きな更新ボタン付き。</string>
+    <string name="widget_calc_desc">上位の通貨（高さに応じて 2～7 件）と 4 つの丸いクイックボタン。</string>
+    <string name="widget_compact_desc">リストの通貨 2 件と更新ボタン（3×1 がおすすめ）– 高くすると最大 7 件。</string>
+    <string name="widget_refresh">更新</string>
+</resources>

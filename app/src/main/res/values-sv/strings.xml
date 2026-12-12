@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Lista</string>
+    <string name="widget_calc_label">Snabbräknare</string>
+    <string name="widget_compact_label">Kompakt</string>
+    <string name="widget_list_desc">2 till 7 valutor från din lista beroende på höjd, med en stor uppdateringsknapp.</string>
+    <string name="widget_calc_desc">Dina översta valutor (2 till 7 beroende på höjd) med fyra runda snabbknappar.</string>
+    <string name="widget_compact_desc">Två valutor från din lista med uppdateringsknapp (bäst i 3×1) – dra den högre för upp till 7.</string>
+    <string name="widget_refresh">Uppdatera</string>
+</resources>

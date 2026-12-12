@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Seznam</string>
+    <string name="widget_calc_label">Rychlá kalkulačka</string>
+    <string name="widget_compact_label">Kompaktní</string>
+    <string name="widget_list_desc">2 až 7 měn z vašeho seznamu podle výšky, s velkým tlačítkem pro obnovení.</string>
+    <string name="widget_calc_desc">Vaše první měny (2 až 7 podle výšky) se čtyřmi kulatými rychlými tlačítky.</string>
+    <string name="widget_compact_desc">Dvě měny z vašeho seznamu s tlačítkem obnovení (nejlépe 3×1) – roztáhněte do výšky až na 7.</string>
+    <string name="widget_refresh">Obnovit</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Saraksts</string>
+    <string name="widget_calc_label">Ātrais kalkulators</string>
+    <string name="widget_compact_label">Kompakts</string>
+    <string name="widget_list_desc">No 2 līdz 7 jūsu saraksta valūtām atkarībā no augstuma, ar lielu atjaunināšanas pogu.</string>
+    <string name="widget_calc_desc">Jūsu pirmās valūtas (no 2 līdz 7 atkarībā no augstuma) ar četrām apaļām ātrajām pogām.</string>
+    <string name="widget_compact_desc">Divas saraksta valūtas ar atjaunināšanas pogu (vislabāk 3×1) – pavelciet augstāk, lai būtu līdz 7.</string>
+    <string name="widget_refresh">Atjaunināt</string>
+</resources>

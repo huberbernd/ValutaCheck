@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Elenco</string>
+    <string name="widget_calc_label">Calcolatrice rapida</string>
+    <string name="widget_compact_label">Compatto</string>
+    <string name="widget_list_desc">Da 2 a 7 valute del tuo elenco in base all\'altezza, con un grande pulsante di aggiornamento.</string>
+    <string name="widget_calc_desc">Le tue prime valute (da 2 a 7 in base all\'altezza) con quattro pulsanti rotondi di valore rapido.</string>
+    <string name="widget_compact_desc">Due valute del tuo elenco con pulsante di aggiornamento (ideale 3×1) – allungalo per mostrarne fino a 7.</string>
+    <string name="widget_refresh">Aggiorna</string>
+</resources>

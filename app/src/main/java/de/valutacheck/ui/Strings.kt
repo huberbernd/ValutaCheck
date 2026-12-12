@@ -935,8 +935,8 @@ object I18n {
         "1 месяц",
         "1 год",
         "Колер тэксту",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Усе курсы без гарантыі. Гэта штодзённыя даведачныя або сярэднія курсы трэціх асоб, якія могуць адрознівацца ад курсаў банкаў і абменных пунктаў. Не падыходзяць для абавязковых фінансавых рашэнняў, бухгалтэрыі або дагавораў. Даныя пра курсы дадзены пазначанымі крыніцамі і застаюцца іх уласнасцю; яны не нясуць адказнасці за іх дакладнасць, паўнату або даступнасць (курсы крыптавалют: Powered by CoinGecko).",
+        "Праграма не збірае персанальныя даныя і не змяшчае рэкламы, адсочвання і аналітыкі. Налады, апавяшчэнні пра курс і выбранае фота захоўваюцца толькі на гэтай прыладзе. Каб загрузіць курсы, праграма звяртаецца да публічных сервераў пазначаных крыніц; па тэхнічных прычынах яны атрымліваюць ваш IP-адрас. Некаторыя з гэтых сервераў знаходзяцца за межамі ЕС (напрыклад, у ЗША, Расіі, Беларусі). Экспартаваныя выявы (графік і параўнанне) перадаюцца або захоўваюцца толькі па вашым выбары. Даныя праграмы не трапляюць у воблачныя рэзервовыя копіі.",
         "Свой",
         "Выбраць перыяд",
         "З",
@@ -1176,8 +1176,8 @@ object I18n {
         "1 місяць",
         "1 рік",
         "Колір тексту",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Усі курси без гарантії. Це щоденні довідкові або середні курси третіх осіб, які можуть відрізнятися від курсів банків і обмінних пунктів. Не підходять для обов’язкових фінансових рішень, бухгалтерії чи договорів. Дані про курси надані зазначеними джерелами і залишаються їхньою власністю; вони не несуть відповідальності за їхню точність, повноту чи доступність (курси криптовалют: Powered by CoinGecko).",
+        "Застосунок не збирає персональних даних і не містить реклами, відстеження та аналітики. Налаштування, сповіщення про курс і вибране фото зберігаються лише на цьому пристрої. Щоб завантажити курси, застосунок звертається до публічних серверів зазначених джерел; з технічних причин вони отримують вашу IP-адресу. Деякі з цих серверів розташовані за межами ЄС (наприклад, у США, Росії, Білорусі). Експортовані зображення (графік і порівняння) надсилаються або зберігаються лише за вашим вибором. Дані застосунку не потрапляють до хмарних резервних копій.",
         "Власний",
         "Вибрати період",
         "З",
@@ -1417,8 +1417,8 @@ object I18n {
         "1 miesiąc",
         "1 rok",
         "Kolor tekstu",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Wszystkie kursy bez gwarancji. Są to dzienne kursy referencyjne lub średnie podmiotów trzecich, które mogą różnić się od kursów banków i kantorów. Nie nadają się do wiążących decyzji finansowych, księgowości ani umów. Dane o kursach pochodzą od wymienionych dostawców i pozostają ich własnością; nie ponoszą oni odpowiedzialności za ich poprawność, kompletność ani dostępność (kursy kryptowalut: Powered by CoinGecko).",
+        "Aplikacja nie zbiera danych osobowych i nie zawiera reklam, śledzenia ani analityki. Ustawienia, alerty kursowe i wybrane zdjęcie pozostają wyłącznie na tym urządzeniu. Aby pobrać kursy, aplikacja łączy się z publicznymi serwerami wymienionych źródeł danych; ze względów technicznych otrzymują one Twój adres IP. Niektóre z tych serwerów znajdują się poza UE (np. w USA, Rosji, Białorusi). Eksportowane obrazy (wykres i porównanie) są udostępniane lub zapisywane tylko wtedy, gdy to wybierzesz. Dane aplikacji nie trafiają do kopii zapasowej w chmurze.",
         "Własny",
         "Wybierz okres",
         "Od",
@@ -1658,8 +1658,8 @@ object I18n {
         "1 mėnuo",
         "1 metai",
         "Teksto spalva",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Visi kursai be garantijų. Tai trečiųjų šalių kasdieniai orientaciniai arba vidutiniai kursai, kurie gali skirtis nuo bankų ir valiutos keityklų kursų. Netinka privalomiems finansiniams sprendimams, buhalterijai ar sutartims. Kursų duomenis teikia nurodyti tiekėjai ir jie lieka jų nuosavybe; jie neatsako už duomenų tikslumą, išsamumą ar prieinamumą (kriptovaliutų kursai: Powered by CoinGecko).",
+        "Programėlė nerenka asmens duomenų, joje nėra reklamos, sekimo ar analitikos. Nustatymai, kursų įspėjimai ir pasirinkta nuotrauka lieka tik šiame įrenginyje. Kursams įkelti programėlė kreipiasi į nurodytų duomenų šaltinių viešuosius serverius; dėl techninių priežasčių jie gauna jūsų IP adresą. Kai kurie iš šių serverių yra už ES ribų (pvz., JAV, Rusijoje, Baltarusijoje). Eksportuoti vaizdai (grafikas ir palyginimas) bendrinami ar išsaugomi tik jums pasirinkus. Programėlės duomenys neįtraukiami į atsargines kopijas debesyje.",
         "Savas",
         "Pasirinkti laikotarpį",
         "Nuo",
@@ -1899,8 +1899,8 @@ object I18n {
         "1 mēnesis",
         "1 gads",
         "Teksta krāsa",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Visi kursi bez garantijas. Tie ir trešo personu ikdienas atsauces vai vidējie kursi, kas var atšķirties no banku un valūtas maiņas punktu kursiem. Nav piemēroti saistošiem finanšu lēmumiem, grāmatvedībai vai līgumiem. Kursu dati nāk no norādītajiem sniedzējiem un paliek to īpašumā; tie neuzņemas atbildību par datu precizitāti, pilnīgumu vai pieejamību (kriptovalūtu kursi: Powered by CoinGecko).",
+        "Lietotne nevāc personas datus, un tajā nav reklāmu, izsekošanas vai analītikas. Iestatījumi, kursu brīdinājumi un izvēlētais foto paliek tikai šajā ierīcē. Lai ielādētu kursus, lietotne sazinās ar norādīto datu avotu publiskajiem serveriem; tehnisku iemeslu dēļ tie saņem jūsu IP adresi. Daži no šiem serveriem atrodas ārpus ES (piemēram, ASV, Krievijā, Baltkrievijā). Eksportētie attēli (grafiks un salīdzinājums) tiek kopīgoti vai saglabāti tikai tad, ja jūs to izvēlaties. Lietotnes dati netiek iekļauti mākoņa dublējumkopijās.",
         "Savs",
         "Izvēlēties periodu",
         "No",
@@ -2140,8 +2140,8 @@ object I18n {
         "1 kuu",
         "1 aasta",
         "Teksti värv",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Kõik kursid on garantiita. Need on kolmandate osapoolte igapäevased võrdlus- või keskkursid, mis võivad erineda pankade ja valuutavahetuspunktide kurssidest. Ei sobi siduvateks finantsotsusteks, raamatupidamiseks ega lepinguteks. Kursiandmed pärinevad nimetatud teenusepakkujatelt ja jäävad nende omandiks; nad ei vastuta andmete õigsuse, täielikkuse ega kättesaadavuse eest (krüptokursid: Powered by CoinGecko).",
+        "Rakendus ei kogu isikuandmeid ega sisalda reklaame, jälgimist ega analüütikat. Seaded, kursimärguanded ja valitud foto jäävad ainult sellesse seadmesse. Kursside laadimiseks pöördub rakendus nimetatud andmeallikate avalike serverite poole; tehnilistel põhjustel saavad need sinu IP-aadressi. Mõned neist serveritest asuvad väljaspool ELi (nt USA-s, Venemaal, Valgevenes). Eksporditud pilte (graafik ja võrdlus) jagatakse või salvestatakse ainult siis, kui sa seda valid. Rakenduse andmeid ei varundata pilve.",
         "Oma",
         "Vali periood",
         "Alates",
@@ -2381,8 +2381,8 @@ object I18n {
         "1 mois",
         "1 an",
         "Couleur du texte",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Tous les taux sans garantie. Il s’agit de taux de référence ou de taux moyens quotidiens fournis par des tiers, qui peuvent différer des taux pratiqués par les banques et les bureaux de change. Ne convient pas aux décisions financières contraignantes, à la comptabilité ni aux contrats. Les données de taux proviennent des fournisseurs indiqués et restent leur propriété ; ceux-ci déclinent toute responsabilité quant à leur exactitude, leur exhaustivité ou leur disponibilité (cours des cryptomonnaies : Powered by CoinGecko).",
+        "L’application ne collecte aucune donnée personnelle et ne contient ni publicité, ni pistage, ni analyse. Les réglages, les alertes de cours et une photo choisie restent uniquement sur cet appareil. Pour charger les taux, l’application contacte les serveurs publics des sources de données indiquées ; pour des raisons techniques, ceux-ci reçoivent votre adresse IP. Certains de ces serveurs se trouvent hors de l’UE (p. ex. États-Unis, Russie, Biélorussie). Les images exportées (graphique et comparaison) ne sont partagées ou enregistrées que si vous le choisissez. Les données de l’application ne sont pas incluses dans les sauvegardes cloud.",
         "Perso",
         "Choisir la période",
         "Du",
@@ -2622,8 +2622,8 @@ object I18n {
         "1 mes",
         "1 año",
         "Color del texto",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Todos los tipos sin garantía. Son tipos de referencia o tipos medios diarios de terceros y pueden diferir de los que ofrecen bancos y casas de cambio. No aptos para decisiones financieras vinculantes, contabilidad ni contratos. Los datos de tipos proceden de los proveedores indicados y siguen siendo de su propiedad; estos no asumen ninguna responsabilidad por su exactitud, integridad o disponibilidad (precios de criptomonedas: Powered by CoinGecko).",
+        "La app no recopila datos personales y no contiene publicidad, seguimiento ni análisis. Los ajustes, las alertas de tipo de cambio y una foto elegida se guardan solo en este dispositivo. Para cargar los tipos, la app se conecta a servidores públicos de las fuentes de datos indicadas; por motivos técnicos, estos reciben tu dirección IP. Algunos de estos servidores están fuera de la UE (p. ej., EE. UU., Rusia, Bielorrusia). Las imágenes exportadas (gráfico y comparación) solo se comparten o guardan si tú lo eliges. Los datos de la app no se incluyen en copias de seguridad en la nube.",
         "Propio",
         "Elegir periodo",
         "Desde",
@@ -2863,8 +2863,8 @@ object I18n {
         "1 mese",
         "1 anno",
         "Colore del testo",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Tutti i cambi senza garanzia. Si tratta di cambi di riferimento o medi giornalieri di terzi, che possono differire da quelli applicati da banche e uffici di cambio. Non adatti a decisioni finanziarie vincolanti, contabilità o contratti. I dati sui cambi provengono dai fornitori indicati e restano di loro proprietà; questi non si assumono alcuna responsabilità per la loro correttezza, completezza o disponibilità (prezzi delle criptovalute: Powered by CoinGecko).",
+        "L’app non raccoglie dati personali e non contiene pubblicità, tracciamento né analisi. Impostazioni, avvisi di cambio e una foto scelta restano solo su questo dispositivo. Per caricare i cambi, l’app contatta i server pubblici delle fonti di dati indicate; per motivi tecnici questi ricevono il tuo indirizzo IP. Alcuni di questi server si trovano fuori dall’UE (ad es. USA, Russia, Bielorussia). Le immagini esportate (grafico e confronto) vengono condivise o salvate solo se lo scegli tu. I dati dell’app non sono inclusi nei backup nel cloud.",
         "Personale",
         "Scegli periodo",
         "Dal",
@@ -3104,8 +3104,8 @@ object I18n {
         "1 mês",
         "1 ano",
         "Cor do texto",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Todas as taxas sem garantia. São taxas de referência ou taxas médias diárias de terceiros, que podem diferir das praticadas por bancos e casas de câmbio. Não adequadas para decisões financeiras vinculativas, contabilidade ou contratos. Os dados das taxas provêm dos fornecedores indicados e continuam a ser propriedade deles; estes não assumem qualquer responsabilidade pela sua exatidão, integridade ou disponibilidade (cotações de criptomoedas: Powered by CoinGecko).",
+        "A app não recolhe dados pessoais e não contém publicidade, rastreamento nem análises. As definições, os alertas de taxas e uma foto escolhida ficam apenas neste dispositivo. Para carregar as taxas, a app contacta servidores públicos das fontes de dados indicadas; por razões técnicas, estes recebem o seu endereço IP. Alguns destes servidores situam-se fora da UE (p. ex., EUA, Rússia, Bielorrússia). As imagens exportadas (gráfico e comparação) só são partilhadas ou guardadas se o escolher. Os dados da app não são incluídos em cópias de segurança na nuvem.",
         "Próprio",
         "Escolher período",
         "De",
@@ -3345,8 +3345,8 @@ object I18n {
         "1 maand",
         "1 jaar",
         "Tekstkleur",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Alle koersen zonder garantie. Het gaat om dagelijkse referentie- of middenkoersen van derden, die kunnen afwijken van de koersen van banken en wisselkantoren. Niet geschikt voor bindende financiële beslissingen, boekhouding of contracten. De koersgegevens komen van de genoemde aanbieders en blijven hun eigendom; zij aanvaarden geen aansprakelijkheid voor de juistheid, volledigheid of beschikbaarheid (cryptokoersen: Powered by CoinGecko).",
+        "De app verzamelt geen persoonsgegevens en bevat geen advertenties, tracking of analyses. Instellingen, koersmeldingen en een gekozen foto blijven alleen op dit apparaat. Om koersen te laden, maakt de app verbinding met openbare servers van de genoemde gegevensbronnen; om technische redenen ontvangen die je IP-adres. Sommige van deze servers staan buiten de EU (bijv. VS, Rusland, Belarus). Geëxporteerde afbeeldingen (grafiek en vergelijking) worden alleen gedeeld of opgeslagen als jij dat kiest. App-gegevens worden niet in cloudback-ups opgenomen.",
         "Eigen",
         "Periode kiezen",
         "Van",
@@ -3586,8 +3586,8 @@ object I18n {
         "1 ay",
         "1 yıl",
         "Metin rengi",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Tüm kurlar garanti verilmeden sunulur. Bunlar üçüncü tarafların günlük referans veya ortalama kurlarıdır ve banka ile döviz bürolarının kurlarından farklı olabilir. Bağlayıcı finansal kararlar, muhasebe veya sözleşmeler için uygun değildir. Kur verileri belirtilen sağlayıcılardan gelir ve onların mülkiyetinde kalır; bu sağlayıcılar verilerin doğruluğu, eksiksizliği veya erişilebilirliği için sorumluluk kabul etmez (kripto fiyatları: Powered by CoinGecko).",
+        "Uygulama kişisel veri toplamaz; reklam, izleme veya analiz içermez. Ayarlar, kur alarmları ve seçilen fotoğraf yalnızca bu cihazda kalır. Kurları yüklemek için uygulama, belirtilen veri kaynaklarının herkese açık sunucularına bağlanır; teknik nedenlerle bu sunucular IP adresinizi alır. Bu sunuculardan bazıları AB dışında bulunur (ör. ABD, Rusya, Belarus). Dışa aktarılan görseller (grafik ve karşılaştırma) yalnızca siz seçtiğinizde paylaşılır veya kaydedilir. Uygulama verileri bulut yedeklemesine dahil edilmez.",
         "Özel",
         "Dönem seç",
         "Başlangıç",
@@ -3827,8 +3827,8 @@ object I18n {
         "1 měsíc",
         "1 rok",
         "Barva textu",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Všechny kurzy bez záruky. Jde o denní referenční nebo střední kurzy třetích stran, které se mohou lišit od kurzů bank a směnáren. Nejsou vhodné pro závazná finanční rozhodnutí, účetnictví ani smlouvy. Údaje o kurzech pocházejí od uvedených poskytovatelů a zůstávají jejich vlastnictvím; ti nepřebírají žádnou odpovědnost za jejich správnost, úplnost ani dostupnost (kurzy kryptoměn: Powered by CoinGecko).",
+        "Aplikace neshromažďuje žádné osobní údaje a neobsahuje reklamy, sledování ani analytiku. Nastavení, kurzová upozornění a vybraná fotka zůstávají pouze v tomto zařízení. Pro načtení kurzů se aplikace připojuje k veřejným serverům uvedených zdrojů dat; z technických důvodů tyto servery obdrží vaši IP adresu. Některé z těchto serverů jsou mimo EU (např. v USA, Rusku, Bělorusku). Exportované obrázky (graf a porovnání) se sdílejí nebo ukládají jen tehdy, když to zvolíte. Data aplikace nejsou součástí cloudových záloh.",
         "Vlastní",
         "Zvolit období",
         "Od",
@@ -4068,8 +4068,8 @@ object I18n {
         "1 hónap",
         "1 év",
         "Szövegszín",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Minden árfolyam garancia nélkül. Ezek harmadik felek napi referencia- vagy középárfolyamai, amelyek eltérhetnek a bankok és pénzváltók árfolyamaitól. Nem alkalmasak kötelező érvényű pénzügyi döntésekhez, könyveléshez vagy szerződésekhez. Az árfolyamadatok a felsorolt szolgáltatóktól származnak és azok tulajdonában maradnak; ezek nem vállalnak felelősséget az adatok pontosságáért, teljességéért vagy elérhetőségéért (kriptoárfolyamok: Powered by CoinGecko).",
+        "Az alkalmazás nem gyűjt személyes adatokat, és nem tartalmaz reklámot, követést vagy elemzést. A beállítások, az árfolyamriasztások és a kiválasztott fotó csak ezen az eszközön maradnak. Az árfolyamok letöltéséhez az alkalmazás a felsorolt adatforrások nyilvános szervereihez kapcsolódik; ezek technikai okokból megkapják az IP-címedet. E szerverek egy része az EU-n kívül található (pl. USA, Oroszország, Fehéroroszország). Az exportált képeket (grafikon és összehasonlítás) csak akkor osztja meg vagy menti az alkalmazás, ha te ezt választod. Az alkalmazás adatai nem kerülnek felhőalapú biztonsági mentésbe.",
         "Egyéni",
         "Időszak választása",
         "Ettől",
@@ -4309,8 +4309,8 @@ object I18n {
         "1 lună",
         "1 an",
         "Culoarea textului",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Toate cursurile fără garanție. Sunt cursuri de referință sau cursuri medii zilnice de la terți și pot diferi de cursurile băncilor și caselor de schimb. Nu sunt potrivite pentru decizii financiare obligatorii, contabilitate sau contracte. Datele despre cursuri provin de la furnizorii indicați și rămân proprietatea acestora; aceștia nu își asumă nicio răspundere pentru corectitudinea, completitudinea sau disponibilitatea lor (cursuri cripto: Powered by CoinGecko).",
+        "Aplicația nu colectează date personale și nu conține reclame, urmărire sau analize. Setările, alertele de curs și fotografia aleasă rămân doar pe acest dispozitiv. Pentru a încărca cursurile, aplicația contactează serverele publice ale surselor de date indicate; din motive tehnice, acestea primesc adresa ta IP. Unele dintre aceste servere se află în afara UE (de ex. SUA, Rusia, Belarus). Imaginile exportate (grafic și comparație) sunt partajate sau salvate doar dacă alegi tu. Datele aplicației nu sunt incluse în copiile de rezervă din cloud.",
         "Propriu",
         "Alege perioada",
         "De la",
@@ -4550,8 +4550,8 @@ object I18n {
         "1 месец",
         "1 година",
         "Цвят на текста",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Всички курсове са без гаранция. Това са ежедневни референтни или средни курсове на трети страни, които може да се различават от курсовете на банки и обменни бюра. Не са подходящи за обвързващи финансови решения, счетоводство или договори. Данните за курсовете идват от посочените доставчици и остават тяхна собственост; те не носят отговорност за тяхната точност, пълнота или наличност (курсове на криптовалути: Powered by CoinGecko).",
+        "Приложението не събира лични данни и не съдържа реклами, проследяване или анализи. Настройките, известията за курсове и избраната снимка остават само на това устройство. За да зареди курсовете, приложението се свързва с публични сървъри на посочените източници на данни; по технически причини те получават вашия IP адрес. Някои от тези сървъри се намират извън ЕС (напр. САЩ, Русия, Беларус). Експортираните изображения (графика и сравнение) се споделят или запазват само ако вие изберете това. Данните на приложението не се включват в резервни копия в облака.",
         "Собствен",
         "Избор на период",
         "От",
@@ -4791,8 +4791,8 @@ object I18n {
         "1 μήνας",
         "1 έτος",
         "Χρώμα κειμένου",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Όλες οι ισοτιμίες χωρίς εγγύηση. Πρόκειται για ημερήσιες ισοτιμίες αναφοράς ή μέσες ισοτιμίες τρίτων, που μπορεί να διαφέρουν από αυτές των τραπεζών και των ανταλλακτηρίων. Δεν είναι κατάλληλες για δεσμευτικές οικονομικές αποφάσεις, λογιστική ή συμβάσεις. Τα δεδομένα ισοτιμιών προέρχονται από τους αναφερόμενους παρόχους και παραμένουν ιδιοκτησία τους· αυτοί δεν φέρουν καμία ευθύνη για την ακρίβεια, την πληρότητα ή τη διαθεσιμότητά τους (τιμές κρυπτονομισμάτων: Powered by CoinGecko).",
+        "Η εφαρμογή δεν συλλέγει προσωπικά δεδομένα και δεν περιέχει διαφημίσεις, παρακολούθηση ή αναλύσεις. Οι ρυθμίσεις, οι ειδοποιήσεις ισοτιμιών και μια επιλεγμένη φωτογραφία παραμένουν μόνο σε αυτή τη συσκευή. Για τη φόρτωση των ισοτιμιών, η εφαρμογή συνδέεται με δημόσιους διακομιστές των αναφερόμενων πηγών δεδομένων· για τεχνικούς λόγους αυτοί λαμβάνουν τη διεύθυνση IP σας. Ορισμένοι από αυτούς τους διακομιστές βρίσκονται εκτός ΕΕ (π.χ. ΗΠΑ, Ρωσία, Λευκορωσία). Οι εικόνες που εξάγονται (γράφημα και σύγκριση) κοινοποιούνται ή αποθηκεύονται μόνο αν το επιλέξετε. Τα δεδομένα της εφαρμογής δεν περιλαμβάνονται σε αντίγραφα ασφαλείας στο cloud.",
         "Προσαρμ.",
         "Επιλογή περιόδου",
         "Από",
@@ -5032,8 +5032,8 @@ object I18n {
         "1 månad",
         "1 år",
         "Textfärg",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Alla kurser utan garanti. Det är dagliga referens- eller mittkurser från tredje part som kan skilja sig från bankers och växlingskontors kurser. Inte lämpliga för bindande ekonomiska beslut, bokföring eller avtal. Kursdata kommer från de angivna leverantörerna och förblir deras egendom; de tar inget ansvar för att uppgifterna är korrekta, fullständiga eller tillgängliga (kryptokurser: Powered by CoinGecko).",
+        "Appen samlar inte in några personuppgifter och innehåller ingen reklam, spårning eller analys. Inställningar, kurslarm och ett valt foto stannar enbart på den här enheten. För att hämta kurser kontaktar appen offentliga servrar hos de angivna datakällorna; av tekniska skäl får de din IP-adress. Några av dessa servrar finns utanför EU (t.ex. USA, Ryssland, Belarus). Exporterade bilder (diagram och jämförelse) delas eller sparas bara om du väljer det. Appens data ingår inte i molnsäkerhetskopior.",
         "Egen",
         "Välj period",
         "Från",
@@ -5273,8 +5273,8 @@ object I18n {
         "1 kuukausi",
         "1 vuosi",
         "Tekstin väri",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Kaikki kurssit ilman takuuta. Ne ovat kolmansien osapuolten päivittäisiä viite- tai keskikursseja, jotka voivat poiketa pankkien ja valuutanvaihtopisteiden kursseista. Eivät sovellu sitoviin taloudellisiin päätöksiin, kirjanpitoon tai sopimuksiin. Kurssitiedot tulevat mainituilta palveluntarjoajilta ja pysyvät niiden omaisuutena; ne eivät vastaa tietojen oikeellisuudesta, täydellisyydestä tai saatavuudesta (kryptokurssit: Powered by CoinGecko).",
+        "Sovellus ei kerää henkilötietoja eikä sisällä mainoksia, seurantaa tai analytiikkaa. Asetukset, kurssihälytykset ja valittu kuva pysyvät vain tällä laitteella. Kurssien lataamiseksi sovellus ottaa yhteyden mainittujen tietolähteiden julkisiin palvelimiin; teknisistä syistä ne saavat IP-osoitteesi. Osa palvelimista sijaitsee EU:n ulkopuolella (esim. Yhdysvalloissa, Venäjällä, Valko-Venäjällä). Viedyt kuvat (kaavio ja vertailu) jaetaan tai tallennetaan vain, jos itse valitset niin. Sovelluksen tietoja ei sisällytetä pilvivarmuuskopioihin.",
         "Oma",
         "Valitse aikaväli",
         "Alkaen",
@@ -5514,8 +5514,8 @@ object I18n {
         "1 ай",
         "1 жыл",
         "Мәтін түсі",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Барлық бағамдар кепілдіксіз. Бұл үшінші тараптардың күнделікті анықтамалық немесе орташа бағамдары, олар банктер мен айырбастау пункттерінің бағамдарынан өзгеше болуы мүмкін. Міндетті қаржылық шешімдерге, бухгалтерлік есепке немесе шарттарға жарамайды. Бағам деректерін көрсетілген жеткізушілер ұсынады және олар солардың меншігінде қалады; олар деректердің дұрыстығы, толықтығы немесе қолжетімділігі үшін жауапты емес (криптовалюта бағамдары: Powered by CoinGecko).",
+        "Қолданба жеке деректерді жинамайды және жарнама, бақылау немесе талдау жоқ. Баптаулар, бағам ескертулері және таңдалған фото тек осы құрылғыда сақталады. Бағамдарды жүктеу үшін қолданба көрсетілген дереккөздердің ашық серверлеріне жүгінеді; техникалық себептермен олар сіздің IP мекенжайыңызды алады. Бұл серверлердің кейбірі ЕО-дан тыс жерде орналасқан (мысалы, АҚШ, Ресей, Беларусь). Экспортталған суреттер (график және салыстыру) тек сіз таңдағанда бөлісіледі немесе сақталады. Қолданба деректері бұлттағы сақтық көшірмелерге кірмейді.",
         "Өзіндік",
         "Кезеңді таңдау",
         "Бастап",
@@ -5755,8 +5755,8 @@ object I18n {
         "1 თვე",
         "1 წელი",
         "ტექსტის ფერი",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "ყველა კურსი გარანტიის გარეშეა. ეს არის მესამე მხარის ყოველდღიური საცნობარო ან საშუალო კურსები, რომლებიც შეიძლება განსხვავდებოდეს ბანკებისა და გადამცვლელი პუნქტების კურსებისგან. არ გამოდგება სავალდებულო ფინანსური გადაწყვეტილებებისთვის, ბუღალტერიისთვის ან ხელშეკრულებებისთვის. კურსების მონაცემები მოდის მითითებული მომწოდებლებისგან და რჩება მათ საკუთრებად; ისინი არ არიან პასუხისმგებელნი მონაცემების სიზუსტეზე, სისრულეზე ან ხელმისაწვდომობაზე (კრიპტოვალუტის კურსები: Powered by CoinGecko).",
+        "აპი არ აგროვებს პერსონალურ მონაცემებს და არ შეიცავს რეკლამას, თვალთვალს ან ანალიტიკას. პარამეტრები, კურსის შეტყობინებები და არჩეული ფოტო რჩება მხოლოდ ამ მოწყობილობაზე. კურსების ჩასატვირთად აპი უკავშირდება მითითებული წყაროების საჯარო სერვერებს; ტექნიკური მიზეზების გამო ისინი იღებენ თქვენს IP მისამართს. ზოგიერთი მათგანი ევროკავშირის გარეთაა (მაგ., აშშ, რუსეთი, ბელარუსი). ექსპორტირებული სურათები (გრაფიკი და შედარება) იზიარება ან ინახება მხოლოდ თქვენი არჩევით. აპის მონაცემები არ შედის ღრუბლოვან სარეზერვო ასლებში.",
         "საკუთარი",
         "პერიოდის არჩევა",
         "დან",
@@ -5996,8 +5996,8 @@ object I18n {
         "1个月",
         "1年",
         "文字颜色",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "所有汇率不作任何保证。这些是第三方提供的每日参考汇率或中间价，可能与银行和兑换点的汇率不同。不适用于具有约束力的财务决策、会计或合同。汇率数据来自所列提供方，并仍归其所有；提供方对数据的准确性、完整性或可用性不承担任何责任（加密货币价格：Powered by CoinGecko）。",
+        "本应用不收集任何个人数据，不含广告、跟踪或分析。设置、汇率提醒和所选照片仅保存在本设备上。为加载汇率，本应用会访问所列数据源的公共服务器；出于技术原因，这些服务器会获得你的 IP 地址。其中部分服务器位于欧盟以外（例如美国、俄罗斯、白俄罗斯）。导出的图片（图表和比较）仅在你选择时才会分享或保存。应用数据不会包含在云备份中。",
         "自定义",
         "选择时间段",
         "从",
@@ -6237,8 +6237,8 @@ object I18n {
         "1か月",
         "1年",
         "文字色",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "すべてのレートは無保証です。第三者による日次の参考レートまたは仲値であり、銀行や両替所のレートとは異なる場合があります。拘束力のある金融判断、会計、契約には適していません。レートデータは記載の提供元によるもので、その所有権は提供元に帰属します。提供元はデータの正確性、完全性、可用性について一切責任を負いません（暗号資産の価格：Powered by CoinGecko）。",
+        "このアプリは個人データを収集せず、広告、トラッキング、分析を含みません。設定、レートアラート、選択した写真はこの端末にのみ保存されます。レートを読み込むため、アプリは記載のデータソースの公開サーバーに接続します。技術的な理由により、これらのサーバーはあなたの IP アドレスを受け取ります。一部のサーバーは EU 域外（例：米国、ロシア、ベラルーシ）にあります。エクスポートした画像（チャートと比較）は、あなたが選んだ場合にのみ共有または保存されます。アプリのデータはクラウドバックアップに含まれません。",
         "カスタム",
         "期間を選択",
         "開始",
@@ -6478,8 +6478,8 @@ object I18n {
         "1개월",
         "1년",
         "글자 색상",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "모든 환율은 보증되지 않습니다. 제3자가 제공하는 일일 기준 환율 또는 중간 환율로, 은행 및 환전소의 환율과 다를 수 있습니다. 구속력 있는 금융 결정, 회계 또는 계약에는 적합하지 않습니다. 환율 데이터는 명시된 제공자로부터 받은 것이며 해당 제공자의 소유입니다. 제공자는 데이터의 정확성, 완전성 또는 가용성에 대해 어떠한 책임도 지지 않습니다(암호화폐 시세: Powered by CoinGecko).",
+        "이 앱은 개인 데이터를 수집하지 않으며 광고, 추적, 분석이 없습니다. 설정, 환율 알림 및 선택한 사진은 이 기기에만 저장됩니다. 환율을 불러오기 위해 앱은 명시된 데이터 출처의 공개 서버에 연결하며, 기술적인 이유로 이 서버들은 사용자의 IP 주소를 받습니다. 일부 서버는 EU 밖(예: 미국, 러시아, 벨라루스)에 있습니다. 내보낸 이미지(차트 및 비교)는 사용자가 선택할 때만 공유되거나 저장됩니다. 앱 데이터는 클라우드 백업에 포함되지 않습니다.",
         "사용자 지정",
         "기간 선택",
         "시작",
@@ -6719,8 +6719,8 @@ object I18n {
         "شهر واحد",
         "سنة واحدة",
         "لون النص",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "جميع الأسعار دون ضمان. وهي أسعار مرجعية أو متوسطة يومية من جهات خارجية، وقد تختلف عن أسعار البنوك ومكاتب الصرافة. لا تصلح للقرارات المالية الملزمة أو المحاسبة أو العقود. بيانات الأسعار مقدَّمة من المزوّدين المذكورين وتبقى ملكًا لهم، ولا يتحملون أي مسؤولية عن دقتها أو اكتمالها أو توفرها (أسعار العملات المشفرة: Powered by CoinGecko).",
+        "لا يجمع التطبيق أي بيانات شخصية ولا يحتوي على إعلانات أو تتبع أو تحليلات. تبقى الإعدادات وتنبيهات الأسعار والصورة المختارة على هذا الجهاز فقط. لتحميل الأسعار يتصل التطبيق بالخوادم العامة لمصادر البيانات المذكورة، ولأسباب تقنية تتلقى هذه الخوادم عنوان IP الخاص بك. يقع بعض هذه الخوادم خارج الاتحاد الأوروبي (مثل الولايات المتحدة وروسيا وبيلاروس). لا تتم مشاركة الصور المصدَّرة (الرسم البياني والمقارنة) أو حفظها إلا إذا اخترت ذلك. لا تُضمَّن بيانات التطبيق في النسخ الاحتياطية السحابية.",
         "مخصص",
         "اختر الفترة",
         "من",
@@ -6960,8 +6960,8 @@ object I18n {
         "חודש אחד",
         "שנה אחת",
         "צבע טקסט",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "כל השערים ללא אחריות. אלה שערי ייחוס או שערים יציגים יומיים של צדדים שלישיים, שעשויים להיות שונים מהשערים בבנקים ובחלפני כספים. אינם מתאימים להחלטות פיננסיות מחייבות, להנהלת חשבונות או לחוזים. נתוני השערים מגיעים מהספקים המצוינים ונשארים בבעלותם; הם אינם נושאים באחריות לדיוק, לשלמות או לזמינות של הנתונים (שערי מטבעות קריפטו: Powered by CoinGecko).",
+        "האפליקציה אינה אוספת מידע אישי ואינה כוללת פרסומות, מעקב או ניתוח נתונים. ההגדרות, התראות השערים ותמונה שנבחרה נשמרים רק במכשיר הזה. כדי לטעון שערים, האפליקציה פונה לשרתים ציבוריים של מקורות הנתונים המצוינים; מסיבות טכניות הם מקבלים את כתובת ה-IP שלך. חלק מהשרתים נמצאים מחוץ לאיחוד האירופי (למשל ארה״ב, רוסיה, בלארוס). תמונות מיוצאות (גרף והשוואה) משותפות או נשמרות רק אם בחרת בכך. נתוני האפליקציה אינם נכללים בגיבוי בענן.",
         "מותאם",
         "בחירת תקופה",
         "מ־",
@@ -7201,8 +7201,8 @@ object I18n {
         "1 महीना",
         "1 वर्ष",
         "पाठ का रंग",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "सभी दरें बिना किसी गारंटी के हैं। ये तृतीय पक्षों की दैनिक संदर्भ या मध्य दरें हैं, जो बैंकों और मुद्रा विनिमय केंद्रों की दरों से अलग हो सकती हैं। बाध्यकारी वित्तीय निर्णयों, लेखांकन या अनुबंधों के लिए उपयुक्त नहीं। दरों का डेटा बताए गए प्रदाताओं से आता है और उन्हीं की संपत्ति रहता है; वे इसकी सटीकता, पूर्णता या उपलब्धता के लिए कोई ज़िम्मेदारी नहीं लेते (क्रिप्टो मूल्य: Powered by CoinGecko)।",
+        "ऐप कोई व्यक्तिगत डेटा एकत्र नहीं करता और इसमें कोई विज्ञापन, ट्रैकिंग या एनालिटिक्स नहीं है। सेटिंग्स, दर अलर्ट और चुनी गई फ़ोटो केवल इसी डिवाइस पर रहती हैं। दरें लोड करने के लिए ऐप बताए गए डेटा स्रोतों के सार्वजनिक सर्वरों से जुड़ता है; तकनीकी कारणों से उन्हें आपका IP पता मिलता है। इनमें से कुछ सर्वर EU के बाहर हैं (जैसे अमेरिका, रूस, बेलारूस)। निर्यात की गई छवियाँ (चार्ट और तुलना) केवल तभी साझा या सहेजी जाती हैं जब आप ऐसा चुनें। ऐप डेटा क्लाउड बैकअप में शामिल नहीं होता।",
         "कस्टम",
         "अवधि चुनें",
         "से",
@@ -7442,8 +7442,8 @@ object I18n {
         "1 tháng",
         "1 năm",
         "Màu chữ",
-        "", // DISCLAIMER: Englisch als Ersatz
-        "", // PRIVACY_TEXT: Englisch als Ersatz
+        "Mọi tỷ giá đều không được bảo đảm. Đây là tỷ giá tham chiếu hoặc tỷ giá trung bình hằng ngày của bên thứ ba và có thể khác với tỷ giá của ngân hàng và quầy đổi tiền. Không phù hợp cho các quyết định tài chính ràng buộc, kế toán hoặc hợp đồng. Dữ liệu tỷ giá đến từ các nhà cung cấp được nêu và vẫn thuộc quyền sở hữu của họ; họ không chịu trách nhiệm về độ chính xác, đầy đủ hoặc khả dụng của dữ liệu (giá tiền mã hóa: Powered by CoinGecko).",
+        "Ứng dụng không thu thập dữ liệu cá nhân và không có quảng cáo, theo dõi hay phân tích. Cài đặt, cảnh báo tỷ giá và ảnh đã chọn chỉ lưu trên thiết bị này. Để tải tỷ giá, ứng dụng kết nối tới máy chủ công khai của các nguồn dữ liệu được nêu; vì lý do kỹ thuật, các máy chủ này nhận được địa chỉ IP của bạn. Một số máy chủ nằm ngoài EU (ví dụ: Mỹ, Nga, Belarus). Ảnh xuất ra (biểu đồ và so sánh) chỉ được chia sẻ hoặc lưu khi bạn chọn. Dữ liệu ứng dụng không được đưa vào bản sao lưu đám mây.",
         "Tùy chọn",
         "Chọn khoảng thời gian",
         "Từ",

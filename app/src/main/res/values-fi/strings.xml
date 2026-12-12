@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Luettelo</string>
+    <string name="widget_calc_label">Pikalaskin</string>
+    <string name="widget_compact_label">Kompakti</string>
+    <string name="widget_list_desc">2–7 valuuttaa luettelostasi korkeuden mukaan, suurella päivityspainikkeella.</string>
+    <string name="widget_calc_desc">Ensimmäiset valuuttasi (2–7 korkeuden mukaan) neljällä pyöreällä pikapainikkeella.</string>
+    <string name="widget_compact_desc">Kaksi valuuttaa luettelostasi päivityspainikkeella (paras 3×1) – venytä korkeammaksi, niin näet jopa 7.</string>
+    <string name="widget_refresh">Päivitä</string>
+</resources>

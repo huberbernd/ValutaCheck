@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">सूची</string>
+    <string name="widget_calc_label">त्वरित कैलकुलेटर</string>
+    <string name="widget_compact_label">कॉम्पैक्ट</string>
+    <string name="widget_list_desc">ऊँचाई के अनुसार आपकी सूची की 2 से 7 मुद्राएँ, बड़े रीफ़्रेश बटन के साथ।</string>
+    <string name="widget_calc_desc">आपकी शीर्ष मुद्राएँ (ऊँचाई के अनुसार 2 से 7) चार गोल त्वरित बटनों के साथ।</string>
+    <string name="widget_compact_desc">आपकी सूची की दो मुद्राएँ रीफ़्रेश बटन के साथ (3×1 सबसे अच्छा) – 7 तक दिखाने के लिए ऊँचा खींचें।</string>
+    <string name="widget_refresh">रीफ़्रेश</string>
+</resources>

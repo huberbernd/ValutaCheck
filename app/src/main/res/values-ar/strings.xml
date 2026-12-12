@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">قائمة</string>
+    <string name="widget_calc_label">حاسبة سريعة</string>
+    <string name="widget_compact_label">مضغوط</string>
+    <string name="widget_list_desc">من 2 إلى 7 عملات من قائمتك حسب الارتفاع، مع زر تحديث كبير.</string>
+    <string name="widget_calc_desc">عملاتك الأولى (من 2 إلى 7 حسب الارتفاع) مع أربعة أزرار دائرية للقيم السريعة.</string>
+    <string name="widget_compact_desc">عملتان من قائمتك مع زر تحديث (الأفضل 3×1) – اسحبه للأعلى لعرض حتى 7.</string>
+    <string name="widget_refresh">تحديث</string>
+</resources>
