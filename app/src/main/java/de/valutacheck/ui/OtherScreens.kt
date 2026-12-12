@@ -448,12 +448,12 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                 }
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "ValutaCheck - V " + BuildConfig.VERSION_NAME,
+                    "ValutaCheck - " + tr(S.VERSION) + " " + BuildConfig.VERSION_NAME,
                     color = AppColors.TextGray,
                     fontSize = 11.sp
                 )
             }
-            Spacer(Modifier.height(22.dp))   // v2.68: Karten 14 dp höher (vorher 36 dp)
+            Spacer(Modifier.height(16.dp))   // v2.74: Karten nochmals 6 dp höher (v2.68: 22 dp, davor 36 dp)
 
             // ---------- Systemeinstellungen (aufklappbar): Sprache, Kursquelle, Nachkommastellen, Gebühr,
             // Aktualisieren, Vorladen, Datenstand ----------
