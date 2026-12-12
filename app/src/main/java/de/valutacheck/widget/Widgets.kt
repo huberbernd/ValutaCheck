@@ -207,6 +207,7 @@ object Widgets {
             val input = prefs.getString("input", null) ?: "100"
             val amount = Expr.evaluate(input) ?: 100.0
             val decimals = prefs.getInt("decimals", 4)
+            val wholeNoComma = prefs.getBoolean("wholeNoComma", true)
             // Bank-/Wechselgebühr wie in der App: nur von umgerechneten Beträgen abziehen
             val fee = if (!de.valutacheck.ui.feeOnFromPrefs(prefs)) 0f
                 else prefs.getFloat("feePercent", de.valutacheck.ui.DEFAULT_FEE).coerceIn(0f, 10f)
@@ -222,7 +223,7 @@ object Widgets {
                 val f = rates?.get(from) ?: return "—"
                 val t = rates[to] ?: return "—"
                 val v = value / f * t * (if (from == to) 1.0 else 1.0 - fee / 100.0)
-                return Fmt.number(v, decimals, fixed = true)
+                return Fmt.number(v, decimals, fixed = true, wholeNoComma = wholeNoComma)
             }
 
             val time = snap?.let { SimpleDateFormat("dd.MM.yyyy - HH:mm", Locale.ROOT).format(Date(it.fetchedAt)) }

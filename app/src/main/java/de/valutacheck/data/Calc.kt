@@ -109,11 +109,14 @@ object Fmt {
      * 23136.85781 -> "23.136,8578" (de) bzw. "23,136.8578" (en).
      * [fixed] = immer genau die eingestellten Nachkommastellen zeigen (1,0830 statt 1,083).
      */
-    fun number(v: Double, decimals: Int, fixed: Boolean = false): String {
+    fun number(v: Double, decimals: Int, fixed: Boolean = false, wholeNoComma: Boolean = false): String {
         val df = DecimalFormat("#,##0", symbols)
         val max = effectiveDecimals(v, decimals)
         df.maximumFractionDigits = max
-        df.minimumFractionDigits = if (fixed) minOf(decimals, max) else 0
+        // [wholeNoComma]: gerundet nur Nullen hinter dem Komma -> "3" statt "3,00"
+        val whole = wholeNoComma && v.isFinite() &&
+            BigDecimal(v).setScale(max, RoundingMode.HALF_UP).stripTrailingZeros().scale() <= 0
+        df.minimumFractionDigits = if (fixed && !whole) minOf(decimals, max) else 0
         df.roundingMode = RoundingMode.HALF_UP
         return df.format(v)
     }

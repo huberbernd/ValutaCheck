@@ -342,8 +342,8 @@ object I18n {
         "Flaggen und Krypto-Symbole vor den Währungscodes",
         "„Bis“ leer lassen = Kurs an diesem einen Tag",
         "Notenbanken melden nur einen Kurs pro Tag.",
-        "Ganze Zahlen ohne Komma",
-        "Komma und Nachkommastellen erst zeigen, wenn du ein Komma tippst",
+        "Ganze Werte ohne Komma",
+        "Komma und Nachkommastellen nur zeigen, wenn sie gebraucht werden (3 statt 3,00)",
     )
 
     private fun en() = arrayOf(
@@ -582,8 +582,8 @@ object I18n {
         "Flags and crypto symbols before the currency codes",
         "Leave “To” empty = rate on that single day",
         "Central banks publish only one rate per day.",
-        "Whole numbers without decimals",
-        "Show the decimal point only once you type one",
+        "Whole values without decimals",
+        "Show decimals only when needed (3 instead of 3.00)",
     )
 
     private fun ru() = arrayOf(
@@ -822,8 +822,8 @@ object I18n {
         "Флаги и символы криптовалют перед кодами валют",
         "Оставьте «По» пустым = курс на этот день",
         "Центробанки публикуют только один курс в день.",
-        "Целые числа без запятой",
-        "Показывать запятую и дробную часть только после ввода запятой",
+        "Целые значения без запятой",
+        "Показывать запятую и дробную часть только при необходимости (3 вместо 3,00)",
     )
 
     private fun be() = arrayOf(
@@ -1062,8 +1062,8 @@ object I18n {
         "Сцягі і сімвалы крыптавалют перад кодамі валют",
         "Пакіньце «Па» пустым = курс на гэты дзень",
         "Нацбанкі публікуюць толькі адзін курс у дзень.",
-        "Цэлыя лікі без коскі",
-        "Паказваць коску і дробную частку толькі пасля ўводу коскі",
+        "Цэлыя значэнні без коскі",
+        "Паказваць коску і дробную частку толькі калі трэба (3 замест 3,00)",
     )
 
     private fun uk() = arrayOf(
@@ -1302,8 +1302,8 @@ object I18n {
         "Прапори та символи криптовалют перед кодами валют",
         "Залиште «По» порожнім = курс на цей день",
         "Центробанки публікують лише один курс на день.",
-        "Цілі числа без коми",
-        "Показувати кому й дробову частину лише після введення коми",
+        "Цілі значення без коми",
+        "Показувати кому й дробову частину лише за потреби (3 замість 3,00)",
     )
 
     private fun pl() = arrayOf(
@@ -1542,8 +1542,8 @@ object I18n {
         "Flagi i symbole kryptowalut przed kodami walut",
         "Zostaw „Do” puste = kurs z tego jednego dnia",
         "Banki centralne podają tylko jeden kurs dziennie.",
-        "Liczby całkowite bez przecinka",
-        "Pokazuj przecinek i miejsca po przecinku dopiero po jego wpisaniu",
+        "Pełne wartości bez przecinka",
+        "Pokazuj przecinek i miejsca po przecinku tylko w razie potrzeby (3 zamiast 3,00)",
     )
 
     private fun lt() = arrayOf(
@@ -1782,8 +1782,8 @@ object I18n {
         "Vėliavos ir kriptovaliutų simboliai prieš valiutų kodus",
         "Palikite „Iki“ tuščią = kursas tą vieną dieną",
         "Centriniai bankai skelbia tik vieną kursą per dieną.",
-        "Sveikieji skaičiai be kablelio",
-        "Kablelį ir dešimtaines rodyti tik įvedus kablelį",
+        "Sveikos reikšmės be kablelio",
+        "Kablelį ir dešimtaines rodyti tik kai reikia (3 vietoj 3,00)",
     )
 
     private fun lv() = arrayOf(
@@ -2022,8 +2022,8 @@ object I18n {
         "Karogi un kriptovalūtu simboli pirms valūtu kodiem",
         "Atstājiet “Līdz” tukšu = kurss šajā vienā dienā",
         "Centrālās bankas publicē tikai vienu kursu dienā.",
-        "Veseli skaitļi bez komata",
-        "Rādīt komatu un decimāldaļu tikai pēc komata ievadīšanas",
+        "Veselas vērtības bez komata",
+        "Rādīt komatu un decimāldaļu tikai, ja vajag (3, nevis 3,00)",
     )
 
     private fun et() = arrayOf(
@@ -2262,8 +2262,8 @@ object I18n {
         "Lipud ja krüptosümbolid valuutakoodide ees",
         "Jäta „Kuni” tühjaks = kurss sel ühel päeval",
         "Keskpangad avaldavad ainult ühe kursi päevas.",
-        "Täisarvud ilma komata",
-        "Näita koma ja kümnendkohti alles siis, kui sisestad koma",
+        "Täisväärtused ilma komata",
+        "Näita koma ja kümnendkohti ainult vajadusel (3, mitte 3,00)",
     )
 
     private fun fr() = arrayOf(
@@ -2502,8 +2502,8 @@ object I18n {
         "Drapeaux et symboles crypto devant les codes de devise",
         "Laisser « Au » vide = cours de ce seul jour",
         "Les banques centrales ne publient qu’un cours par jour.",
-        "Nombres entiers sans virgule",
-        "Afficher la virgule et les décimales seulement après l’avoir saisie",
+        "Valeurs entières sans virgule",
+        "Afficher la virgule et les décimales seulement si nécessaire (3 au lieu de 3,00)",
     )
 
     private fun es() = arrayOf(
@@ -2742,8 +2742,8 @@ object I18n {
         "Banderas y símbolos cripto antes de los códigos",
         "Deja «Hasta» vacío = cambio de ese único día",
         "Los bancos centrales publican solo un cambio al día.",
-        "Números enteros sin coma",
-        "Mostrar la coma y los decimales solo al escribir una coma",
+        "Valores enteros sin coma",
+        "Mostrar la coma y los decimales solo cuando hagan falta (3 en vez de 3,00)",
     )
 
     private fun it() = arrayOf(
@@ -2982,8 +2982,8 @@ object I18n {
         "Bandiere e simboli crypto prima dei codici valuta",
         "Lascia «A» vuoto = cambio di quel solo giorno",
         "Le banche centrali pubblicano un solo cambio al giorno.",
-        "Numeri interi senza virgola",
-        "Mostra la virgola e i decimali solo quando digiti una virgola",
+        "Valori interi senza virgola",
+        "Mostra virgola e decimali solo se servono (3 invece di 3,00)",
     )
 
     private fun pt() = arrayOf(
@@ -3222,8 +3222,8 @@ object I18n {
         "Bandeiras e símbolos cripto antes dos códigos",
         "Deixe «Até» vazio = câmbio desse único dia",
         "Os bancos centrais publicam apenas um câmbio por dia.",
-        "Números inteiros sem vírgula",
-        "Mostrar a vírgula e as casas decimais só depois de digitar uma vírgula",
+        "Valores inteiros sem vírgula",
+        "Mostrar a vírgula e as casas decimais só quando necessário (3 em vez de 3,00)",
     )
 
     private fun nl() = arrayOf(
@@ -3462,8 +3462,8 @@ object I18n {
         "Vlaggen en cryptosymbolen vóór de valutacodes",
         "Laat „Tot” leeg = koers op die ene dag",
         "Centrale banken publiceren maar één koers per dag.",
-        "Hele getallen zonder komma",
-        "Komma en decimalen pas tonen als je een komma typt",
+        "Hele waarden zonder komma",
+        "Komma en decimalen alleen tonen als ze nodig zijn (3 in plaats van 3,00)",
     )
 
     private fun tr() = arrayOf(
@@ -3702,8 +3702,8 @@ object I18n {
         "Para birimi kodlarından önce bayraklar ve kripto simgeleri",
         "“Bitiş” boş bırakılırsa = yalnızca o günün kuru",
         "Merkez bankaları günde yalnızca bir kur yayımlar.",
-        "Tam sayılar virgülsüz",
-        "Virgül ve ondalıkları yalnızca virgül yazınca göster",
+        "Tam değerler virgülsüz",
+        "Virgül ve ondalıkları yalnızca gerektiğinde göster (3,00 yerine 3)",
     )
 
     private fun cs() = arrayOf(
@@ -3942,8 +3942,8 @@ object I18n {
         "Vlajky a symboly kryptoměn před kódy měn",
         "Nechte „Do“ prázdné = kurz v tento jeden den",
         "Centrální banky zveřejňují jen jeden kurz denně.",
-        "Celá čísla bez čárky",
-        "Čárku a desetinná místa zobrazit až po zadání čárky",
+        "Celé hodnoty bez čárky",
+        "Čárku a desetinná místa zobrazit jen v případě potřeby (3 místo 3,00)",
     )
 
     private fun hu() = arrayOf(
@@ -4182,8 +4182,8 @@ object I18n {
         "Zászlók és kriptoszimbólumok a pénznemkódok előtt",
         "Hagyja üresen a „Ig” mezőt = csak annak a napnak az árfolyama",
         "A jegybankok naponta csak egy árfolyamot közölnek.",
-        "Egész számok vessző nélkül",
-        "Vessző és tizedesjegyek csak vessző beírása után",
+        "Egész értékek vessző nélkül",
+        "Vessző és tizedesjegyek csak ha szükséges (3,00 helyett 3)",
     )
 
     private fun ro() = arrayOf(
@@ -4422,8 +4422,8 @@ object I18n {
         "Steaguri și simboluri cripto înaintea codurilor",
         "Lăsați „Până la” gol = cursul din acea zi",
         "Băncile centrale publică un singur curs pe zi.",
-        "Numere întregi fără virgulă",
-        "Afișează virgula și zecimalele doar după ce tastezi virgula",
+        "Valori întregi fără virgulă",
+        "Afișează virgula și zecimalele doar când e nevoie (3 în loc de 3,00)",
     )
 
     private fun bg() = arrayOf(
@@ -4662,8 +4662,8 @@ object I18n {
         "Знамена и крипто символи пред кодовете на валутите",
         "Оставете „До“ празно = курс за този ден",
         "Централните банки публикуват само един курс на ден.",
-        "Цели числа без запетая",
-        "Показвай запетая и десетични знаци едва след въвеждане на запетая",
+        "Цели стойности без запетая",
+        "Показвай запетая и десетични знаци само при нужда (3 вместо 3,00)",
     )
 
     private fun el() = arrayOf(
@@ -4902,8 +4902,8 @@ object I18n {
         "Σημαίες και σύμβολα κρύπτο πριν από τους κωδικούς",
         "Αφήστε το «Έως» κενό = ισοτιμία μόνο εκείνης της ημέρας",
         "Οι κεντρικές τράπεζες δημοσιεύουν μόνο μία ισοτιμία την ημέρα.",
-        "Ακέραιοι χωρίς υποδιαστολή",
-        "Εμφάνιση υποδιαστολής και δεκαδικών μόνο όταν την πληκτρολογήσεις",
+        "Ακέραιες τιμές χωρίς υποδιαστολή",
+        "Εμφάνιση δεκαδικών μόνο όταν χρειάζονται (3 αντί για 3,00)",
     )
 
     private fun sv() = arrayOf(
@@ -5142,8 +5142,8 @@ object I18n {
         "Flaggor och kryptosymboler före valutakoderna",
         "Lämna ”Till” tomt = kurs för just den dagen",
         "Centralbanker publicerar bara en kurs per dag.",
-        "Heltal utan decimaltecken",
-        "Visa decimaltecken och decimaler först när du skriver ett",
+        "Hela värden utan decimaltecken",
+        "Visa decimaler bara när de behövs (3 i stället för 3,00)",
     )
 
     private fun fi() = arrayOf(
@@ -5382,8 +5382,8 @@ object I18n {
         "Liput ja kryptosymbolit valuuttakoodien edessä",
         "Jätä ”Asti” tyhjäksi = kurssi vain sinä päivänä",
         "Keskuspankit julkaisevat vain yhden kurssin päivässä.",
-        "Kokonaisluvut ilman pilkkua",
-        "Näytä pilkku ja desimaalit vasta, kun kirjoitat pilkun",
+        "Kokonaisarvot ilman pilkkua",
+        "Näytä pilkku ja desimaalit vain tarvittaessa (3 eikä 3,00)",
     )
 
     private fun kk() = arrayOf(
@@ -5622,8 +5622,8 @@ object I18n {
         "Валюта кодтарының алдындағы жалаулар мен крипто таңбалары",
         "«Дейін» бос қалса = сол күнгі бағам",
         "Орталық банктер күніне тек бір бағам жариялайды.",
-        "Бүтін сандар үтірсіз",
-        "Үтір мен ондық бөлікті тек үтір енгізгенде көрсету",
+        "Бүтін мәндер үтірсіз",
+        "Үтір мен ондық бөлікті тек қажет болғанда көрсету (3,00 орнына 3)",
     )
 
     private fun ka() = arrayOf(
@@ -5862,8 +5862,8 @@ object I18n {
         "დროშები და კრიპტო სიმბოლოები ვალუტის კოდების წინ",
         "„მდე“ ცარიელი = კურსი მხოლოდ ამ დღეს",
         "ცენტრალური ბანკები დღეში მხოლოდ ერთ კურსს აქვეყნებენ.",
-        "მთელი რიცხვები მძიმის გარეშე",
-        "მძიმე და ათწილადები მხოლოდ მძიმის აკრეფის შემდეგ",
+        "მთელი მნიშვნელობები მძიმის გარეშე",
+        "მძიმე და ათწილადები მხოლოდ საჭიროებისას (3 და არა 3,00)",
     )
 
     private fun zh() = arrayOf(
@@ -6102,8 +6102,8 @@ object I18n {
         "货币代码前的国旗和加密货币符号",
         "“至”留空 = 仅显示该日汇率",
         "央行每天只公布一个汇率。",
-        "整数不显示小数点",
-        "输入小数点后才显示小数位",
+        "整数值不显示小数点",
+        "仅在需要时显示小数位（3 而不是 3.00）",
     )
 
     private fun ja() = arrayOf(
@@ -6342,8 +6342,8 @@ object I18n {
         "通貨コードの前の国旗と暗号資産シンボル",
         "「終了」を空欄にすると その日のレート",
         "中央銀行のレートは1日1回のみです。",
-        "整数は小数点なしで表示",
-        "小数点を入力したときだけ小数を表示",
+        "整数値は小数点なし",
+        "必要なときだけ小数を表示（3.00 ではなく 3）",
     )
 
     private fun ko() = arrayOf(
@@ -6582,8 +6582,8 @@ object I18n {
         "통화 코드 앞의 국기와 암호화폐 기호",
         "‘종료’를 비워 두면 = 그날의 환율",
         "중앙은행은 하루에 한 번만 환율을 발표합니다.",
-        "정수는 소수점 없이",
-        "소수점을 입력할 때만 소수 자릿수 표시",
+        "정수 값은 소수점 없이",
+        "필요할 때만 소수 자릿수 표시 (3.00 대신 3)",
     )
 
     private fun ar() = arrayOf(
@@ -6822,8 +6822,8 @@ object I18n {
         "الأعلام ورموز العملات المشفرة قبل رموز العملات",
         "اترك «إلى» فارغًا = سعر ذلك اليوم فقط",
         "تنشر البنوك المركزية سعرًا واحدًا فقط في اليوم.",
-        "أعداد صحيحة بدون فاصلة",
-        "إظهار الفاصلة والكسور العشرية فقط بعد كتابة الفاصلة",
+        "قيم صحيحة بدون فاصلة",
+        "إظهار الفاصلة والكسور العشرية فقط عند الحاجة (3 بدلاً من 3.00)",
     )
 
     private fun he() = arrayOf(
@@ -7062,8 +7062,8 @@ object I18n {
         "דגלים וסמלי קריפטו לפני קודי המטבע",
         "השאירו את „עד” ריק = שער של אותו יום בלבד",
         "בנקים מרכזיים מפרסמים שער אחד בלבד ביום.",
-        "מספרים שלמים בלי נקודה עשרונית",
-        "הצג נקודה עשרונית וספרות אחריה רק אחרי שהקלדת אותה",
+        "ערכים שלמים בלי נקודה עשרונית",
+        "הצג ספרות אחרי הנקודה רק כשצריך (3 במקום 3.00)",
     )
 
     private fun hi() = arrayOf(
@@ -7302,8 +7302,8 @@ object I18n {
         "मुद्रा कोड से पहले झंडे और क्रिप्टो प्रतीक",
         "“तक” खाली छोड़ें = केवल उस दिन का भाव",
         "केंद्रीय बैंक दिन में केवल एक भाव जारी करते हैं।",
-        "पूर्ण संख्याएँ बिना दशमलव के",
-        "दशमलव चिह्न टाइप करने पर ही दशमलव अंक दिखाएँ",
+        "पूर्ण मान बिना दशमलव के",
+        "दशमलव अंक केवल ज़रूरत होने पर दिखाएँ (3.00 के बजाय 3)",
     )
 
     private fun vi() = arrayOf(
@@ -7542,8 +7542,8 @@ object I18n {
         "Cờ và ký hiệu tiền mã hóa trước mã tiền tệ",
         "Để trống “Đến” = tỷ giá của riêng ngày đó",
         "Ngân hàng trung ương chỉ công bố một tỷ giá mỗi ngày.",
-        "Số nguyên không có dấu thập phân",
-        "Chỉ hiện dấu thập phân khi bạn gõ nó",
+        "Giá trị nguyên không có dấu thập phân",
+        "Chỉ hiện phần thập phân khi cần (3 thay vì 3,00)",
     )
 
 }
