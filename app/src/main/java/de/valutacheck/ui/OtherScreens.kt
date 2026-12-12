@@ -606,14 +606,15 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                             // „Alle geladen“ + Datum/Uhrzeit des letzten vollständigen Ladens
                             if (state.prefetchAllAt > 0L) {
                                 val at = Dates.dateTime(state.prefetchAllAt, " - ")
-                                Row(Modifier.padding(top = 6.dp, start = 4.dp), verticalAlignment = Alignment.Top) {
-                                    Icon(Icons.Filled.Check, null, tint = AppColors.GreenLight, modifier = Modifier.padding(top = 1.dp).size(16.dp))
+                                // v2.79: eine Zeile, mittig unter dem Knopf
+                                Row(
+                                    Modifier.fillMaxWidth().padding(top = 6.dp),
+                                    horizontalArrangement = Arrangement.Center,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(Icons.Filled.Check, null, tint = AppColors.GreenLight, modifier = Modifier.size(16.dp))
                                     Spacer(Modifier.width(6.dp))
-                                    // Text und darunter Datum/Uhrzeit
-                                    Column {
-                                        Text(tr(S.PREFETCH_DONE), color = AppColors.TextGray, fontSize = 13.sp)
-                                        Text(at, color = AppColors.TextGray, fontSize = 13.sp)
-                                    }
+                                    Text(tr(S.PREFETCH_DONE) + " · " + at, color = AppColors.TextGray, fontSize = 13.sp, maxLines = 1)
                                 }
                             }
                         } else {
