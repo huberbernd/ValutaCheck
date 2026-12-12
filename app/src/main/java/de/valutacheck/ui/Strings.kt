@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, PICK_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION, EXPORT_CHART, ALERT_NOTIFY_OFF, ALERT_ALLOW, ALERT_WAITING, RATE_UNCHECKED, ALERT_PARSED, ALERT_ALREADY, ALERT_FAR, ALERT_STEP_DOWN, ALERT_STEP_UP, ALERT_EXISTING, ALERT_NEW, ALERT_EDIT, ALERT_ADD_NEW, ALERT_SAVE_CHANGE, ALERT_NEW_INSTEAD, WIDGET_TEXT_COLOR, WIDGET_COLOR_OFF, WIDGET_COLORS, WIDGET_ACCENT_COLOR, ALERT_SNOOZE_HOUR, ALERT_ACTIVE_EACH, ALERT_REPEAT_CRYPTO, WIDGET_ICONS, WIDGET_ICONS_HINT, SINGLE_DAY_HINT, ONE_RATE_PER_DAY, WHOLE_NO_COMMA, WHOLE_NO_COMMA_SUB }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, PICK_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION, EXPORT_CHART, ALERT_NOTIFY_OFF, ALERT_ALLOW, ALERT_WAITING, RATE_UNCHECKED, ALERT_PARSED, ALERT_ALREADY, ALERT_FAR, ALERT_STEP_DOWN, ALERT_STEP_UP, ALERT_EXISTING, ALERT_NEW, ALERT_EDIT, ALERT_ADD_NEW, ALERT_SAVE_CHANGE, ALERT_NEW_INSTEAD, WIDGET_TEXT_COLOR, WIDGET_COLOR_OFF, WIDGET_COLORS, WIDGET_ACCENT_COLOR, ALERT_SNOOZE_HOUR, ALERT_ACTIVE_EACH, ALERT_REPEAT_CRYPTO, WIDGET_ICONS, WIDGET_ICONS_HINT, SINGLE_DAY_HINT, ONE_RATE_PER_DAY, WHOLE_NO_COMMA, WHOLE_NO_COMMA_SUB, VERSION }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -344,6 +344,7 @@ object I18n {
         "Notenbanken melden nur einen Kurs pro Tag.",
         "Ganze Werte ohne Komma",
         "Komma und Nachkommastellen nur zeigen, wenn sie gebraucht werden (3 statt 3,00)",
+        "Version",
     )
 
     private fun en() = arrayOf(
@@ -584,6 +585,7 @@ object I18n {
         "Central banks publish only one rate per day.",
         "Whole values without decimals",
         "Show decimals only when needed (3 instead of 3.00)",
+        "Version",
     )
 
     private fun ru() = arrayOf(
@@ -824,6 +826,7 @@ object I18n {
         "Центробанки публикуют только один курс в день.",
         "Целые значения без запятой",
         "Показывать запятую и дробную часть только при необходимости (3 вместо 3,00)",
+        "Версия",
     )
 
     private fun be() = arrayOf(
@@ -1064,6 +1067,7 @@ object I18n {
         "Нацбанкі публікуюць толькі адзін курс у дзень.",
         "Цэлыя значэнні без коскі",
         "Паказваць коску і дробную частку толькі калі трэба (3 замест 3,00)",
+        "Версія",
     )
 
     private fun uk() = arrayOf(
@@ -1304,6 +1308,7 @@ object I18n {
         "Центробанки публікують лише один курс на день.",
         "Цілі значення без коми",
         "Показувати кому й дробову частину лише за потреби (3 замість 3,00)",
+        "Версія",
     )
 
     private fun pl() = arrayOf(
@@ -1544,6 +1549,7 @@ object I18n {
         "Banki centralne podają tylko jeden kurs dziennie.",
         "Pełne wartości bez przecinka",
         "Pokazuj przecinek i miejsca po przecinku tylko w razie potrzeby (3 zamiast 3,00)",
+        "Wersja",
     )
 
     private fun lt() = arrayOf(
@@ -1784,6 +1790,7 @@ object I18n {
         "Centriniai bankai skelbia tik vieną kursą per dieną.",
         "Sveikos reikšmės be kablelio",
         "Kablelį ir dešimtaines rodyti tik kai reikia (3 vietoj 3,00)",
+        "Versija",
     )
 
     private fun lv() = arrayOf(
@@ -2024,6 +2031,7 @@ object I18n {
         "Centrālās bankas publicē tikai vienu kursu dienā.",
         "Veselas vērtības bez komata",
         "Rādīt komatu un decimāldaļu tikai, ja vajag (3, nevis 3,00)",
+        "Versija",
     )
 
     private fun et() = arrayOf(
@@ -2264,6 +2272,7 @@ object I18n {
         "Keskpangad avaldavad ainult ühe kursi päevas.",
         "Täisväärtused ilma komata",
         "Näita koma ja kümnendkohti ainult vajadusel (3, mitte 3,00)",
+        "Versioon",
     )
 
     private fun fr() = arrayOf(
@@ -2504,6 +2513,7 @@ object I18n {
         "Les banques centrales ne publient qu’un cours par jour.",
         "Valeurs entières sans virgule",
         "Afficher la virgule et les décimales seulement si nécessaire (3 au lieu de 3,00)",
+        "Version",
     )
 
     private fun es() = arrayOf(
@@ -2744,6 +2754,7 @@ object I18n {
         "Los bancos centrales publican solo un cambio al día.",
         "Valores enteros sin coma",
         "Mostrar la coma y los decimales solo cuando hagan falta (3 en vez de 3,00)",
+        "Versión",
     )
 
     private fun it() = arrayOf(
@@ -2984,6 +2995,7 @@ object I18n {
         "Le banche centrali pubblicano un solo cambio al giorno.",
         "Valori interi senza virgola",
         "Mostra virgola e decimali solo se servono (3 invece di 3,00)",
+        "Versione",
     )
 
     private fun pt() = arrayOf(
@@ -3224,6 +3236,7 @@ object I18n {
         "Os bancos centrais publicam apenas um câmbio por dia.",
         "Valores inteiros sem vírgula",
         "Mostrar a vírgula e as casas decimais só quando necessário (3 em vez de 3,00)",
+        "Versão",
     )
 
     private fun nl() = arrayOf(
@@ -3464,6 +3477,7 @@ object I18n {
         "Centrale banken publiceren maar één koers per dag.",
         "Hele waarden zonder komma",
         "Komma en decimalen alleen tonen als ze nodig zijn (3 in plaats van 3,00)",
+        "Versie",
     )
 
     private fun tr() = arrayOf(
@@ -3704,6 +3718,7 @@ object I18n {
         "Merkez bankaları günde yalnızca bir kur yayımlar.",
         "Tam değerler virgülsüz",
         "Virgül ve ondalıkları yalnızca gerektiğinde göster (3,00 yerine 3)",
+        "Sürüm",
     )
 
     private fun cs() = arrayOf(
@@ -3944,6 +3959,7 @@ object I18n {
         "Centrální banky zveřejňují jen jeden kurz denně.",
         "Celé hodnoty bez čárky",
         "Čárku a desetinná místa zobrazit jen v případě potřeby (3 místo 3,00)",
+        "Verze",
     )
 
     private fun hu() = arrayOf(
@@ -4184,6 +4200,7 @@ object I18n {
         "A jegybankok naponta csak egy árfolyamot közölnek.",
         "Egész értékek vessző nélkül",
         "Vessző és tizedesjegyek csak ha szükséges (3,00 helyett 3)",
+        "Verzió",
     )
 
     private fun ro() = arrayOf(
@@ -4424,6 +4441,7 @@ object I18n {
         "Băncile centrale publică un singur curs pe zi.",
         "Valori întregi fără virgulă",
         "Afișează virgula și zecimalele doar când e nevoie (3 în loc de 3,00)",
+        "Versiunea",
     )
 
     private fun bg() = arrayOf(
@@ -4664,6 +4682,7 @@ object I18n {
         "Централните банки публикуват само един курс на ден.",
         "Цели стойности без запетая",
         "Показвай запетая и десетични знаци само при нужда (3 вместо 3,00)",
+        "Версия",
     )
 
     private fun el() = arrayOf(
@@ -4904,6 +4923,7 @@ object I18n {
         "Οι κεντρικές τράπεζες δημοσιεύουν μόνο μία ισοτιμία την ημέρα.",
         "Ακέραιες τιμές χωρίς υποδιαστολή",
         "Εμφάνιση δεκαδικών μόνο όταν χρειάζονται (3 αντί για 3,00)",
+        "Έκδοση",
     )
 
     private fun sv() = arrayOf(
@@ -5144,6 +5164,7 @@ object I18n {
         "Centralbanker publicerar bara en kurs per dag.",
         "Hela värden utan decimaltecken",
         "Visa decimaler bara när de behövs (3 i stället för 3,00)",
+        "Version",
     )
 
     private fun fi() = arrayOf(
@@ -5384,6 +5405,7 @@ object I18n {
         "Keskuspankit julkaisevat vain yhden kurssin päivässä.",
         "Kokonaisarvot ilman pilkkua",
         "Näytä pilkku ja desimaalit vain tarvittaessa (3 eikä 3,00)",
+        "Versio",
     )
 
     private fun kk() = arrayOf(
@@ -5624,6 +5646,7 @@ object I18n {
         "Орталық банктер күніне тек бір бағам жариялайды.",
         "Бүтін мәндер үтірсіз",
         "Үтір мен ондық бөлікті тек қажет болғанда көрсету (3,00 орнына 3)",
+        "Нұсқа",
     )
 
     private fun ka() = arrayOf(
@@ -5864,6 +5887,7 @@ object I18n {
         "ცენტრალური ბანკები დღეში მხოლოდ ერთ კურსს აქვეყნებენ.",
         "მთელი მნიშვნელობები მძიმის გარეშე",
         "მძიმე და ათწილადები მხოლოდ საჭიროებისას (3 და არა 3,00)",
+        "ვერსია",
     )
 
     private fun zh() = arrayOf(
@@ -6104,6 +6128,7 @@ object I18n {
         "央行每天只公布一个汇率。",
         "整数值不显示小数点",
         "仅在需要时显示小数位（3 而不是 3.00）",
+        "版本",
     )
 
     private fun ja() = arrayOf(
@@ -6344,6 +6369,7 @@ object I18n {
         "中央銀行のレートは1日1回のみです。",
         "整数値は小数点なし",
         "必要なときだけ小数を表示（3.00 ではなく 3）",
+        "バージョン",
     )
 
     private fun ko() = arrayOf(
@@ -6584,6 +6610,7 @@ object I18n {
         "중앙은행은 하루에 한 번만 환율을 발표합니다.",
         "정수 값은 소수점 없이",
         "필요할 때만 소수 자릿수 표시 (3.00 대신 3)",
+        "버전",
     )
 
     private fun ar() = arrayOf(
@@ -6824,6 +6851,7 @@ object I18n {
         "تنشر البنوك المركزية سعرًا واحدًا فقط في اليوم.",
         "قيم صحيحة بدون فاصلة",
         "إظهار الفاصلة والكسور العشرية فقط عند الحاجة (3 بدلاً من 3.00)",
+        "الإصدار",
     )
 
     private fun he() = arrayOf(
@@ -7064,6 +7092,7 @@ object I18n {
         "בנקים מרכזיים מפרסמים שער אחד בלבד ביום.",
         "ערכים שלמים בלי נקודה עשרונית",
         "הצג ספרות אחרי הנקודה רק כשצריך (3 במקום 3.00)",
+        "גרסה",
     )
 
     private fun hi() = arrayOf(
@@ -7304,6 +7333,7 @@ object I18n {
         "केंद्रीय बैंक दिन में केवल एक भाव जारी करते हैं।",
         "पूर्ण मान बिना दशमलव के",
         "दशमलव अंक केवल ज़रूरत होने पर दिखाएँ (3.00 के बजाय 3)",
+        "संस्करण",
     )
 
     private fun vi() = arrayOf(
@@ -7544,6 +7574,7 @@ object I18n {
         "Ngân hàng trung ương chỉ công bố một tỷ giá mỗi ngày.",
         "Giá trị nguyên không có dấu thập phân",
         "Chỉ hiện phần thập phân khi cần (3 thay vì 3,00)",
+        "Phiên bản",
     )
 
 }
