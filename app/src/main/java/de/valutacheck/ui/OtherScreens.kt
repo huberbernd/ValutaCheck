@@ -34,6 +34,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -718,7 +722,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Kopfzeile „Theme bearbeiten“ bleibt immer lesbar, auch bei verstellten Farben
-                Icon(Icons.Filled.Palette, null, tint = AppColors.CardTitle)
+                Icon(Icons.Outlined.Palette, null, tint = AppColors.CardTitle)  // v2.60: Umriss wie die Glocke
                 Spacer(Modifier.width(12.dp))
                 Text(
                     tr(S.THEME_EDIT), color = AppColors.CardTitle,
@@ -1017,7 +1021,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                             .padding(horizontal = 16.dp, vertical = 16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Filled.Favorite, null, tint = AppColors.CardTitle)
+                        Icon(Icons.Outlined.FavoriteBorder, null, tint = AppColors.CardTitle)
                         Spacer(Modifier.width(12.dp))
                         Text(tr(S.SUPPORT), color = AppColors.CardTitle, fontSize = 17.sp, modifier = Modifier.weight(1f))
                         Icon(
@@ -1052,7 +1056,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                     .padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Filled.Info, null, tint = AppColors.CardTitle)
+                Icon(Icons.Outlined.Info, null, tint = AppColors.CardTitle)
                 Spacer(Modifier.width(12.dp))
                 Text(tr(S.ABOUT), color = AppColors.CardTitle, fontSize = 17.sp, modifier = Modifier.weight(1f))
                 Icon(
@@ -1519,7 +1523,7 @@ private fun UpdateCard(vm: ConverterViewModel) {
                 st is de.valutacheck.data.InstallState.Ready -> Icon(Icons.Filled.CheckCircle, null, tint = accent)
                 checking -> CircularProgressIndicator(Modifier.size(20.dp), color = accent, strokeWidth = 2.dp)
                 u != null -> Icon(Icons.Filled.Download, null, tint = accent)
-                else -> Icon(Icons.Filled.CheckCircle, null, tint = AppColors.CardTitle)
+                else -> Icon(Icons.Outlined.CheckCircle, null, tint = AppColors.CardTitle)
             }
         }
         Spacer(Modifier.width(12.dp))
