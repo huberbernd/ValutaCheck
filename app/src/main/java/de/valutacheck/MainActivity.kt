@@ -327,6 +327,7 @@ private fun ScreenContent(
             loadRange = { b, t, from, to -> vm.historyRange(b, t, from, to) },
             loadRangeCached = { b, t, from, to -> vm.historyRangeCached(b, t, from, to) },
             rateOn = { b, t, d -> vm.rateOn(b, t, d) },
+            loadDay = { b, t, d -> vm.dayCurve(b, t, d) },
             myCodes = state.selected,
             onBack = { go(Screen.Main) },
             onPairChange = { nb, nt -> go(Screen.Chart(nb, nt, s.compare)) },

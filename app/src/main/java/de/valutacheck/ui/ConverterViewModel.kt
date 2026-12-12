@@ -339,6 +339,9 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
     suspend fun rateOn(base: String, target: String, date: LocalDate): Double? =
         repo.rateOn(base, target, date)
 
+    suspend fun dayCurve(base: String, target: String, date: LocalDate): List<Pair<LocalDate, Double>> =
+        repo.dayCurve(base, target, date)
+
     suspend fun historyCached(base: String, target: String, days: Int): List<Pair<LocalDate, Double>> =
         repo.historyCached(base, target, days)
 

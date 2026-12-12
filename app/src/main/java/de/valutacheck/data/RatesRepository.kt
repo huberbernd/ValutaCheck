@@ -438,6 +438,69 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
             if (pts.size >= 2 && pts.size >= dates.size * 0.6) pts else emptyList()
         }
 
+    /**
+     * v2.58: Verlauf eines einzelnen Tages. Mit Krypto: Stundenkurse (Binance, Ortszeit 0–24 Uhr),
+     * umgerechnet über den Tageskurs der Währung. Sonst (oder wenn keine Stundenkurse da sind):
+     * der eine Tageskurs zweimal, damit Chart sowie Hoch/Tief/Schnitt funktionieren.
+     */
+    suspend fun dayCurve(base: String, target: String, date: LocalDate): List<Pair<LocalDate, Double>> =
+        withContext(Dispatchers.IO) {
+            val key = "day-$base-$target-$date-${LocalDate.now()}"
+            historyCache[key]?.let { return@withContext it }
+            val cb = Currencies.isCrypto(base) && base !in USD_STABLE
+            val ct = Currencies.isCrypto(target) && target !in USD_STABLE
+            var result: List<Pair<LocalDate, Double>> = emptyList()
+            if (cb || ct) {
+                runCatching {
+                    // USD-Wert von 1 Einheit; Fiat über den Tageskurs (USD je EUR / Code je EUR)
+                    val hb = if (cb) hourlyUsd(base, date) else null
+                    val ht = if (ct) hourlyUsd(target, date) else null
+                    val usdB = if (cb) 0.0 else perEur(date, "USD") / perEur(date, base)
+                    val usdT = if (ct) 0.0 else perEur(date, "USD") / perEur(date, target)
+                    val times = when {
+                        hb != null && ht != null -> hb.keys.filter { it in ht }
+                        hb != null -> hb.keys.toList()
+                        else -> ht!!.keys.toList()
+                    }.sorted()
+                    result = times.mapNotNull { ts ->
+                        val vb = hb?.get(ts) ?: usdB
+                        val vt = ht?.get(ts) ?: usdT
+                        if (vb > 0 && vt > 0) date to vb / vt else null
+                    }
+                }
+            }
+            if (result.size < 2) {
+                val v = runCatching { historyPoint(date, base, target) }.getOrNull()?.takeIf { it.isFinite() && it > 0 }
+                result = if (v != null) listOf(date to v, date to v) else emptyList()
+            }
+            store.save()
+            if (result.size >= 2) historyCache[key] = result
+            result
+        }
+
+    /** Stündliche Schlusskurse in USD für den Kalendertag [date] (Ortszeit), Schlüssel = Startzeit */
+    private fun hourlyUsd(code: String, date: LocalDate): Map<Long, Double> {
+        val start = date.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val end = date.plusDays(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() - 1
+        val hosts = listOf("https://data-api.binance.vision", "https://api.binance.com")
+        val symbols = listOf(code) + (BINANCE_ALIAS[code]?.let { listOf(it) } ?: emptyList())
+        for (sym in symbols) for (h in hosts) {
+            try {
+                val arr = JSONArray(httpGet("$h/api/v3/klines?symbol=${sym}USDT&interval=1h&startTime=$start&endTime=$end&limit=30"))
+                val m = java.util.TreeMap<Long, Double>()
+                for (i in 0 until arr.length()) {
+                    val k = arr.getJSONArray(i)
+                    val close = k.getString(4).toDoubleOrNull() ?: continue
+                    if (close > 0) m[k.getLong(0)] = close
+                }
+                if (m.size >= 2) return m
+            } catch (e: Exception) {
+                // nächster Host / nächstes Kürzel
+            }
+        }
+        throw IOException("Keine Stundenkurse für $code")
+    }
+
     /** Kurs 1 [base] in [target] an einem beliebigen Datum (aus dem Speicher oder geladen) */
     suspend fun rateOn(base: String, target: String, date: LocalDate): Double? = withContext(Dispatchers.IO) {
         val r = runCatching { historyPoint(date, base, target) }.getOrNull()

@@ -1743,6 +1743,8 @@ fun ChartScreen(
     loadRange: suspend (String, String, LocalDate, LocalDate) -> List<Pair<LocalDate, Double>> = { _, _, _, _ -> emptyList() },
     loadRangeCached: suspend (String, String, LocalDate, LocalDate) -> List<Pair<LocalDate, Double>> = { _, _, _, _ -> emptyList() },
     rateOn: suspend (String, String, LocalDate) -> Double? = { _, _, _ -> null },
+    /** v2.58: Verlauf eines einzelnen Tages (Krypto stündlich, sonst ein Tageskurs) */
+    loadDay: suspend (String, String, LocalDate) -> List<Pair<LocalDate, Double>> = { _, _, _ -> emptyList() },
     myCodes: List<String> = emptyList(),
     onBack: () -> Unit,
     /** Anderes Währungspaar gewählt (Titel antippen) */
@@ -1758,10 +1760,6 @@ fun ChartScreen(
     var showAlertSheet by remember { mutableStateOf(false) }
     val alertContext = androidx.compose.ui.platform.LocalContext.current
     val allAlerts by de.valutacheck.data.RateAlerts.flow(alertContext).collectAsState()
-    // Kurs an einem frei gewählten Datum
-    var pickedDate by remember { mutableStateOf<LocalDate?>(null) }
-    var pickedRate by remember { mutableStateOf<Double?>(null) }
-    var pickedLoading by remember { mutableStateOf(false) }
     var inverted by shared.inverted
     var days by shared.days
     // Eigener Zeitraum (Von/Bis), darf ganz in der Vergangenheit liegen; null = feste Zeiträume
@@ -1790,7 +1788,9 @@ fun ChartScreen(
     // v2.42: große Kurse (ab 1.000) mit 2 Nachkommastellen, z. B. „42.952,00“ statt „42.952,0000“
     fun shownDec(v: Double): Int = if (kotlin.math.abs(v) >= 1000) 2 else shownDecimals
     val dateFmt = DateTimeFormatter.ofPattern("dd.MM.yyyy")
-    val periodText = custom?.let { it.first.format(dateFmt) + " – " + it.second.format(dateFmt) } ?: periodLong(days)
+    // v2.58: ein einzelner Tag ist ein eigener Zeitraum mit Von = Bis
+    val singleDay = custom?.takeIf { it.first == it.second }?.first
+    val periodText = custom?.let { if (singleDay != null) singleDay.format(dateFmt) else it.first.format(dateFmt) + " – " + it.second.format(dateFmt) } ?: periodLong(days)
 
     // v2.46: Zeitraum merken, damit er für das nächste Paar und nach einem Neustart gilt
     LaunchedEffect(days, custom) { ChartPeriodStore.save(days, custom) }
@@ -1799,11 +1799,13 @@ fun ChartScreen(
         val c = custom
         // Sofort aus dem Speicher anzeigen, dann im Hintergrund ergänzen
         val cached = catchingOrNull {
-            if (c != null) loadRangeCached(b, t, c.first, c.second) else loadCached(b, t, days)
+            if (c != null && c.first == c.second) null
+            else if (c != null) loadRangeCached(b, t, c.first, c.second) else loadCached(b, t, days)
         }
         points = cached?.takeIf { it.size >= 2 }
         val r = catchingOrNull {
-            if (c != null) loadRange(b, t, c.first, c.second) else load(b, t, days)
+            if (c != null && c.first == c.second) loadDay(b, t, c.first)
+            else if (c != null) loadRange(b, t, c.first, c.second) else load(b, t, days)
         }
         if (r != null && r.size >= 2) {
             points = r
@@ -1824,7 +1826,8 @@ fun ChartScreen(
         val codes = codesKey.filter { it != t }
         val cached = codes.mapNotNull { code ->
             val s = catchingOrNull {
-                if (c != null) loadRangeCached(code, t, c.first, c.second) else loadCached(code, t, days)
+                if (c != null && c.first == c.second) null
+                else if (c != null) loadRangeCached(code, t, c.first, c.second) else loadCached(code, t, days)
             }
             if (s != null && s.size >= 2) code to s else null
         }.toMap()
@@ -1833,7 +1836,8 @@ fun ChartScreen(
         val loaded = codes.map { code ->
             async {
                 code to catchingOrNull {
-                    if (c != null) loadRange(code, t, c.first, c.second) else load(code, t, days)
+                    if (c != null && c.first == c.second) loadDay(code, t, c.first)
+                    else if (c != null) loadRange(code, t, c.first, c.second) else load(code, t, days)
                 }.orEmpty()
             }
         }.awaitAll()
@@ -1977,6 +1981,10 @@ fun ChartScreen(
                     val first = p.first().second
                     val last = p.last().second
                     val change = (last - first) / first * 100
+                    if (singleDay != null && p.all { it.second == first }) {
+                        // v2.58: nur ein Tageskurs – keine Veränderung anzeigen
+                        Text(periodText, color = AppColors.TextGray, fontSize = 16.sp)
+                    } else
                     Text(
                         (if (change >= 0) "+" else "") + java.text.DecimalFormat("0.00", Fmt.symbols).format(change) +
                                 " % · " + periodText,
@@ -2023,53 +2031,16 @@ fun ChartScreen(
                         .clickable(interactionSource = calSrc, indication = null, onClickLabel = tr(S.CUSTOM)) { showRangeDialog = true }
                         .padding(vertical = 5.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (custom != null || (!compare && pickedDate != null)) AppColors.GreenDark else AppColors.RowActive)
+                        .background(if (custom != null) AppColors.GreenDark else AppColors.RowActive)
                         .indication(calSrc, androidx.compose.foundation.LocalIndication.current),
                     contentAlignment = Alignment.Center
                 ) {
                     // v2.17: weiß wie die Text-Felder, erst bei Auswahl in der Akzentfarbe
                     Icon(
                         Icons.Filled.CalendarMonth, tr(S.CUSTOM),
-                        tint = if (custom != null || (!compare && pickedDate != null)) AppColors.GreenLight else AppColors.OnRow,
+                        tint = if (custom != null) AppColors.GreenLight else AppColors.OnRow,
                         modifier = Modifier.size(21.dp)
                     )
-                }
-            }
-            // v2.56: Kurs an einem Tag – im Kalender oben nur „Von“ wählen, „Bis“ leer lassen
-            LaunchedEffect(b, t, pickedDate) {
-                val d = pickedDate ?: return@LaunchedEffect
-                pickedLoading = true
-                pickedRate = catchingOrNull { rateOn(b, t, d) }
-                pickedLoading = false
-            }
-            if (!compare) pickedDate?.let { d ->
-                Spacer(Modifier.height(5.dp))
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(AppColors.RowDark)
-                        .clickable { showRangeDialog = true }
-                        .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(Icons.Filled.CalendarMonth, null, tint = AppColors.GreenLight, modifier = Modifier.size(20.dp))
-                    Spacer(Modifier.width(10.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(tr(S.RATE_ON).replace("%s", d.format(dateFmt)), color = AppColors.TextGray, fontSize = 12.sp)
-                        when {
-                            pickedLoading -> CircularProgressIndicator(color = AppColors.GreenLight, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
-                            pickedRate != null -> Text(
-                                "1 $b = " + Fmt.number(pickedRate!!, shownDec(pickedRate!!), fixed = true) + " $t",
-                                color = AppColors.OnRow, fontSize = 17.sp, fontWeight = FontWeight.Bold
-                            )
-                            else -> Text(tr(S.NO_RATE_DATE), color = AppColors.TextGray, fontSize = 14.sp)
-                        }
-                    }
-                    Text(tr(S.CHANGE), color = AppColors.GreenLight, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                    IconButton(onClick = { pickedDate = null }) {
-                        Icon(Icons.Filled.Close, tr(S.CANCEL), tint = AppColors.TextGray, modifier = Modifier.size(20.dp))
-                    }
                 }
             }
             custom?.let { c ->
@@ -2086,7 +2057,7 @@ fun ChartScreen(
                     Icon(Icons.Filled.CalendarMonth, null, tint = AppColors.GreenLight, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        c.first.format(dateFmt) + " – " + c.second.format(dateFmt),
+                        periodText,
                         color = AppColors.OnRow, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.weight(1f)
                     )
@@ -2220,11 +2191,22 @@ fun ChartScreen(
                         tr(S.UNAVAILABLE),
                         color = AppColors.TextGray
                     )
-                    else -> LineChart(p, Modifier.fillMaxSize(), alertLines)
+                    else -> LineChart(
+                        p, Modifier.fillMaxSize(), alertLines,
+                        // v2.58: ein Tag – Stundenverlauf mit Uhrzeiten, sonst nur das Datum
+                        xLabelsOverride = singleDay?.let { d ->
+                            if (p.size > 2) listOf("00:00", "06:00", "12:00", "18:00", "24:00") else listOf(d.format(dateFmt))
+                        }
+                    )
                 }
             }
 
             if (p != null && p.size >= 2) {
+                if (singleDay != null) {
+                    if (p.all { it.second == p.first().second }) {
+                        Text(tr(S.ONE_RATE_PER_DAY), color = AppColors.TextGray, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+                    }
+                } else
                 Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
                     Text(p.first().first.format(dateFmt), color = AppColors.TextGray, fontSize = 12.sp)
                     Spacer(Modifier.weight(1f))
@@ -2318,7 +2300,8 @@ fun ChartScreen(
             initial = custom,
             onApply = { custom = it; showRangeDialog = false },
             // v2.56: nur „Von“ = Kurs an diesem Tag (nicht auf der Vergleichsseite)
-            onSingle = if (compare) null else ({ d: LocalDate -> pickedDate = d; showRangeDialog = false }),
+            // v2.58: nur „Von“ = dieser eine Tag als Zeitraum (Von = Bis)
+            onSingle = { d: LocalDate -> custom = d to d; showRangeDialog = false },
             onDismiss = { showRangeDialog = false }
         )
     }
@@ -2431,9 +2414,10 @@ private fun RangeDialog(
 ) {
     val fmt = DateTimeFormatter.ofPattern("dd.MM.yyyy")
     val today = LocalDate.now()
-    var fromText by remember { mutableStateOf(initial?.first?.format(fmt) ?: today.minusYears(1).format(fmt)) }
+    // v2.58: auf der Chartseite öffnet der Kalender immer leer
+    var fromText by remember { mutableStateOf(if (onSingle != null) "" else initial?.first?.format(fmt) ?: today.minusYears(1).format(fmt)) }
     // v2.56: ohne eigenen Zeitraum bleibt „Bis“ leer (= Kurs an einem Tag), sofern erlaubt
-    var toText by remember { mutableStateOf(initial?.second?.format(fmt) ?: if (onSingle != null) "" else today.format(fmt)) }
+    var toText by remember { mutableStateOf(if (onSingle != null) "" else initial?.second?.format(fmt) ?: today.format(fmt)) }
     var calendarFor by remember { mutableIntStateOf(0) } // 0 = zu, 1 = Von, 2 = Bis
     // Wird nach jeder Kalenderauswahl erhöht: Die Textfelder werden dann neu aufgebaut.
     // Sonst kann die noch verbundene Tastatur (IME) beim Zurückkehren in den Dialog
@@ -2470,7 +2454,7 @@ private fun RangeDialog(
                         onValueChange = { v -> if (which == 1) fromText = v.take(10) else toText = v.take(10) },
                         label = { Text(if (which == 1) tr(S.FROM) else tr(S.TO)) },
                         singleLine = true,
-                        isError = parseDate(value) == null && !(which == 2 && onSingle != null && value.isBlank()),
+                        isError = value.isNotBlank() && parseDate(value) == null,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         trailingIcon = {
                             IconButton(onClick = {
@@ -2786,7 +2770,12 @@ private fun LanguageDialog(current: String, onPick: (String) -> Unit, onDismiss:
 }
 
 @Composable
-private fun LineChart(points: List<Pair<LocalDate, Double>>, modifier: Modifier, alertLines: List<Double> = emptyList()) {
+private fun LineChart(
+    points: List<Pair<LocalDate, Double>>,
+    modifier: Modifier,
+    alertLines: List<Double> = emptyList(),
+    xLabelsOverride: List<String>? = null,
+) {
     val values = points.map { it.second }
     val alertLine = alertLines.minOrNull()
     val alertLineHi = alertLines.maxOrNull()
@@ -2813,7 +2802,7 @@ private fun LineChart(points: List<Pair<LocalDate, Double>>, modifier: Modifier,
         }
     )
     // Bei sehr kurzen Zeiträumen (1T) nur Anfang und Ende, sonst doppelte Daten
-    val xLabels = if (spanDays < 3) listOf(first.format(xFmt), last.format(xFmt))
+    val xLabels = xLabelsOverride ?: if (spanDays < 3) listOf(first.format(xFmt), last.format(xFmt))
     else (0..3).map { i -> first.plusDays(spanDays * i / 3).format(xFmt) }
 
     // Achsenspalte nur so breit wie der längste Wert -> rechter Rand = linker Rand
