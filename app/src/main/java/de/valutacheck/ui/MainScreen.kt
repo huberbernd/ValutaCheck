@@ -375,7 +375,7 @@ fun MainScreen(
                             val text = if (active) {
                                 Fmt.input(state.input)
                             } else {
-                                state.displayValueFor(i)?.let { Fmt.number(it, state.decimals, fixed = true) } ?: "—"
+                                state.displayValueFor(i)?.let { Fmt.number(it, state.decimals, fixed = true, wholeNoComma = state.wholeNoComma) } ?: "—"
                             }
                             Box(
                                 Modifier
@@ -398,7 +398,7 @@ fun MainScreen(
                                 scale = state.textScale,
                                 active = active,
                                 afterFee = state.afterFeeFor(i)?.let {
-                                    tr(S.AFTER_FEE).replace("%s", Fmt.number(it, state.decimals, fixed = true))
+                                    tr(S.AFTER_FEE).replace("%s", Fmt.number(it, state.decimals, fixed = true, wholeNoComma = state.wholeNoComma))
                                 },
                                 // v2.42: Kurs ungeprüft (Plausibilitätsprüfung) -> orange Zeile statt „nach Gebühr“
                                 warn = state.snapshot?.unchecked?.get(code)?.let { d ->
