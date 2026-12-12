@@ -453,7 +453,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                     fontSize = 11.sp
                 )
             }
-            Spacer(Modifier.height(36.dp))
+            Spacer(Modifier.height(22.dp))   // v2.68: Karten 14 dp höher (vorher 36 dp)
 
             // ---------- Systemeinstellungen (aufklappbar): Sprache, Kursquelle, Nachkommastellen, Gebühr,
             // Aktualisieren, Vorladen, Datenstand ----------
@@ -1338,7 +1338,8 @@ private fun HexColorRow(label: String, value: String, current: Color, onChange: 
         }
         Spacer(Modifier.width(12.dp))
         // Label bricht bei langen Übersetzungen um, statt ans Feld zu stoßen
-        Text(label, color = AppColors.OnBg, fontSize = 15.sp, modifier = Modifier.weight(1f))
+        // v2.68: Beschriftung im leichten Grau wie die übrigen Hinweistexte
+        Text(label, color = AppColors.readableOn(AppColors.TextGray, AppColors.CardBg, AppColors.CardHint), fontSize = 15.sp, modifier = Modifier.weight(1f))
         Spacer(Modifier.width(12.dp))
         // Nur noch #RRGGBB (6 Stellen): schmaleres Feld, kleinerer Innenabstand
         val interaction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
