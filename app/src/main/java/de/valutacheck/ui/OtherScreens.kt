@@ -1141,8 +1141,9 @@ private fun WidgetTextColorSection() {
             modifier = Modifier.semantics { contentDescription = tr(S.WIDGET_COLORS) }
         )
     }
-    Text(
-        tr(if (on) S.WIDGET_COLOR_ON else S.WIDGET_COLOR_OFF),
+    // v2.61: kein Hinweis mehr, wenn eigene Widget-Farben an sind
+    if (!on) Text(
+        tr(S.WIDGET_COLOR_OFF),
         color = AppColors.readableOn(AppColors.TextGray, AppColors.CardBg, AppColors.CardHint), fontSize = 13.sp
     )
     if (on) {
@@ -1923,13 +1924,9 @@ fun ChartScreen(
         containerColor = AppColors.Bg,
         topBar = {
             AppTopBar("$b → $t", onBack, onTitleClick = { showPairSheet = true }) {
-                // v2.36: Teilen/Speichern ganz rechts, links daneben Vergleich,
-                // nur im normalen Chart weiter links das Wechsel-Symbol
-                if (!compare) {
-                    IconButton(onClick = { inverted = !inverted }) {
-                        Icon(Icons.Filled.SwapHoriz, tr(S.SWAP))
-                    }
-                }
+                // v2.36: Teilen/Speichern ganz rechts, links daneben Vergleich.
+                // v2.61: kein Wechsel-Symbol mehr oben, damit der Paar-Pfeil ▾ Platz hat;
+                // getauscht wird in der Paarauswahl (⇄ zwischen Von und Nach)
                 // v2.46: Glocke = Kursalarm (nur im normalen Chart), jetzt links vom Vergleich
                 if (!compare) {
                     AlertBell(active = activePairAlerts > 0, count = activePairAlerts) { showAlertSheet = true }
