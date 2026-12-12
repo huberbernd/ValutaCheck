@@ -541,6 +541,20 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                                 }
                             }
                         }
+                        Spacer(Modifier.height(12.dp))
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .clickable { vm.setWholeNoComma(!state.wholeNoComma) }
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(tr(S.WHOLE_NO_COMMA), color = AppColors.GreenLight, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(tr(S.WHOLE_NO_COMMA_SUB), color = AppColors.TextGray, fontSize = 13.sp)
+                            }
+                            Switch(checked = state.wholeNoComma, onCheckedChange = { vm.setWholeNoComma(it) })
+                        }
 
                         // ---------- Bank-/Wechselgebühr ----------
                         Spacer(Modifier.height(28.dp))

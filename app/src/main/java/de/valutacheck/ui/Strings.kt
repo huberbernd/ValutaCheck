@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, PICK_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION, EXPORT_CHART, ALERT_NOTIFY_OFF, ALERT_ALLOW, ALERT_WAITING, RATE_UNCHECKED, ALERT_PARSED, ALERT_ALREADY, ALERT_FAR, ALERT_STEP_DOWN, ALERT_STEP_UP, ALERT_EXISTING, ALERT_NEW, ALERT_EDIT, ALERT_ADD_NEW, ALERT_SAVE_CHANGE, ALERT_NEW_INSTEAD, WIDGET_TEXT_COLOR, WIDGET_COLOR_OFF, WIDGET_COLORS, WIDGET_ACCENT_COLOR, ALERT_SNOOZE_HOUR, ALERT_ACTIVE_EACH, ALERT_REPEAT_CRYPTO, WIDGET_ICONS, WIDGET_ICONS_HINT, SINGLE_DAY_HINT, ONE_RATE_PER_DAY }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, QUICK_BUTTONS, QUICK_BUTTONS_SUB, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESH_NOW, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, PICK_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SUB, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION, EXPORT_CHART, ALERT_NOTIFY_OFF, ALERT_ALLOW, ALERT_WAITING, RATE_UNCHECKED, ALERT_PARSED, ALERT_ALREADY, ALERT_FAR, ALERT_STEP_DOWN, ALERT_STEP_UP, ALERT_EXISTING, ALERT_NEW, ALERT_EDIT, ALERT_ADD_NEW, ALERT_SAVE_CHANGE, ALERT_NEW_INSTEAD, WIDGET_TEXT_COLOR, WIDGET_COLOR_OFF, WIDGET_COLORS, WIDGET_ACCENT_COLOR, ALERT_SNOOZE_HOUR, ALERT_ACTIVE_EACH, ALERT_REPEAT_CRYPTO, WIDGET_ICONS, WIDGET_ICONS_HINT, SINGLE_DAY_HINT, ONE_RATE_PER_DAY, WHOLE_NO_COMMA, WHOLE_NO_COMMA_SUB }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -342,6 +342,8 @@ object I18n {
         "Flaggen und Krypto-Symbole vor den Währungscodes",
         "„Bis“ leer lassen = Kurs an diesem einen Tag",
         "Notenbanken melden nur einen Kurs pro Tag.",
+        "Ganze Zahlen ohne Komma",
+        "Komma und Nachkommastellen erst zeigen, wenn du ein Komma tippst",
     )
 
     private fun en() = arrayOf(
@@ -580,6 +582,8 @@ object I18n {
         "Flags and crypto symbols before the currency codes",
         "Leave “To” empty = rate on that single day",
         "Central banks publish only one rate per day.",
+        "Whole numbers without decimals",
+        "Show the decimal point only once you type one",
     )
 
     private fun ru() = arrayOf(
@@ -818,6 +822,8 @@ object I18n {
         "Флаги и символы криптовалют перед кодами валют",
         "Оставьте «По» пустым = курс на этот день",
         "Центробанки публикуют только один курс в день.",
+        "Целые числа без запятой",
+        "Показывать запятую и дробную часть только после ввода запятой",
     )
 
     private fun be() = arrayOf(
@@ -1056,6 +1062,8 @@ object I18n {
         "Сцягі і сімвалы крыптавалют перад кодамі валют",
         "Пакіньце «Па» пустым = курс на гэты дзень",
         "Нацбанкі публікуюць толькі адзін курс у дзень.",
+        "Цэлыя лікі без коскі",
+        "Паказваць коску і дробную частку толькі пасля ўводу коскі",
     )
 
     private fun uk() = arrayOf(
@@ -1294,6 +1302,8 @@ object I18n {
         "Прапори та символи криптовалют перед кодами валют",
         "Залиште «По» порожнім = курс на цей день",
         "Центробанки публікують лише один курс на день.",
+        "Цілі числа без коми",
+        "Показувати кому й дробову частину лише після введення коми",
     )
 
     private fun pl() = arrayOf(
@@ -1532,6 +1542,8 @@ object I18n {
         "Flagi i symbole kryptowalut przed kodami walut",
         "Zostaw „Do” puste = kurs z tego jednego dnia",
         "Banki centralne podają tylko jeden kurs dziennie.",
+        "Liczby całkowite bez przecinka",
+        "Pokazuj przecinek i miejsca po przecinku dopiero po jego wpisaniu",
     )
 
     private fun lt() = arrayOf(
@@ -1770,6 +1782,8 @@ object I18n {
         "Vėliavos ir kriptovaliutų simboliai prieš valiutų kodus",
         "Palikite „Iki“ tuščią = kursas tą vieną dieną",
         "Centriniai bankai skelbia tik vieną kursą per dieną.",
+        "Sveikieji skaičiai be kablelio",
+        "Kablelį ir dešimtaines rodyti tik įvedus kablelį",
     )
 
     private fun lv() = arrayOf(
@@ -2008,6 +2022,8 @@ object I18n {
         "Karogi un kriptovalūtu simboli pirms valūtu kodiem",
         "Atstājiet “Līdz” tukšu = kurss šajā vienā dienā",
         "Centrālās bankas publicē tikai vienu kursu dienā.",
+        "Veseli skaitļi bez komata",
+        "Rādīt komatu un decimāldaļu tikai pēc komata ievadīšanas",
     )
 
     private fun et() = arrayOf(
@@ -2246,6 +2262,8 @@ object I18n {
         "Lipud ja krüptosümbolid valuutakoodide ees",
         "Jäta „Kuni” tühjaks = kurss sel ühel päeval",
         "Keskpangad avaldavad ainult ühe kursi päevas.",
+        "Täisarvud ilma komata",
+        "Näita koma ja kümnendkohti alles siis, kui sisestad koma",
     )
 
     private fun fr() = arrayOf(
@@ -2484,6 +2502,8 @@ object I18n {
         "Drapeaux et symboles crypto devant les codes de devise",
         "Laisser « Au » vide = cours de ce seul jour",
         "Les banques centrales ne publient qu’un cours par jour.",
+        "Nombres entiers sans virgule",
+        "Afficher la virgule et les décimales seulement après l’avoir saisie",
     )
 
     private fun es() = arrayOf(
@@ -2722,6 +2742,8 @@ object I18n {
         "Banderas y símbolos cripto antes de los códigos",
         "Deja «Hasta» vacío = cambio de ese único día",
         "Los bancos centrales publican solo un cambio al día.",
+        "Números enteros sin coma",
+        "Mostrar la coma y los decimales solo al escribir una coma",
     )
 
     private fun it() = arrayOf(
@@ -2960,6 +2982,8 @@ object I18n {
         "Bandiere e simboli crypto prima dei codici valuta",
         "Lascia «A» vuoto = cambio di quel solo giorno",
         "Le banche centrali pubblicano un solo cambio al giorno.",
+        "Numeri interi senza virgola",
+        "Mostra la virgola e i decimali solo quando digiti una virgola",
     )
 
     private fun pt() = arrayOf(
@@ -3198,6 +3222,8 @@ object I18n {
         "Bandeiras e símbolos cripto antes dos códigos",
         "Deixe «Até» vazio = câmbio desse único dia",
         "Os bancos centrais publicam apenas um câmbio por dia.",
+        "Números inteiros sem vírgula",
+        "Mostrar a vírgula e as casas decimais só depois de digitar uma vírgula",
     )
 
     private fun nl() = arrayOf(
@@ -3436,6 +3462,8 @@ object I18n {
         "Vlaggen en cryptosymbolen vóór de valutacodes",
         "Laat „Tot” leeg = koers op die ene dag",
         "Centrale banken publiceren maar één koers per dag.",
+        "Hele getallen zonder komma",
+        "Komma en decimalen pas tonen als je een komma typt",
     )
 
     private fun tr() = arrayOf(
@@ -3674,6 +3702,8 @@ object I18n {
         "Para birimi kodlarından önce bayraklar ve kripto simgeleri",
         "“Bitiş” boş bırakılırsa = yalnızca o günün kuru",
         "Merkez bankaları günde yalnızca bir kur yayımlar.",
+        "Tam sayılar virgülsüz",
+        "Virgül ve ondalıkları yalnızca virgül yazınca göster",
     )
 
     private fun cs() = arrayOf(
@@ -3912,6 +3942,8 @@ object I18n {
         "Vlajky a symboly kryptoměn před kódy měn",
         "Nechte „Do“ prázdné = kurz v tento jeden den",
         "Centrální banky zveřejňují jen jeden kurz denně.",
+        "Celá čísla bez čárky",
+        "Čárku a desetinná místa zobrazit až po zadání čárky",
     )
 
     private fun hu() = arrayOf(
@@ -4150,6 +4182,8 @@ object I18n {
         "Zászlók és kriptoszimbólumok a pénznemkódok előtt",
         "Hagyja üresen a „Ig” mezőt = csak annak a napnak az árfolyama",
         "A jegybankok naponta csak egy árfolyamot közölnek.",
+        "Egész számok vessző nélkül",
+        "Vessző és tizedesjegyek csak vessző beírása után",
     )
 
     private fun ro() = arrayOf(
@@ -4388,6 +4422,8 @@ object I18n {
         "Steaguri și simboluri cripto înaintea codurilor",
         "Lăsați „Până la” gol = cursul din acea zi",
         "Băncile centrale publică un singur curs pe zi.",
+        "Numere întregi fără virgulă",
+        "Afișează virgula și zecimalele doar după ce tastezi virgula",
     )
 
     private fun bg() = arrayOf(
@@ -4626,6 +4662,8 @@ object I18n {
         "Знамена и крипто символи пред кодовете на валутите",
         "Оставете „До“ празно = курс за този ден",
         "Централните банки публикуват само един курс на ден.",
+        "Цели числа без запетая",
+        "Показвай запетая и десетични знаци едва след въвеждане на запетая",
     )
 
     private fun el() = arrayOf(
@@ -4864,6 +4902,8 @@ object I18n {
         "Σημαίες και σύμβολα κρύπτο πριν από τους κωδικούς",
         "Αφήστε το «Έως» κενό = ισοτιμία μόνο εκείνης της ημέρας",
         "Οι κεντρικές τράπεζες δημοσιεύουν μόνο μία ισοτιμία την ημέρα.",
+        "Ακέραιοι χωρίς υποδιαστολή",
+        "Εμφάνιση υποδιαστολής και δεκαδικών μόνο όταν την πληκτρολογήσεις",
     )
 
     private fun sv() = arrayOf(
@@ -5102,6 +5142,8 @@ object I18n {
         "Flaggor och kryptosymboler före valutakoderna",
         "Lämna ”Till” tomt = kurs för just den dagen",
         "Centralbanker publicerar bara en kurs per dag.",
+        "Heltal utan decimaltecken",
+        "Visa decimaltecken och decimaler först när du skriver ett",
     )
 
     private fun fi() = arrayOf(
@@ -5340,6 +5382,8 @@ object I18n {
         "Liput ja kryptosymbolit valuuttakoodien edessä",
         "Jätä ”Asti” tyhjäksi = kurssi vain sinä päivänä",
         "Keskuspankit julkaisevat vain yhden kurssin päivässä.",
+        "Kokonaisluvut ilman pilkkua",
+        "Näytä pilkku ja desimaalit vasta, kun kirjoitat pilkun",
     )
 
     private fun kk() = arrayOf(
@@ -5578,6 +5622,8 @@ object I18n {
         "Валюта кодтарының алдындағы жалаулар мен крипто таңбалары",
         "«Дейін» бос қалса = сол күнгі бағам",
         "Орталық банктер күніне тек бір бағам жариялайды.",
+        "Бүтін сандар үтірсіз",
+        "Үтір мен ондық бөлікті тек үтір енгізгенде көрсету",
     )
 
     private fun ka() = arrayOf(
@@ -5816,6 +5862,8 @@ object I18n {
         "დროშები და კრიპტო სიმბოლოები ვალუტის კოდების წინ",
         "„მდე“ ცარიელი = კურსი მხოლოდ ამ დღეს",
         "ცენტრალური ბანკები დღეში მხოლოდ ერთ კურსს აქვეყნებენ.",
+        "მთელი რიცხვები მძიმის გარეშე",
+        "მძიმე და ათწილადები მხოლოდ მძიმის აკრეფის შემდეგ",
     )
 
     private fun zh() = arrayOf(
@@ -6054,6 +6102,8 @@ object I18n {
         "货币代码前的国旗和加密货币符号",
         "“至”留空 = 仅显示该日汇率",
         "央行每天只公布一个汇率。",
+        "整数不显示小数点",
+        "输入小数点后才显示小数位",
     )
 
     private fun ja() = arrayOf(
@@ -6292,6 +6342,8 @@ object I18n {
         "通貨コードの前の国旗と暗号資産シンボル",
         "「終了」を空欄にすると その日のレート",
         "中央銀行のレートは1日1回のみです。",
+        "整数は小数点なしで表示",
+        "小数点を入力したときだけ小数を表示",
     )
 
     private fun ko() = arrayOf(
@@ -6530,6 +6582,8 @@ object I18n {
         "통화 코드 앞의 국기와 암호화폐 기호",
         "‘종료’를 비워 두면 = 그날의 환율",
         "중앙은행은 하루에 한 번만 환율을 발표합니다.",
+        "정수는 소수점 없이",
+        "소수점을 입력할 때만 소수 자릿수 표시",
     )
 
     private fun ar() = arrayOf(
@@ -6768,6 +6822,8 @@ object I18n {
         "الأعلام ورموز العملات المشفرة قبل رموز العملات",
         "اترك «إلى» فارغًا = سعر ذلك اليوم فقط",
         "تنشر البنوك المركزية سعرًا واحدًا فقط في اليوم.",
+        "أعداد صحيحة بدون فاصلة",
+        "إظهار الفاصلة والكسور العشرية فقط بعد كتابة الفاصلة",
     )
 
     private fun he() = arrayOf(
@@ -7006,6 +7062,8 @@ object I18n {
         "דגלים וסמלי קריפטו לפני קודי המטבע",
         "השאירו את „עד” ריק = שער של אותו יום בלבד",
         "בנקים מרכזיים מפרסמים שער אחד בלבד ביום.",
+        "מספרים שלמים בלי נקודה עשרונית",
+        "הצג נקודה עשרונית וספרות אחריה רק אחרי שהקלדת אותה",
     )
 
     private fun hi() = arrayOf(
@@ -7244,6 +7302,8 @@ object I18n {
         "मुद्रा कोड से पहले झंडे और क्रिप्टो प्रतीक",
         "“तक” खाली छोड़ें = केवल उस दिन का भाव",
         "केंद्रीय बैंक दिन में केवल एक भाव जारी करते हैं।",
+        "पूर्ण संख्याएँ बिना दशमलव के",
+        "दशमलव चिह्न टाइप करने पर ही दशमलव अंक दिखाएँ",
     )
 
     private fun vi() = arrayOf(
@@ -7482,6 +7542,8 @@ object I18n {
         "Cờ và ký hiệu tiền mã hóa trước mã tiền tệ",
         "Để trống “Đến” = tỷ giá của riêng ngày đó",
         "Ngân hàng trung ương chỉ công bố một tỷ giá mỗi ngày.",
+        "Số nguyên không có dấu thập phân",
+        "Chỉ hiện dấu thập phân khi bạn gõ nó",
     )
 
 }

@@ -130,9 +130,11 @@ object Fmt {
      * zeigt wie die Einstellung: "100" -> ",000", "100.5" -> "00" (bei 3 Stellen).
      * Nur für eine einzelne Zahl (nicht im Rechnermodus mit Operatoren), sonst "".
      */
-    fun inputPlaceholder(expr: String, decimals: Int): String {
+    fun inputPlaceholder(expr: String, decimals: Int, wholeNoComma: Boolean = false): String {
         if (decimals <= 0 || expr.isEmpty() || Expr.hasOps(expr)) return ""
         val dot = expr.indexOf('.')
+        // Ganze Zahl ("1", "100") ohne Komma lassen, wenn so eingestellt
+        if (dot < 0 && wholeNoComma) return ""
         return if (dot < 0) decimalSep + "0".repeat(decimals)
         else "0".repeat((decimals - (expr.length - dot - 1)).coerceAtLeast(0))
     }
