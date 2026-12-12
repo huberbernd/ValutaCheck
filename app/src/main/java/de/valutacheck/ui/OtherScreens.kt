@@ -2008,75 +2008,76 @@ fun ChartScreen(
                 }
             }
 
-            // v2.32: 5 dp weniger Abstand, dafür 48 dp hohe Tippfläche (sichtbar weiter 38 dp)
-            Spacer(Modifier.height(11.dp))
-            // Alle Zeiträume passen in eine Zeile; „Eigener“ ist das Kalender-Symbol am Ende (immer sichtbar)
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(5.dp)
-            ) {
-                PERIODS.forEach { d ->
-                    val sel = custom == null && d == days
-                    val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+            // v2.80: Zeitraum-Schnellwahl und Kalender stehen unter dem Chart (Kais Wunsch)
+            val periodControls: @Composable () -> Unit = {
+                // Alle Zeiträume passen in eine Zeile; „Eigener“ ist das Kalender-Symbol am Ende (immer sichtbar)
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    PERIODS.forEach { d ->
+                        val sel = custom == null && d == days
+                        val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .clickable(interactionSource = src, indication = null) { custom = null; days = d }
+                                .padding(vertical = 5.dp)   // sichtbar 38 dp (v2.17: alle Felder exakt gleich hoch)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(if (sel) AppColors.GreenDark else AppColors.RowActive)
+                                .indication(src, androidx.compose.foundation.LocalIndication.current),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                periodShort(d), color = if (sel) AppColors.GreenLight else AppColors.OnRow,
+                                fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, softWrap = false
+                            )
+                        }
+                    }
+                    val calSrc = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
                     Box(
                         Modifier
-                            .weight(1f)
+                            .weight(1.1f)
                             .height(48.dp)
-                            .clickable(interactionSource = src, indication = null) { custom = null; days = d }
-                            .padding(vertical = 5.dp)   // sichtbar 38 dp (v2.17: alle Felder exakt gleich hoch)
+                            .clickable(interactionSource = calSrc, indication = null, onClickLabel = tr(S.CUSTOM)) { showRangeDialog = true }
+                            .padding(vertical = 5.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(if (sel) AppColors.GreenDark else AppColors.RowActive)
-                            .indication(src, androidx.compose.foundation.LocalIndication.current),
+                            .background(if (custom != null) AppColors.GreenDark else AppColors.RowActive)
+                            .indication(calSrc, androidx.compose.foundation.LocalIndication.current),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            periodShort(d), color = if (sel) AppColors.GreenLight else AppColors.OnRow,
-                            fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, softWrap = false
+                        // v2.17: weiß wie die Text-Felder, erst bei Auswahl in der Akzentfarbe
+                        Icon(
+                            Icons.Filled.CalendarMonth, tr(S.CUSTOM),
+                            tint = if (custom != null) AppColors.GreenLight else AppColors.OnRow,
+                            modifier = Modifier.size(21.dp)
                         )
                     }
                 }
-                val calSrc = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-                Box(
-                    Modifier
-                        .weight(1.1f)
-                        .height(48.dp)
-                        .clickable(interactionSource = calSrc, indication = null, onClickLabel = tr(S.CUSTOM)) { showRangeDialog = true }
-                        .padding(vertical = 5.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (custom != null) AppColors.GreenDark else AppColors.RowActive)
-                        .indication(calSrc, androidx.compose.foundation.LocalIndication.current),
-                    contentAlignment = Alignment.Center
-                ) {
-                    // v2.17: weiß wie die Text-Felder, erst bei Auswahl in der Akzentfarbe
-                    Icon(
-                        Icons.Filled.CalendarMonth, tr(S.CUSTOM),
-                        tint = if (custom != null) AppColors.GreenLight else AppColors.OnRow,
-                        modifier = Modifier.size(21.dp)
-                    )
+                custom?.let { c ->
+                    Spacer(Modifier.height(5.dp))
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(AppColors.RowDark)
+                            .clickable { showRangeDialog = true }
+                            .padding(horizontal = 14.dp, vertical = 11.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Filled.CalendarMonth, null, tint = AppColors.GreenLight, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            periodText,
+                            color = AppColors.OnRow, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(tr(S.CHANGE), color = AppColors.GreenLight, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    }
                 }
             }
-            custom?.let { c ->
-                Spacer(Modifier.height(5.dp))
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(AppColors.RowDark)
-                        .clickable { showRangeDialog = true }
-                        .padding(horizontal = 14.dp, vertical = 11.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(Icons.Filled.CalendarMonth, null, tint = AppColors.GreenLight, modifier = Modifier.size(20.dp))
-                    Spacer(Modifier.width(10.dp))
-                    Text(
-                        periodText,
-                        color = AppColors.OnRow, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(tr(S.CHANGE), color = AppColors.GreenLight, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                }
-            }
-            Spacer(Modifier.height(if (custom == null) 11.dp else 16.dp))
+            Spacer(Modifier.height(16.dp))
 
             if (compare) {
                 val series = compareCodes.filter { it != t }.mapNotNull { code ->
@@ -2098,6 +2099,8 @@ fun ChartScreen(
                         else -> Text(tr(S.UNAVAILABLE), color = AppColors.TextGray)
                     }
                 }
+                Spacer(Modifier.height(11.dp))
+                periodControls()
                 Spacer(Modifier.height(10.dp))
                 // Legende: Währungen entfernen oder hinzufügen
                 FlowRow(
@@ -2224,6 +2227,10 @@ fun ChartScreen(
                     Spacer(Modifier.weight(1f))
                     Text(p.last().first.format(dateFmt), color = AppColors.TextGray, fontSize = 12.sp)
                 }
+            }
+            Spacer(Modifier.height(11.dp))
+            periodControls()
+            if (p != null && p.size >= 2) {
                 Spacer(Modifier.height(16.dp))
                 val values = p.map { it.second }
                 InfoLine(tr(S.HIGH), Fmt.number(values.max(), shownDec(values.max()), fixed = true) + " $t")
