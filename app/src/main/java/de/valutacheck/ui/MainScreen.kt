@@ -516,7 +516,7 @@ private fun UpdatedLine(state: UiState, vm: ConverterViewModel, modifier: Modifi
     }
     val (bold, rest) = when {
         snap != null -> {
-            val date = rateDateShort(snap.dataDate) ?: SimpleDateFormat("dd.MM.", Locale.ROOT).format(Date(snap.fetchedAt))
+            val date = rateDateShort(snap.dataDate) ?: java.time.Instant.ofEpochMilli(snap.fetchedAt).atZone(java.time.ZoneId.systemDefault()).format(Dates.dayMonth)
             // v2.27: Datum gilt nur für die Währungen (Notenbank); Krypto kommt live
             val hasCrypto = state.selected.any { Currencies.isCrypto(it) }
             tr(S.RATES_FROM).replace("%s", date) to
@@ -578,7 +578,7 @@ private fun UpdatedLine(state: UiState, vm: ConverterViewModel, modifier: Modifi
 /** Kursdatum der Quelle als „08.12.“; null, wenn nicht lesbar */
 private fun rateDateShort(raw: String): String? = runCatching {
     java.time.LocalDate.parse(de.valutacheck.data.normalizeDate(raw).take(10))
-        .format(java.time.format.DateTimeFormatter.ofPattern("dd.MM."))
+        .format(Dates.dayMonth)
 }.getOrNull()
 
 /** Kurzform ohne „geprüft“: „gerade eben“ / „vor 3 Min.“ / „vor 2 Std.“ / „vor 3 Tg.“ */

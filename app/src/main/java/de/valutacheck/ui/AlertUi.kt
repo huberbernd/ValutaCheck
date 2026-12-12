@@ -425,7 +425,7 @@ private fun StepBox(icon: androidx.compose.ui.graphics.vector.ImageVector, label
 /** Zustand eines Alarms als kurzer Text (aktiv, aus, ausgelöst …) */
 fun alertStatus(a: RateAlert): String = when {
     !a.enabled && a.firedAt > 0 -> tr(S.ALERT_FIRED).replace(
-        "%s", Instant.ofEpochMilli(a.firedAt).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("dd.MM., HH:mm"))
+        "%s", Instant.ofEpochMilli(a.firedAt).atZone(ZoneId.systemDefault()).format(Dates.dayMonthCommaTime)
     )
     !a.enabled -> tr(S.ALERT_OFF)
     a.waiting -> tr(S.ALERT_WAITING)
@@ -529,7 +529,7 @@ fun AlertsCard(myCodes: List<String>, rate: (String, String) -> Double?) {
     var edit by remember { mutableStateOf<RateAlert?>(null) }
     var pickPair by remember { mutableStateOf(false) }
     var newPair by remember { mutableStateOf<Pair<String, String>?>(null) }
-    val timeFmt = DateTimeFormatter.ofPattern("dd.MM., HH:mm")
+    val timeFmt = Dates.dayMonthCommaTime
     // v2.42: Benachrichtigungen aus? Beim Zurückkehren aus den Android-Einstellungen neu prüfen
     var deliverable by remember { mutableStateOf(RateAlerts.canDeliver(context)) }
     androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {

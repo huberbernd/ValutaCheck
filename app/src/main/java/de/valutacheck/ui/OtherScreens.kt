@@ -415,7 +415,6 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) vm.setHeaderPhoto(uri)
     }
-    var editQuick by remember { mutableStateOf<Int?>(null) }
     var showLang by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -556,28 +555,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                             Switch(checked = state.wholeNoComma, onCheckedChange = { vm.setWholeNoComma(it) })
                         }
 
-                        // ---------- Bank-/Wechselgebühr ----------
-                        Spacer(Modifier.height(28.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(tr(S.FEE), color = AppColors.GreenLight, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                            Text(
-                                if (state.feePercent <= 0f) "0 %" else "−" + Fmt.number(state.feePercent.toDouble(), 1) + " %",
-                                color = if (state.feePercent > 0f) AppColors.GreenLight else AppColors.TextGray, fontSize = 15.sp,
-                                fontWeight = if (state.feePercent > 0f) FontWeight.Bold else FontWeight.Normal
-                            )
-                        }
-                        // − / + für genaue 0,1-%-Schritte, dazwischen der Regler
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            StepButton(Icons.Filled.Remove, "−0,1 %") { vm.setFee(state.feePercent - 0.1f) }
-                            AppSlider(
-                                value = state.feePercent,
-                                onValueChange = { vm.setFee(it) },
-                                valueRange = 0f..10f,
-                                modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
-                            )
-                            StepButton(Icons.Filled.Add, "+0,1 %") { vm.setFee(state.feePercent + 0.1f) }
-                        }
-                        Text(tr(S.FEE_SUB), color = AppColors.TextGray, fontSize = 13.sp)
+                        // v2.76: Gebühr nur noch über die Gebühr-Blase auf der Hauptseite
 
                 // ---------- Aktualisieren, Vorladen, Datenstand ----------
                 Spacer(Modifier.height(20.dp))
@@ -627,8 +605,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                             }
                             // „Alle geladen“ + Datum/Uhrzeit des letzten vollständigen Ladens
                             if (state.prefetchAllAt > 0L) {
-                                val at = java.text.SimpleDateFormat("dd.MM.yyyy - HH:mm", java.util.Locale.ROOT)
-                                    .format(java.util.Date(state.prefetchAllAt))
+                                val at = Dates.dateTime(state.prefetchAllAt, " - ")
                                 Row(Modifier.padding(top = 6.dp, start = 4.dp), verticalAlignment = Alignment.Top) {
                                     Icon(Icons.Filled.Check, null, tint = AppColors.GreenLight, modifier = Modifier.padding(top = 1.dp).size(16.dp))
                                     Spacer(Modifier.width(6.dp))
@@ -695,26 +672,11 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                             }
                             InfoLine(
                                 tr(S.FETCHED),
-                                SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.ROOT).format(Date(snap.fetchedAt))
+                                Dates.dateTime(snap.fetchedAt)
                             )
                             InfoLine(tr(S.CURRENCIES), snap.rates.size.toString())
                         }
-                        Spacer(Modifier.height(12.dp))
-                        // gleicher Stil wie „Jetzt alle Kursverläufe laden“; beim Laden Ladekreis statt Text
-                        OutlinedButton(
-                            onClick = { vm.refresh() },
-                            enabled = !state.loading,
-                            border = androidx.compose.foundation.BorderStroke(1.dp, AppColors.GreenLight),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            if (state.loading) {
-                                CircularProgressIndicator(Modifier.size(18.dp), color = AppColors.GreenLight, strokeWidth = 2.dp)
-                            } else {
-                                Icon(Icons.Default.Refresh, null, tint = AppColors.GreenLight, modifier = Modifier.size(18.dp))
-                            }
-                            Spacer(Modifier.width(8.dp))
-                            Text(tr(S.REFRESH_NOW), color = AppColors.GreenLight, maxLines = 1)
-                        }
+                        // v2.76: „Jetzt aktualisieren“ entfernt (Liste nach unten ziehen oder Kurs-Blase antippen)
                 }
             }
             }
@@ -948,40 +910,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                     )
                     StepButton(Icons.Filled.Add, "+5 %") { vm.setQuickAlpha(step5(state.quickAlpha, 1)) }
                 }
-                // ---------- Schnellwahl ----------
-                Spacer(Modifier.height(28.dp))
-                SectionTitle(tr(S.QUICK_BUTTONS))
-                Text(
-                    tr(S.QUICK_BUTTONS_SUB),
-                    color = AppColors.TextGray, fontSize = 13.sp
-                )
-                Spacer(Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    state.quickValues.forEachIndexed { i, v ->
-                        Box(
-                            Modifier
-                                .size(60.dp)
-                                .clip(CircleShape)
-                                .background(AppColors.RowActive)
-                                .border(2.dp, AppColors.GreenLight, CircleShape)
-                                .clickable { editQuick = i },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            val label = if (v.isBlank()) "+" else Fmt.number(v.toDoubleOrNull() ?: 0.0, 2)
-                            Text(
-                                label, color = AppColors.OnRow, fontWeight = FontWeight.Bold,
-                                fontSize = if (label.length > 5) 13.sp else 17.sp, maxLines = 1
-                            )
-                        }
-                    }
-                }
-                editQuick?.let { i ->
-                    QuickEditDialog(
-                        initial = state.quickValues.getOrElse(i) { "" },
-                        onDismiss = { editQuick = null },
-                        onSave = { v -> vm.setQuick(i, v); editQuick = null }
-                    )
-                }
+                // v2.76: Schnellwahl-Werte nur noch auf der Hauptseite ändern (Button lange drücken)
 
                 // ---------- v2.53: Widget-Textfarbe (eigene Farbe für die Startbildschirm-Widgets) ----------
                 Spacer(Modifier.height(28.dp))
@@ -1593,7 +1522,7 @@ private fun UpdateCard(vm: ConverterViewModel) {
 private fun displayDate(raw: String): String {
     if (raw.isBlank()) return "–"
     return runCatching {
-        LocalDate.parse(de.valutacheck.data.normalizeDate(raw).take(10)).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+        LocalDate.parse(de.valutacheck.data.normalizeDate(raw).take(10)).format(Dates.date)
     }.getOrDefault(raw)
 }
 
@@ -1811,7 +1740,7 @@ fun ChartScreen(
     val shownDecimals = maxOf(decimals, 4)
     // v2.42: große Kurse (ab 1.000) mit 2 Nachkommastellen, z. B. „42.952,00“ statt „42.952,0000“
     fun shownDec(v: Double): Int = if (kotlin.math.abs(v) >= 1000) 2 else shownDecimals
-    val dateFmt = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+    val dateFmt = Dates.date
     // v2.58: ein einzelner Tag ist ein eigener Zeitraum mit Von = Bis
     val singleDay = custom?.takeIf { it.first == it.second }?.first
     val periodText = custom?.let { if (singleDay != null) singleDay.format(dateFmt) else it.first.format(dateFmt) + " – " + it.second.format(dateFmt) } ?: periodLong(days)
@@ -1995,14 +1924,14 @@ fun ChartScreen(
                     .padding(horizontal = 6.dp, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("$b → $t", color = AppColors.OnBg, fontSize = 22.sp)
+                Text("$b → $t", color = AppColors.OnBg, fontSize = 20.sp)  // v2.76: Kopf einheitlich 20 sp
                 Icon(Icons.Filled.ArrowDropDown, null, tint = AppColors.GreenLight)
             }
             // v2.73: Zeilen unter dem Währungspaar mittig
             if (compare) {
                 Text(
                     tr(S.COMPARE_VS).replace("%s", t),
-                    color = AppColors.OnBg, fontSize = 24.sp, fontWeight = FontWeight.Bold,
+                    color = AppColors.OnBg, fontSize = 20.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center
                 )
                 Text(
@@ -2016,7 +1945,7 @@ fun ChartScreen(
                     else currentRate(b, t)
                 Text(
                     "1 $b = " + (now?.let { Fmt.number(it, shownDec(it), fixed = true) } ?: "—") + " $t",
-                    color = AppColors.OnBg, fontSize = 26.sp, fontWeight = FontWeight.Bold,
+                    color = AppColors.OnBg, fontSize = 20.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center
                 )
                 if (p != null && p.size >= 2) {
@@ -2428,19 +2357,30 @@ private fun pctText(v: Double, digits: Int = 1): String {
 private val EARLIEST_DATE: LocalDate = LocalDate.of(2000, 1, 3)
 
 private fun parseDate(raw: String): LocalDate? {
-    val s = raw.trim()
+    val s = raw.trim().replace("\u200F", "").replace("\u200E", "")
     val digits = s.filter { it.isDigit() }
-    val parts = s.split('.', '/', '-', ' ').filter { it.isNotBlank() }
+    // nur Zahlengruppen (z. B. „30.11.2026 г.“ im Bulgarischen)
+    val parts = s.split(Regex("[^0-9]+")).filter { it.isNotBlank() }
+    // v2.76: Reihenfolge von Tag, Monat, Jahr wie im Datumsformat der Sprache (z. B. „mdy“ in den USA)
+    val order = Dates.order()
     return runCatching {
         when {
             parts.size == 3 -> {
-                var y = parts[2].toInt()
+                val n = parts.map { it.toInt() }
+                var y = n[order.indexOf('y')]
                 if (y < 100) y += 2000
-                LocalDate.of(y, parts[1].toInt(), parts[0].toInt())
+                LocalDate.of(y, n[order.indexOf('m')], n[order.indexOf('d')])
             }
-            digits.length == 8 && digits == s -> LocalDate.of(
-                digits.substring(4).toInt(), digits.substring(2, 4).toInt(), digits.substring(0, 2).toInt()
-            )
+            parts.size == 1 && digits.length == 8 -> {
+                // ohne Trennzeichen: Jahr hat 4 Stellen, Tag und Monat je 2
+                var i = 0
+                val m = HashMap<Char, Int>()
+                for (c in order) {
+                    val len = if (c == 'y') 4 else 2
+                    m[c] = digits.substring(i, i + len).toInt(); i += len
+                }
+                LocalDate.of(m['y']!!, m['m']!!, m['d']!!)
+            }
             else -> null
         }
     }.getOrNull()
@@ -2455,7 +2395,7 @@ private fun RangeDialog(
     /** v2.56: wenn gesetzt, darf „Bis“ leer bleiben – dann gilt nur der Tag „Von“ */
     onSingle: ((LocalDate) -> Unit)? = null,
 ) {
-    val fmt = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+    val fmt = Dates.date
     val today = LocalDate.now()
     // v2.58: auf der Chartseite öffnet der Kalender immer leer
     var fromText by remember { mutableStateOf(if (onSingle != null) "" else initial?.first?.format(fmt) ?: today.minusYears(1).format(fmt)) }
@@ -2516,7 +2456,7 @@ private fun RangeDialog(
                     }
                 }
                 Text(
-                    tr(S.DATE_FORMAT) + " · " + tr(S.EARLIEST).replace("%s", EARLIEST_DATE.format(fmt)),
+                    Dates.inputHint() + " · " + tr(S.EARLIEST).replace("%s", EARLIEST_DATE.format(fmt)),
                     color = if (from != null && to != null && !valid) AppColors.Down else AppColors.TextGray,
                     fontSize = 12.sp
                 )
@@ -2641,13 +2581,11 @@ private fun MultiLineChart(
     val first = LocalDate.ofEpochDay(x0)
     val last = LocalDate.ofEpochDay(x1)
     val spanDays = x1 - x0
-    val xFmt = DateTimeFormatter.ofPattern(
-        when {
-            spanDays > 3 * 365 -> "yyyy"
-            spanDays > 120 -> "MM.yy"
-            else -> "dd.MM."
-        }
-    )
+    val xFmt = when {
+            spanDays > 3 * 365 -> Dates.formatter("yyyy")
+            spanDays > 120 -> Dates.monthYear
+            else -> Dates.dayMonth
+    }
     val xLabels = if (singleDay) DAY_LABELS
     else if (spanDays < 3) listOf(first.format(xFmt), last.format(xFmt))
     else (0..3).map { i -> first.plusDays(spanDays * i / 3).format(xFmt) }
@@ -2747,7 +2685,7 @@ private fun MultiLineChart(
                         Text(
                             // v2.62: Uhrzeit des nächsten Kurses statt der Fingerposition
                             if (singleDay) dayTimeText((pct.flatMap { it.third }.minByOrNull { abs(it.first - td) }?.first ?: td).toInt())
-                            else LocalDate.ofEpochDay(td).format(DateTimeFormatter.ofPattern("dd.MM.yyyy")),
+                            else LocalDate.ofEpochDay(td).format(Dates.date),
                             color = AppColors.OnRow, fontSize = 12.sp, fontWeight = FontWeight.Bold
                         )
                         pct.forEach { (code, col, s) ->
@@ -2863,13 +2801,11 @@ private fun LineChart(
     val first = points.first().first
     val last = points.last().first
     val spanDays = ChronoUnit.DAYS.between(first, last).coerceAtLeast(1)
-    val xFmt = DateTimeFormatter.ofPattern(
-        when {
-            spanDays > 3 * 365 -> "yyyy"
-            spanDays > 120 -> "MM.yy"
-            else -> "dd.MM."
-        }
-    )
+    val xFmt = when {
+            spanDays > 3 * 365 -> Dates.formatter("yyyy")
+            spanDays > 120 -> Dates.monthYear
+            else -> Dates.dayMonth
+    }
     // Bei sehr kurzen Zeiträumen (1T) nur Anfang und Ende, sonst doppelte Daten
     val xLabels = xLabelsOverride ?: if (spanDays < 3) listOf(first.format(xFmt), last.format(xFmt))
     else (0..3).map { i -> first.plusDays(spanDays * i / 3).format(xFmt) }
@@ -2914,9 +2850,9 @@ private fun LineChart(
                     .fillMaxSize()
                     .onSizeChanged { chartWidth = it.width.toFloat() }
                     .semantics {
-                        contentDescription = tr(S.HISTORY) + ": " + first.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")) +
+                        contentDescription = tr(S.HISTORY) + ": " + first.format(Dates.date) +
                             " " + Fmt.number(values.first(), valueDecimals) + " → " +
-                            last.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")) + " " + Fmt.number(values.last(), valueDecimals) +
+                            last.format(Dates.date) + " " + Fmt.number(values.last(), valueDecimals) +
                             ", " + tr(S.HIGH) + " " + Fmt.number(values.max(), valueDecimals) + ", " + tr(S.LOW) + " " + Fmt.number(values.min(), valueDecimals)
                     }
                     .pointerInput(points) {
@@ -3004,7 +2940,7 @@ private fun LineChart(
                 val (date, v) = points[ti]
                 Text(
                     // v2.62: im Tagesverlauf die Uhrzeit statt des (immer gleichen) Datums
-                    (dayMinutes?.let { dayTimeText(it[ti]) } ?: date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))) +
+                    (dayMinutes?.let { dayTimeText(it[ti]) } ?: date.format(Dates.date)) +
                         "  ·  " + Fmt.number(v, valueDecimals),
                     color = AppColors.OnRow, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier

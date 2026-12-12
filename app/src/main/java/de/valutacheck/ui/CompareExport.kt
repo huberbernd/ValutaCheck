@@ -77,7 +77,7 @@ object CompareExport {
         val title = tr(S.COMPARE_VS).replace("%s", target)
         val subtitle = tr(S.CHANGE_PCT) + " · " + periodText
         val source = tr(S.SOURCE) + ": " + tr(S.MARKET) + " · " + tr(S.NO_WARRANTY)
-        val today = LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+        val today = LocalDate.now().format(Dates.date)
 
         drawLogo(ctx, c, pad, top, logo)
         text(c, p, "ValutaCheck", pad + logo + 10 * PX, top + logo * 0.7f, 16 * PX, WHITE, bold = true)
@@ -165,7 +165,7 @@ object CompareExport {
             tr(S.AVG) to num(if (values.isEmpty()) 0.0 else values.average()),
         )
         val source = tr(S.SOURCE) + ": " + tr(S.MARKET) + " · " + tr(S.NO_WARRANTY)
-        val today = LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+        val today = LocalDate.now().format(Dates.date)
 
         drawLogo(ctx, c, pad, top, logo)
         text(c, p, "ValutaCheck", pad + logo + 10 * PX, top + logo * 0.7f, 16 * PX, WHITE, bold = true)
@@ -256,13 +256,11 @@ object CompareExport {
         }
         val first = LocalDate.ofEpochDay(x0)
         val span = x1 - x0
-        val fmt = DateTimeFormatter.ofPattern(
-            when {
-                span > 3 * 365 -> "yyyy"
-                span > 120 -> "MM.yy"
-                else -> "dd.MM."
-            }
-        )
+        val fmt = when {
+                span > 3 * 365 -> Dates.formatter("yyyy")
+                span > 120 -> Dates.monthYear
+                else -> Dates.dayMonth
+        }
         p.style = Paint.Style.FILL
         for (i in 0..3) {
             val d = first.plusDays(span * i / 3)
@@ -359,13 +357,11 @@ object CompareExport {
         // X-Achse
         val first = LocalDate.ofEpochDay(x0)
         val span = x1 - x0
-        val fmt = DateTimeFormatter.ofPattern(
-            when {
-                span > 3 * 365 -> "yyyy"
-                span > 120 -> "MM.yy"
-                else -> "dd.MM."
-            }
-        )
+        val fmt = when {
+                span > 3 * 365 -> Dates.formatter("yyyy")
+                span > 120 -> Dates.monthYear
+                else -> Dates.dayMonth
+        }
         p.style = Paint.Style.FILL
         for (i in 0..3) {
             val d = first.plusDays(span * i / 3)

@@ -226,7 +226,7 @@ object Widgets {
                 return Fmt.number(v, decimals, fixed = true, wholeNoComma = wholeNoComma)
             }
 
-            val time = snap?.let { SimpleDateFormat("dd.MM.yyyy - HH:mm", Locale.ROOT).format(Date(it.fetchedAt)) }
+            val time = snap?.let { de.valutacheck.ui.Dates.dateTime(it.fetchedAt, " - ") }
             val updated = when {
                 loading -> tr(S.REFRESHING)
                 time == null -> tr(S.NO_RATES)
@@ -270,7 +270,7 @@ object Widgets {
                 v.setTextViewText(
                     R.id.updated,
                     if (short && !loading && snap != null)
-                        SimpleDateFormat("dd.MM. HH:mm", Locale.ROOT).format(Date(snap.fetchedAt))
+                        de.valutacheck.ui.Dates.dayMonthTime(snap.fetchedAt)
                     else updated
                 )
                 v.setOnClickPendingIntent(R.id.root, openAppIntent(ctx))
