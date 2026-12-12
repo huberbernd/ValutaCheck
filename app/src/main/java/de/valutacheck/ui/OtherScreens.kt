@@ -2080,7 +2080,7 @@ fun ChartScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     when {
-                        series.isNotEmpty() -> MultiLineChart(series, Modifier.fillMaxSize())
+                        series.isNotEmpty() -> MultiLineChart(series, Modifier.fillMaxSize(), singleDay = singleDay != null)
                         compareLoading -> CircularProgressIndicator(color = AppColors.GreenLight)
                         compareCodes.isEmpty() -> Text(tr(S.ADD_CURRENCY), color = AppColors.TextGray)
                         else -> Text(tr(S.UNAVAILABLE), color = AppColors.TextGray)
@@ -2568,13 +2568,22 @@ private fun SingleDateDialog(initial: LocalDate, onPick: (LocalDate) -> Unit, on
 private fun MultiLineChart(
     series: List<Triple<String, Color, List<Pair<LocalDate, Double>>>>,
     modifier: Modifier,
+    /** v2.59: ein einzelner Tag – x-Achse in Minuten 0..1440 (Stundenkurse bzw. ein Tageskurs) */
+    singleDay: Boolean = false,
 ) {
     val pct = series.map { (code, col, pts) ->
         val f = pts.first().second
-        Triple(code, col, pts.map { it.first.toEpochDay() to (it.second / f - 1) * 100 })
+        val n = pts.size
+        Triple(code, col, pts.mapIndexed { i, it ->
+            val x = if (!singleDay) it.first.toEpochDay()
+            else if (n <= 2) (if (i == 0) 0L else 1440L)          // ein Tageskurs: gerade Linie über den Tag
+            else if (n >= 24) i * 1440L / (n - 1)                 // ganzer Tag in Stunden
+            else i * 60L                                          // heute: bis zur aktuellen Stunde
+            x to (it.second / f - 1) * 100
+        })
     }
-    val x0 = pct.minOf { it.third.first().first }
-    val x1 = pct.maxOf { it.third.last().first }.coerceAtLeast(x0 + 1)
+    val x0 = if (singleDay) 0L else pct.minOf { it.third.first().first }
+    val x1 = if (singleDay) 1440L else pct.maxOf { it.third.last().first }.coerceAtLeast(x0 + 1)
     val all = pct.flatMap { s -> s.third.map { it.second } } + 0.0
     val mn = all.min()
     val mx = all.max()
@@ -2595,7 +2604,8 @@ private fun MultiLineChart(
             else -> "dd.MM."
         }
     )
-    val xLabels = if (spanDays < 3) listOf(first.format(xFmt), last.format(xFmt))
+    val xLabels = if (singleDay) listOf("00:00", "06:00", "12:00", "18:00", "24:00")
+    else if (spanDays < 3) listOf(first.format(xFmt), last.format(xFmt))
     else (0..3).map { i -> first.plusDays(spanDays * i / 3).format(xFmt) }
 
     // Achsenspalte nur so breit wie der längste Wert -> rechter Rand = linker Rand
@@ -2608,7 +2618,7 @@ private fun MultiLineChart(
     } + 6.dp + 2.dp
     val labelPad = 7.dp
     val gridColor = Color(0xFF2E2F33)
-    var touchX by remember(series) { mutableStateOf<Float?>(null) }
+    var touchX by remember(series, singleDay) { mutableStateOf<Float?>(null) }
     var chartWidth by remember { mutableStateOf(1f) }
     val touchDay = touchX?.let { tx -> x0 + ((tx / chartWidth).coerceIn(0f, 1f) * (x1 - x0)).roundToInt() }
 
@@ -2687,7 +2697,8 @@ private fun MultiLineChart(
                             .padding(horizontal = 10.dp, vertical = 5.dp)
                     ) {
                         Text(
-                            LocalDate.ofEpochDay(td).format(DateTimeFormatter.ofPattern("dd.MM.yyyy")),
+                            if (singleDay) "%02d:%02d".format(td / 60, td % 60)
+                            else LocalDate.ofEpochDay(td).format(DateTimeFormatter.ofPattern("dd.MM.yyyy")),
                             color = AppColors.OnRow, fontSize = 12.sp, fontWeight = FontWeight.Bold
                         )
                         pct.forEach { (code, col, s) ->
