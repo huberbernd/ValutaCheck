@@ -1108,7 +1108,6 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
             }
             }
             UpdateCard(vm)
-            Spacer(Modifier.height(40.dp))
         }
     }
 }
@@ -1506,8 +1505,8 @@ private fun UpdateCard(vm: ConverterViewModel) {
     val vText = u?.let { "v" + it.version.trim().trimStart('v', 'V') } ?: ""
     // Akzentfarbe, bei zu wenig Kontrast zur Karte weiß/fast schwarz
     val accent = AppColors.readableOn(AppColors.GreenLight, AppColors.CardBg)
-    // so viel Abstand, als stünde noch eine Karte dazwischen (16 + 56 + 16 dp)
-    Spacer(Modifier.height(88.dp))
+    // v2.71: 20 dp höher als vorher (88 -> 68 dp)
+    Spacer(Modifier.height(68.dp))
     Row(
         Modifier
             .fillMaxWidth()
@@ -2004,7 +2003,7 @@ fun ChartScreen(
                 )
                 Text(
                     tr(S.CHANGE_PCT) + " · " + periodText,
-                    color = AppColors.TextGray, fontSize = 14.sp
+                    color = AppColors.TextGray, fontSize = 16.sp
                 )
             } else {
                 // v2.63: bei einem gewählten Tag (nicht heute) der Schlusskurs dieses Tages statt des heutigen Kurses
