@@ -108,6 +108,7 @@ import de.valutacheck.R
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.requiredSize
 import de.valutacheck.data.Currencies
+import de.valutacheck.data.DayCurve
 import de.valutacheck.data.Fmt
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.Role
@@ -2196,7 +2197,7 @@ fun ChartScreen(
                         p, Modifier.fillMaxSize(), alertLines,
                         // v2.58: ein Tag – Stundenverlauf mit Uhrzeiten, sonst nur das Datum
                         xLabelsOverride = singleDay?.let { d ->
-                            if (p.size > 2) listOf("00:00", "06:00", "12:00", "18:00", "24:00") else listOf(d.format(dateFmt))
+                            if (p is DayCurve) DAY_LABELS else listOf(d.format(dateFmt))
                         }
                     )
                 }
@@ -2576,10 +2577,11 @@ private fun MultiLineChart(
         val f = pts.first().second
         val n = pts.size
         Triple(code, col, pts.mapIndexed { i, it ->
+            val dm = (pts as? DayCurve)?.minutes
             val x = if (!singleDay) it.first.toEpochDay()
+            else if (dm != null) dm[i].toLong()                   // v2.62: Uhrzeit des Kurses
             else if (n <= 2) (if (i == 0) 0L else 1440L)          // ein Tageskurs: gerade Linie über den Tag
-            else if (n >= 24) i * 1440L / (n - 1)                 // ganzer Tag in Stunden
-            else i * 60L                                          // heute: bis zur aktuellen Stunde
+            else i * 1440L / (n - 1)
             x to (it.second / f - 1) * 100
         })
     }
@@ -2605,7 +2607,7 @@ private fun MultiLineChart(
             else -> "dd.MM."
         }
     )
-    val xLabels = if (singleDay) listOf("00:00", "06:00", "12:00", "18:00", "24:00")
+    val xLabels = if (singleDay) DAY_LABELS
     else if (spanDays < 3) listOf(first.format(xFmt), last.format(xFmt))
     else (0..3).map { i -> first.plusDays(spanDays * i / 3).format(xFmt) }
 
@@ -2659,7 +2661,11 @@ private fun MultiLineChart(
                     for (i in 0..3) {
                         val gy = pad + h * i / 3f
                         drawLine(gridColor, Offset(0f, gy), Offset(w, gy), strokeWidth = 1f)
-                        val gx = w * i / 3f
+                    }
+                    // v2.62: senkrechte Linien passend zu den Achsen-Beschriftungen (ein Tag: alle 6 Stunden)
+                    val cols = if (singleDay) 4 else 3
+                    for (i in 0..cols) {
+                        val gx = w * i / cols.toFloat()
                         drawLine(gridColor, Offset(gx, pad), Offset(gx, pad + h), strokeWidth = 1f)
                     }
                     // 0-%-Linie gestrichelt
@@ -2698,7 +2704,8 @@ private fun MultiLineChart(
                             .padding(horizontal = 10.dp, vertical = 5.dp)
                     ) {
                         Text(
-                            if (singleDay) "%02d:%02d".format(td / 60, td % 60)
+                            // v2.62: Uhrzeit des nächsten Kurses statt der Fingerposition
+                            if (singleDay) dayTimeText((pct.flatMap { it.third }.minByOrNull { abs(it.first - td) }?.first ?: td).toInt())
                             else LocalDate.ofEpochDay(td).format(DateTimeFormatter.ofPattern("dd.MM.yyyy")),
                             color = AppColors.OnRow, fontSize = 12.sp, fontWeight = FontWeight.Bold
                         )
@@ -2781,6 +2788,15 @@ private fun LanguageDialog(current: String, onPick: (String) -> Unit, onDismiss:
     )
 }
 
+/** v2.62: Achsen-Beschriftung eines einzelnen Tages */
+private val DAY_LABELS = listOf("00:00", "06:00", "12:00", "18:00", "24:00")
+
+/** v2.62: Uhrzeit aus Minuten seit 0 Uhr, z. B. „07:00 Uhr“ (Deutsch) bzw. „07:00“ */
+internal fun dayTimeText(minutes: Int): String {
+    val m = minutes.coerceIn(0, 1440)
+    return String.format(java.util.Locale.ROOT, "%02d:%02d", m / 60, m % 60) + if (I18n.effective == "de") " Uhr" else ""
+}
+
 @Composable
 private fun LineChart(
     points: List<Pair<LocalDate, Double>>,
@@ -2831,9 +2847,13 @@ private fun LineChart(
     // Finger auf dem Chart: x-Position (null = nicht berührt)
     var touchX by remember(points) { mutableStateOf<Float?>(null) }
     var chartWidth by remember { mutableStateOf(1f) }
+    // v2.62: Tagesverlauf mit Uhrzeiten -> Punkte an ihrer Uhrzeit (0–24 Uhr), sonst gleichmäßig verteilt
+    val dayMinutes = (points as? DayCurve)?.minutes
+    fun xFrac(i: Int): Float =
+        if (dayMinutes != null) dayMinutes[i] / 1440f else i / (values.size - 1).coerceAtLeast(1).toFloat()
     val touchIndex = touchX?.let { tx ->
-        val stepX = chartWidth / (values.size - 1).coerceAtLeast(1)
-        (tx / stepX).roundToInt().coerceIn(0, values.lastIndex)
+        val f = tx / chartWidth.coerceAtLeast(1f)
+        values.indices.minByOrNull { abs(xFrac(it) - f) } ?: 0
     }
     val valueDecimals = (yDecimals + 2).coerceIn(2, 8)
 
@@ -2879,25 +2899,28 @@ private fun LineChart(
                 val w = size.width
                 val h = size.height - 2 * pad
                 fun y(v: Double) = (pad + h - (v - lo) / (hi - lo) * h).toFloat()
-                val stepX = w / (values.size - 1)
+                fun x(i: Int) = xFrac(i) * w
 
                 // Gitter: waagerecht passend zu den Y-Werten, senkrecht passend zu den Daten
                 for (i in 0..3) {
                     val gy = pad + h * i / 3f
                     drawLine(gridColor, Offset(0f, gy), Offset(w, gy), strokeWidth = 1f)
-                    val gx = w * i / 3f
+                }
+                // v2.62: ein Tag mit Uhrzeiten -> senkrechte Linien alle 6 Stunden (passend zu 00/06/12/18/24)
+                val cols = if (dayMinutes != null) 4 else 3
+                for (i in 0..cols) {
+                    val gx = w * i / cols.toFloat()
                     drawLine(gridColor, Offset(gx, pad), Offset(gx, pad + h), strokeWidth = 1f)
                 }
 
                 val line = Path()
                 values.forEachIndexed { i, v ->
-                    val x = i * stepX
-                    if (i == 0) line.moveTo(x, y(v)) else line.lineTo(x, y(v))
+                    if (i == 0) line.moveTo(x(i), y(v)) else line.lineTo(x(i), y(v))
                 }
                 val fill = Path().apply {
                     addPath(line)
-                    lineTo(w, pad + h)
-                    lineTo(0f, pad + h)
+                    lineTo(x(values.lastIndex), pad + h)
+                    lineTo(x(0), pad + h)
                     close()
                 }
                 drawPath(fill, Brush.verticalGradient(listOf(accent.copy(alpha = 0.35f), Color.Transparent)))
@@ -2920,10 +2943,10 @@ private fun LineChart(
                 drawPath(line, accent, style = Stroke(width = 5f, cap = StrokeCap.Round, join = StrokeJoin.Round))
                 val ti = touchIndex
                 if (ti == null) {
-                    drawCircle(Color.White, radius = 7f, center = Offset(w, y(values.last())))
-                    drawCircle(accent, radius = 4.5f, center = Offset(w, y(values.last())))
+                    drawCircle(Color.White, radius = 7f, center = Offset(x(values.lastIndex), y(values.last())))
+                    drawCircle(accent, radius = 4.5f, center = Offset(x(values.lastIndex), y(values.last())))
                 } else {
-                    val px = ti * stepX
+                    val px = x(ti)
                     val py = y(values[ti])
                     drawLine(
                         Color.White.copy(alpha = 0.55f), Offset(px, pad), Offset(px, pad + h),
@@ -2939,7 +2962,9 @@ private fun LineChart(
             touchIndex?.let { ti ->
                 val (date, v) = points[ti]
                 Text(
-                    date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy")) + "  ·  " + Fmt.number(v, valueDecimals),
+                    // v2.62: im Tagesverlauf die Uhrzeit statt des (immer gleichen) Datums
+                    (dayMinutes?.let { dayTimeText(it[ti]) } ?: date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))) +
+                        "  ·  " + Fmt.number(v, valueDecimals),
                     color = AppColors.OnRow, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .align(Alignment.TopCenter)
