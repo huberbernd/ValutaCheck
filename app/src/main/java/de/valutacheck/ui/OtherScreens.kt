@@ -1978,7 +1978,9 @@ fun ChartScreen(
                     color = AppColors.TextGray, fontSize = 14.sp
                 )
             } else {
-                val now = currentRate(b, t)
+                // v2.63: bei einem gewählten Tag (nicht heute) der Schlusskurs dieses Tages statt des heutigen Kurses
+                val now = if (singleDay != null && singleDay != LocalDate.now()) p?.takeIf { it.size >= 2 }?.last()?.second
+                    else currentRate(b, t)
                 Text(
                     "1 $b = " + (now?.let { Fmt.number(it, shownDec(it), fixed = true) } ?: "—") + " $t",
                     color = AppColors.OnBg, fontSize = 26.sp, fontWeight = FontWeight.Bold
