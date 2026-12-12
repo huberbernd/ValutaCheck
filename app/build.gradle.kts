@@ -12,8 +12,8 @@ android {
         applicationId = "de.valutacheck"
         minSdk = 26
         targetSdk = 36
-        versionCode = 164
-        versionName = "2.63"
+        versionCode = 165
+        versionName = "2.64"
     }
 
     // github = mit freiwilliger Bitcoin-Spende (direkte APK)
