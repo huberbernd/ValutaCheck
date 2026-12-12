@@ -663,18 +663,28 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                         if (snap == null) {
                             Text(tr(S.NO_RATES), color = AppColors.TextGray)
                         } else {
-                            // v2.29: Quelle nur Notenbank/Markt, Krypto als eigene Zeile (mit Pflicht-Namensnennung)
+                            // v2.78: Währungen und Kryptowährungen getrennt, je mit Anzahl, Quelle und Kursstand
                             val (fiatSource, cryptoSource) = splitSource(snap.sourceLabel)
+                            val nCrypto = snap.rates.keys.count { de.valutacheck.data.Currencies.isCrypto(it) }
+                            val nFiat = snap.rates.size - nCrypto
+                            DataGroupTitle(tr(S.CURRENCIES), nFiat)
                             InfoLine(tr(S.SOURCE), friendlySource(fiatSource))
-                            InfoLine(tr(S.RATE_DATE), displayDate(snap.dataDate))
-                            if (cryptoSource != null) {
-                                InfoLine(tr(S.CRYPTO), tr(S.LIVE_RATES) + " · " + cryptoSource)
+                            InfoLine(tr(S.RATE_STATE), displayDate(snap.dataDate))
+                            if (nCrypto > 0) {
+                                Spacer(Modifier.height(12.dp))
+                                DataGroupTitle(tr(S.CRYPTOCURRENCIES), nCrypto)
+                                // Ohne Livequelle kommen die Kryptokurse als Tageswerte von der Marktquelle
+                                InfoLine(tr(S.SOURCE), cryptoSource ?: friendlySource(fiatSource))
+                                InfoLine(
+                                    tr(S.RATE_STATE),
+                                    if (cryptoSource != null) tr(S.LIVE_RATES) + " · " + agoShort(System.currentTimeMillis() - snap.fetchedAt)
+                                    else displayDate(snap.dataDate)
+                                )
                             }
-                            InfoLine(
-                                tr(S.FETCHED),
-                                Dates.dateTime(snap.fetchedAt)
-                            )
-                            InfoLine(tr(S.CURRENCIES), snap.rates.size.toString())
+                            Spacer(Modifier.height(8.dp))
+                            HorizontalDivider(color = AppColors.TextGray.copy(alpha = 0.25f))
+                            Spacer(Modifier.height(6.dp))
+                            InfoLine(tr(S.LAST_FETCHED), Dates.dateTime(snap.fetchedAt))
                         }
                         // v2.76: „Jetzt aktualisieren“ entfernt (Liste nach unten ziehen oder Kurs-Blase antippen)
                 }
@@ -1567,6 +1577,15 @@ private fun friendlySource(label: String): String =
 private fun SectionTitle(t: String) {
     Text(t, color = AppColors.GreenLight, fontSize = 15.sp, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(8.dp))
+}
+
+/** v2.78: Überschrift einer Gruppe im Datenstand, z. B. „Währungen (152)“ */
+@Composable
+private fun DataGroupTitle(title: String, count: Int) {
+    Row(Modifier.padding(top = 2.dp, bottom = 2.dp)) {
+        Text(title, color = AppColors.OnBg, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text(" ($count)", color = AppColors.TextGray, fontSize = 14.sp)
+    }
 }
 
 @Composable

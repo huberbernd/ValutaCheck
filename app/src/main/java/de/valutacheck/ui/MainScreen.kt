@@ -582,7 +582,7 @@ private fun rateDateShort(raw: String): String? = runCatching {
 }.getOrNull()
 
 /** Kurzform ohne „geprüft“: „gerade eben“ / „vor 3 Min.“ / „vor 2 Std.“ / „vor 3 Tg.“ */
-private fun agoShort(ms: Long): String {
+internal fun agoShort(ms: Long): String {
     val min = (ms / 60_000L).coerceAtLeast(0L)
     return when {
         min < 1 -> tr(S.AGO_NOW)
