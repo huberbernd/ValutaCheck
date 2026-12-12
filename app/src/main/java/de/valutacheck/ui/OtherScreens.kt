@@ -1996,14 +1996,17 @@ fun ChartScreen(
                 Text("$b → $t", color = AppColors.OnBg, fontSize = 22.sp)
                 Icon(Icons.Filled.ArrowDropDown, null, tint = AppColors.GreenLight)
             }
+            // v2.73: Zeilen unter dem Währungspaar mittig
             if (compare) {
                 Text(
                     tr(S.COMPARE_VS).replace("%s", t),
-                    color = AppColors.OnBg, fontSize = 24.sp, fontWeight = FontWeight.Bold
+                    color = AppColors.OnBg, fontSize = 24.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center
                 )
                 Text(
                     tr(S.CHANGE_PCT) + " · " + periodText,
-                    color = AppColors.TextGray, fontSize = 16.sp
+                    color = AppColors.TextGray, fontSize = 16.sp,
+                    modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center
                 )
             } else {
                 // v2.63: bei einem gewählten Tag (nicht heute) der Schlusskurs dieses Tages statt des heutigen Kurses
@@ -2011,7 +2014,8 @@ fun ChartScreen(
                     else currentRate(b, t)
                 Text(
                     "1 $b = " + (now?.let { Fmt.number(it, shownDec(it), fixed = true) } ?: "—") + " $t",
-                    color = AppColors.OnBg, fontSize = 26.sp, fontWeight = FontWeight.Bold
+                    color = AppColors.OnBg, fontSize = 26.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center
                 )
                 if (p != null && p.size >= 2) {
                     val first = p.first().second
@@ -2019,13 +2023,14 @@ fun ChartScreen(
                     val change = (last - first) / first * 100
                     if (singleDay != null && p.all { it.second == first }) {
                         // v2.58: nur ein Tageskurs – keine Veränderung anzeigen
-                        Text(periodText, color = AppColors.TextGray, fontSize = 16.sp)
+                        Text(periodText, color = AppColors.TextGray, fontSize = 16.sp, modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center)
                     } else
                     Text(
                         (if (change >= 0) "+" else "") + java.text.DecimalFormat("0.00", Fmt.symbols).format(change) +
                                 " % · " + periodText,
                         color = if (change >= 0) AppColors.Up else AppColors.Down,
-                        fontSize = 16.sp
+                        fontSize = 16.sp,
+                        modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center
                     )
                 } else {
                     Text(" ", fontSize = 16.sp)
