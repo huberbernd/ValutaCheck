@@ -1928,7 +1928,8 @@ fun ChartScreen(
     Scaffold(
         containerColor = AppColors.Bg,
         topBar = {
-            AppTopBar("$b → $t", onBack, onTitleClick = { showPairSheet = true }) {
+            // v2.65: Kopfzeile nur Zurück + Symbole, das Paar steht darunter mittig
+            AppTopBar("", onBack) {
                 // v2.36: Teilen/Speichern ganz rechts, links daneben Vergleich.
                 // v2.61: kein Wechsel-Symbol mehr oben, damit der Paar-Pfeil ▾ Platz hat;
                 // getauscht wird in der Paarauswahl (⇄ zwischen Von und Nach)
@@ -1968,6 +1969,19 @@ fun ChartScreen(
                 .padding(16.dp)
         ) {
             val p = points
+            // v2.65: Währungspaar eine Zeile unter der Kopfzeile, mittig; Antippen = Paarauswahl
+            Row(
+                Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(bottom = 8.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(onClickLabel = tr(S.CURRENCY_PAIR)) { showPairSheet = true }
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("$b → $t", color = AppColors.OnBg, fontSize = 22.sp)
+                Icon(Icons.Filled.ArrowDropDown, null, tint = AppColors.GreenLight)
+            }
             if (compare) {
                 Text(
                     tr(S.COMPARE_VS).replace("%s", t),
