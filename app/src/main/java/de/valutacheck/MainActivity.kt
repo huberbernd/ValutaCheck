@@ -184,9 +184,10 @@ fun App(
             // v2.46: links wischen öffnet immer den Standard-Chart BTC → USD (Kais Wunsch)
             else Screen.Chart("BTC", "USD")
         Screen.Settings -> if (dir < 0f) Screen.Main else null
-        // Chart: links wischen -> Vergleich, rechts -> Hauptseite; Vergleich: rechts -> Chart
+        // Chart: links wischen -> Vergleich, rechts -> Hauptseite
+        // Vergleich: rechts -> Chart, v2.72: links -> Hauptseite (Kreis)
         is Screen.Chart -> when {
-            sc.compare -> if (dir > 0f) sc.copy(compare = false) else null
+            sc.compare -> if (dir > 0f) sc.copy(compare = false) else Screen.Main
             dir > 0f -> Screen.Main
             else -> sc.copy(compare = true)
         }

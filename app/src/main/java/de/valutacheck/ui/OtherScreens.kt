@@ -551,7 +551,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                         ) {
                             Column(Modifier.weight(1f)) {
                                 Text(tr(S.WHOLE_NO_COMMA), color = AppColors.GreenLight, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                                Text(tr(S.WHOLE_NO_COMMA_SUB), color = AppColors.TextGray, fontSize = 13.sp)
+                                Text(wholeNoCommaHint(state.decimals), color = AppColors.TextGray, fontSize = 13.sp)
                             }
                             Switch(checked = state.wholeNoComma, onCheckedChange = { vm.setWholeNoComma(it) })
                         }
@@ -3153,4 +3153,15 @@ private fun PairBox(label: String, code: String, active: Boolean, modifier: Modi
             Icon(Icons.Filled.ArrowDropDown, null, tint = AppColors.TextGray)
         }
     }
+}
+
+
+/**
+ * v2.72: Beispiel im Hinweis „Ganze Werte ohne Komma“ passend zur gewählten Stellenzahl
+ * ("3 statt 3,0000" bei 4 Stellen); bei 0 Stellen fällt das Beispiel in Klammern weg.
+ */
+private fun wholeNoCommaHint(decimals: Int): String {
+    val text = tr(S.WHOLE_NO_COMMA_SUB)
+    return if (decimals <= 0) text.replace(Regex("""\s*[(（][^()（）]*[)）]"""), "").trim()
+    else text.replace(Regex("""3([.,])00(?!\d)""")) { "3" + it.groupValues[1] + "0".repeat(decimals) }
 }
