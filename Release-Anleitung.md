@@ -2,7 +2,7 @@
 
 Stand: v2.66. So kommt eine neue Version als Update zu allen Nutzern der GitHub-Version.
 
-1. Die neue Version ist in `main` gemergt (Claude merged nach grünem Build selbst und schickt dann den Link).
+1. Die neue Version ist in `main` gemergt (nach grünem Build).
    Wichtig: erst **nach** dem Merge veröffentlichen, sonst zeigt der Tag auf alten Code.
 2. Den vorausgefüllten Link öffnen, z. B. für v2.66:
    https://github.com/huberbernd/ValutaCheck/releases/new?tag=v2.66&target=main&title=ValutaCheck%20v2.66
