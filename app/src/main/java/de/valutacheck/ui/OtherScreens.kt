@@ -732,8 +732,9 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     ThemeTemplates.all.forEach { t ->
+                        // v2.77: bei ausgeschaltetem Hex-Schalter zählen eigene Akzent-/Textfarbe nicht
                         val sel = state.accent == t.accent && state.bgStyle == t.bg && state.header == t.header &&
-                            state.hexAccent.isEmpty() && state.hexText.isEmpty() &&
+                            (!state.hexOn || (state.hexAccent.isEmpty() && state.hexText.isEmpty())) &&
                             state.hexBg == t.hexBg && state.hexRow == t.hexRow && state.hexKey == t.hexKey
                         TemplateTile(t, sel) { vm.applyTemplate(t) }
                     }
@@ -741,7 +742,7 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                 Spacer(Modifier.height(28.dp))
 
                 // Eigene Hex-Farbe aktiv -> Markierung der Vorgaben aufheben
-                val customAccent = AppColors.parseHex(state.hexAccent) != null
+                val customAccent = state.hexOn && AppColors.parseHex(state.hexAccent) != null
                 SectionTitle(tr(S.ACCENT))
                 Row(
                     Modifier.horizontalScroll(rememberScrollState()),
@@ -789,9 +790,26 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
 
                 Spacer(Modifier.height(28.dp))
                 // ---------- Eigene Hex-Farben (die Vorauswahl für den Hintergrund ist entfallen) ----------
-                SectionTitle(tr(S.CUSTOM_COLORS))
-                Text(tr(S.CUSTOM_HINT), color = AppColors.TextGray, fontSize = 13.sp)
-                Spacer(Modifier.height(6.dp))
+                // v2.77: Schalter „Eigene Farben (Hex)“; an = Felder aufgeklappt und angewendet, aus = zugeklappt
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable { vm.setHexOn(!state.hexOn) }
+                        .padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(tr(S.CUSTOM_COLORS), color = AppColors.GreenLight, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                        Text(tr(S.CUSTOM_HINT), color = AppColors.TextGray, fontSize = 13.sp)
+                    }
+                    Switch(checked = state.hexOn, onCheckedChange = { vm.setHexOn(it) })
+                }
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = state.hexOn,
+                    enter = androidx.compose.animation.expandVertically(expandFrom = Alignment.Top) + androidx.compose.animation.fadeIn(),
+                    exit = androidx.compose.animation.shrinkVertically(shrinkTowards = Alignment.Top) + androidx.compose.animation.fadeOut()
+                ) {
+                Column {
                 HexColorRow(tr(S.ACCENT), state.hexAccent, AppColors.GreenLight) {
                     vm.setHex(ConverterViewModel.HexTarget.ACCENT, it)
                 }
@@ -815,6 +833,8 @@ fun SettingsScreen(state: UiState, vm: ConverterViewModel, onBack: () -> Unit) {
                 // Farbe der aufklappbaren Karten der Einstellungsseite (leer = Standard)
                 HexColorRow(tr(S.CARD_SETTINGS), state.hexCard, AppColors.CardBg) {
                     vm.setHex(ConverterViewModel.HexTarget.CARD, it)
+                }
+                }
                 }
                 Spacer(Modifier.height(28.dp))
                 SectionTitle(tr(S.HEADER_IMAGE))

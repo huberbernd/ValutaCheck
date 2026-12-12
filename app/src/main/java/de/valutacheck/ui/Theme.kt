@@ -40,6 +40,48 @@ const val DEFAULT_TEXT_SCALE = 0.85f
 /** Voreinstellung Kartenfarbe der Einstellungsseite */
 const val DEFAULT_CARD_HEX = "#161616"
 
+/**
+ * v2.77: Schalter „Eigene Farben (Hex)“. Aus = eingegebene Hex-Farben bleiben gespeichert, werden aber
+ * nicht angewendet (Vorlage/Akzentfarbe gelten). Die Hex-Werte einer Vorlage (z. B. „Hell“) gelten immer.
+ */
+object HexSwitch {
+    const val KEY = "hexOn"
+
+    /** Hintergrund/Zeilen/Tastenfeld stammen von einer Vorlage (auch alle leer = Standard) */
+    fun isTemplateTriple(bg: String, row: String, key: String): Boolean =
+        ThemeTemplates.all.any { it.hexBg == bg && it.hexRow == row && it.hexKey == key }
+
+    /** Gibt es eigene Hex-Farben (nicht nur die einer Vorlage)? */
+    fun hasOwn(accent: String, bg: String, row: String, key: String, text: String, settingsBg: String, card: String): Boolean =
+        accent.isNotEmpty() || text.isNotEmpty() || settingsBg.isNotEmpty() ||
+            (card.isNotEmpty() && !card.equals(DEFAULT_CARD_HEX, ignoreCase = true)) ||
+            !isTemplateTriple(bg, row, key)
+
+    private fun p(prefs: android.content.SharedPreferences, k: String) = prefs.getString(k, "") ?: ""
+
+    /** Ohne gespeicherten Schalter (Update von älteren Versionen): an, wenn schon eigene Hex-Farben eingetragen sind */
+    fun isOn(prefs: android.content.SharedPreferences): Boolean =
+        if (prefs.contains(KEY)) prefs.getBoolean(KEY, false)
+        else hasOwn(
+            p(prefs, "hexAccent"), p(prefs, "hexBg"), p(prefs, "hexRow"), p(prefs, "hexKey"),
+            p(prefs, "hexText"), p(prefs, "hexSettingsBg"), p(prefs, "hexCard").ifEmpty { DEFAULT_CARD_HEX }
+        )
+
+    /** Farben anwenden: bei „an“ alle Hex-Werte, bei „aus“ nur die Werte einer Vorlage */
+    fun apply(on: Boolean, accent: String, bg: String, row: String, key: String, text: String, settingsBg: String, card: String) {
+        if (on) AppColors.applyCustom(accent, bg, row, key, text, settingsBg, card)
+        else {
+            val tpl = isTemplateTriple(bg, row, key)
+            AppColors.applyCustom("", if (tpl) bg else "", if (tpl) row else "", if (tpl) key else "", "", "", DEFAULT_CARD_HEX)
+        }
+    }
+
+    fun apply(prefs: android.content.SharedPreferences) = apply(
+        isOn(prefs), p(prefs, "hexAccent"), p(prefs, "hexBg"), p(prefs, "hexRow"), p(prefs, "hexKey"),
+        p(prefs, "hexText"), p(prefs, "hexSettingsBg"), p(prefs, "hexCard").ifEmpty { DEFAULT_CARD_HEX }
+    )
+}
+
 object ThemeOptions {
     val accents: List<Pair<String, Color>> = listOf(
         "Grün" to Color(0xFF79BF45),

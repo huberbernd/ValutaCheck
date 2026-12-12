@@ -49,15 +49,8 @@ class MainActivity : ComponentActivity() {
         I18n.lang = prefs.getString("language", "system") ?: "system"
         // v2.75: Kanalname „Kursalarme“ an die aktuelle Sprache anpassen (auch nach Wechsel der Systemsprache)
         de.valutacheck.data.RateAlerts.refreshChannelName(this)
-        AppColors.applyCustom(
-            prefs.getString("hexAccent", "") ?: "",
-            prefs.getString("hexBg", "") ?: "",
-            prefs.getString("hexRow", "") ?: "",
-            prefs.getString("hexKey", "") ?: "",
-            prefs.getString("hexText", "") ?: "",
-            prefs.getString("hexSettingsBg", "") ?: "",
-            prefs.getString("hexCard", "")?.ifEmpty { null } ?: de.valutacheck.ui.DEFAULT_CARD_HEX,
-        )
+        // v2.77: Hex-Farben nur, wenn der Schalter „Eigene Farben (Hex)“ an ist
+        de.valutacheck.ui.HexSwitch.apply(prefs)
         publishShortcuts()
         // v2.38: Hintergrund-Prüfung der Kursalarme sicherstellen (nur wenn ein Alarm aktiv ist)
         runCatching { de.valutacheck.data.RateAlerts.schedule(this) }
