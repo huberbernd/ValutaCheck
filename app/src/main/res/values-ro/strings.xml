@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Listă</string>
+    <string name="widget_calc_label">Calculator rapid</string>
+    <string name="widget_compact_label">Compact</string>
+    <string name="widget_list_desc">Între 2 și 7 monede din lista ta, în funcție de înălțime, cu un buton mare de actualizare.</string>
+    <string name="widget_calc_desc">Primele tale monede (între 2 și 7, în funcție de înălțime) cu patru butoane rotunde de valoare rapidă.</string>
+    <string name="widget_compact_desc">Două monede din lista ta cu buton de actualizare (ideal 3×1) – trage-l mai sus pentru până la 7.</string>
+    <string name="widget_refresh">Actualizează</string>
+</resources>

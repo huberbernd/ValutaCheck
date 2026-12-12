@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Λίστα</string>
+    <string name="widget_calc_label">Γρήγορη αριθμομηχανή</string>
+    <string name="widget_compact_label">Συμπαγές</string>
+    <string name="widget_list_desc">2 έως 7 νομίσματα της λίστας σας ανάλογα με το ύψος, με μεγάλο κουμπί ανανέωσης.</string>
+    <string name="widget_calc_desc">Τα πρώτα σας νομίσματα (2 έως 7 ανάλογα με το ύψος) με τέσσερα στρογγυλά κουμπιά γρήγορης τιμής.</string>
+    <string name="widget_compact_desc">Δύο νομίσματα της λίστας σας με κουμπί ανανέωσης (ιδανικά 3×1) – τραβήξτε το ψηλότερα για έως 7.</string>
+    <string name="widget_refresh">Ανανέωση</string>
+</resources>

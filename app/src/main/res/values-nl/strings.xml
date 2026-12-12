@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Lijst</string>
+    <string name="widget_calc_label">Snelle rekenmachine</string>
+    <string name="widget_compact_label">Compact</string>
+    <string name="widget_list_desc">2 tot 7 valuta\'s uit je lijst, afhankelijk van de hoogte, met een grote vernieuwknop.</string>
+    <string name="widget_calc_desc">Je bovenste valuta\'s (2 tot 7, afhankelijk van de hoogte) met vier ronde snelknoppen.</string>
+    <string name="widget_compact_desc">Twee valuta\'s uit je lijst met vernieuwknop (het best op 3×1) – maak hem hoger voor maximaal 7.</string>
+    <string name="widget_refresh">Vernieuwen</string>
+</resources>

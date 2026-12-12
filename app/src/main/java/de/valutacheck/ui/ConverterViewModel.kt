@@ -662,6 +662,7 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
     fun setLanguage(code: String) {
         I18n.lang = code
         set { it.copy(language = code) }
+        de.valutacheck.data.RateAlerts.refreshChannelName(getApplication())
     }
 
     /** Foto aus der Galerie verkleinert in den App-Speicher kopieren. */

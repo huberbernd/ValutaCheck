@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Liste</string>
+    <string name="widget_calc_label">Calculatrice rapide</string>
+    <string name="widget_compact_label">Compact</string>
+    <string name="widget_list_desc">De 2 à 7 devises de votre liste selon la hauteur, avec un grand bouton d\'actualisation.</string>
+    <string name="widget_calc_desc">Vos premières devises (de 2 à 7 selon la hauteur) avec quatre boutons ronds de valeur rapide.</string>
+    <string name="widget_compact_desc">Deux devises de votre liste avec bouton d\'actualisation (idéal en 3×1) – agrandissez-le pour en afficher jusqu\'à 7.</string>
+    <string name="widget_refresh">Actualiser</string>
+</resources>

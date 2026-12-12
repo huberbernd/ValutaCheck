@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Lista</string>
+    <string name="widget_calc_label">Calculadora rápida</string>
+    <string name="widget_compact_label">Compacto</string>
+    <string name="widget_list_desc">De 2 a 7 moedas da sua lista, conforme a altura, com um grande botão de atualizar.</string>
+    <string name="widget_calc_desc">As suas primeiras moedas (de 2 a 7 conforme a altura) com quatro botões redondos de valor rápido.</string>
+    <string name="widget_compact_desc">Duas moedas da sua lista com botão de atualizar (ideal em 3×1) – estique para ver até 7.</string>
+    <string name="widget_refresh">Atualizar</string>
+</resources>

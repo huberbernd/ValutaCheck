@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Спіс</string>
+    <string name="widget_calc_label">Хуткі калькулятар</string>
+    <string name="widget_compact_label">Кампактны</string>
+    <string name="widget_list_desc">Ад 2 да 7 валют са спіса ў залежнасці ад вышыні, з вялікай кнопкай абнаўлення.</string>
+    <string name="widget_calc_desc">Вашы першыя валюты (ад 2 да 7 у залежнасці ад вышыні) з чатырма круглымі кнопкамі хуткага ўводу.</string>
+    <string name="widget_compact_desc">Дзве валюты са спіса з кнопкай абнаўлення (лепш за ўсё 3×1) – пацягніце вышэй, каб было да 7.</string>
+    <string name="widget_refresh">Абнавіць</string>
+</resources>

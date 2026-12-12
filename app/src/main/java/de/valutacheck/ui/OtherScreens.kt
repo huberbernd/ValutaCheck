@@ -1876,6 +1876,8 @@ fun ChartScreen(
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val accentArgb = AppColors.GreenLight.toArgb()
     val exportPeriod = periodText
+    // v2.75: bei eigenem Zeitraum steht das Datum nur in der Zeile unter den Zeitraum-Knöpfen
+    val headPeriod = if (custom != null) "" else " · " + periodText
     /** Bild im Hintergrund zeichnen, dann [action] ausführen (Dateizugriffe darin im Hintergrund) */
     fun withExportBitmap(action: suspend (android.graphics.Bitmap) -> Unit) {
         if (exportBusy) return
@@ -2004,7 +2006,7 @@ fun ChartScreen(
                     modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center
                 )
                 Text(
-                    tr(S.CHANGE_PCT) + " · " + periodText,
+                    tr(S.CHANGE_PCT) + headPeriod,
                     color = AppColors.TextGray, fontSize = 16.sp,
                     modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center
                 )
@@ -2023,11 +2025,11 @@ fun ChartScreen(
                     val change = (last - first) / first * 100
                     if (singleDay != null && p.all { it.second == first }) {
                         // v2.58: nur ein Tageskurs – keine Veränderung anzeigen
-                        Text(periodText, color = AppColors.TextGray, fontSize = 16.sp, modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center)
+                        Text(if (custom != null) " " else periodText, color = AppColors.TextGray, fontSize = 16.sp, modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center)
                     } else
                     Text(
                         (if (change >= 0) "+" else "") + java.text.DecimalFormat("0.00", Fmt.symbols).format(change) +
-                                " % · " + periodText,
+                                " %" + headPeriod,
                         color = if (change >= 0) AppColors.Up else AppColors.Down,
                         fontSize = 16.sp,
                         modifier = Modifier.align(Alignment.CenterHorizontally), textAlign = TextAlign.Center
@@ -2168,7 +2170,7 @@ fun ChartScreen(
                 if (series.isNotEmpty()) {
                     Spacer(Modifier.height(18.dp))
                     Text(
-                        tr(S.RANKING) + " · " + periodText,
+                        tr(S.RANKING) + headPeriod,
                         color = AppColors.GreenLight, fontSize = 15.sp, fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(6.dp))

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Danh sách</string>
+    <string name="widget_calc_label">Máy tính nhanh</string>
+    <string name="widget_compact_label">Gọn</string>
+    <string name="widget_list_desc">2 đến 7 loại tiền trong danh sách tùy theo chiều cao, có nút làm mới lớn.</string>
+    <string name="widget_calc_desc">Các loại tiền đầu tiên của bạn (2 đến 7 tùy chiều cao) với bốn nút tròn nhập nhanh.</string>
+    <string name="widget_compact_desc">Hai loại tiền trong danh sách với nút làm mới (tốt nhất 3×1) – kéo cao hơn để hiện tối đa 7.</string>
+    <string name="widget_refresh">Làm mới</string>
+</resources>

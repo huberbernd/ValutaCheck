@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Lista</string>
+    <string name="widget_calc_label">Calculadora rápida</string>
+    <string name="widget_compact_label">Compacto</string>
+    <string name="widget_list_desc">De 2 a 7 divisas de tu lista según la altura, con un gran botón de actualizar.</string>
+    <string name="widget_calc_desc">Tus primeras divisas (de 2 a 7 según la altura) con cuatro botones redondos de valor rápido.</string>
+    <string name="widget_compact_desc">Dos divisas de tu lista con botón de actualizar (mejor en 3×1); estíralo para ver hasta 7.</string>
+    <string name="widget_refresh">Actualizar</string>
+</resources>

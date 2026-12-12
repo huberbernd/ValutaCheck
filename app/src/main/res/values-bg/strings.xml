@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_list_label">Списък</string>
+    <string name="widget_calc_label">Бърз калкулатор</string>
+    <string name="widget_compact_label">Компактен</string>
+    <string name="widget_list_desc">От 2 до 7 валути от списъка ви според височината, с голям бутон за обновяване.</string>
+    <string name="widget_calc_desc">Първите ви валути (от 2 до 7 според височината) с четири кръгли бутона за бърза стойност.</string>
+    <string name="widget_compact_desc">Две валути от списъка ви с бутон за обновяване (най-добре 3×1) – разтеглете го за до 7.</string>
+    <string name="widget_refresh">Обнови</string>
+</resources>

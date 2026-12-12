@@ -254,6 +254,19 @@ object RateAlerts {
         return ch == null || ch.importance != NotificationManager.IMPORTANCE_NONE
     }
 
+    /**
+     * v2.75: Name des Kanals „Kursalarme“ in den Android-Einstellungen folgt der App-Sprache.
+     * Android übernimmt einen neuen Namen, wenn der Kanal mit gleicher ID erneut angelegt wird.
+     */
+    fun refreshChannelName(ctx: Context) {
+        val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+        val ch = nm.getNotificationChannel(CHANNEL) ?: return
+        val name = tr(S.ALERTS)
+        if (ch.name?.toString() != name) {
+            runCatching { nm.createNotificationChannel(NotificationChannel(CHANNEL, name, ch.importance)) }
+        }
+    }
+
     private fun notify(ctx: Context, a: RateAlert, rate: Double, pct: Double?) {
         if (!canNotify(ctx)) return
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
