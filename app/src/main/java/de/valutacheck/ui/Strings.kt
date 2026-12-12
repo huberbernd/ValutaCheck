@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.util.Locale
 
-enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, DATA, SOURCE, RATE_DATE, FETCHED, CURRENCIES, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, PICK_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION, EXPORT_CHART, ALERT_NOTIFY_OFF, ALERT_ALLOW, ALERT_WAITING, RATE_UNCHECKED, ALERT_PARSED, ALERT_ALREADY, ALERT_FAR, ALERT_STEP_DOWN, ALERT_STEP_UP, ALERT_EXISTING, ALERT_NEW, ALERT_EDIT, ALERT_ADD_NEW, ALERT_SAVE_CHANGE, ALERT_NEW_INSTEAD, WIDGET_TEXT_COLOR, WIDGET_COLOR_OFF, WIDGET_COLORS, WIDGET_ACCENT_COLOR, ALERT_SNOOZE_HOUR, ALERT_ACTIVE_EACH, ALERT_REPEAT_CRYPTO, WIDGET_ICONS, WIDGET_ICONS_HINT, SINGLE_DAY_HINT, ONE_RATE_PER_DAY, WHOLE_NO_COMMA, WHOLE_NO_COMMA_SUB, VERSION }
+enum class S { UPDATED, LOADING, NO_RATES, SETTINGS, CALCULATOR, ADD_CURRENCY, CHANGE_CURRENCY, HISTORY, MOVE_UP, MOVE_DOWN, REMOVE, DELETE, REFRESH, HIDE_KEYPAD, QUICK_VALUE, QUICK_HINT, SAVE, CANCEL, EXAMPLE, MSG_UPDATED, MSG_OFFLINE_CACHED, MSG_OFFLINE_NONE, MSG_IMAGE_FAIL, BACK, SEARCH, NO_RATE, RATE_SOURCE, MARKET, MARKET_SUB, DECIMALS, AUTO_REFRESH, AUTO_REFRESH_SUB, LANGUAGE, SYSTEM_LANG, ACCENT, BG_COLOR, HEADER_IMAGE, PLAIN, OWN_PHOTO, PHOTO_HINT, OPACITY, DATA, SOURCE, CURRENCIES, REFRESHING, USAGE, USAGE_TEXT, PRIVACY, SWAP, DAYS, UNAVAILABLE, HIGH, LOW, AVG, DAY_SHORT, YEAR_SHORT, YEARS, MAX, SUPPORT, SUPPORT_TEXT, COPY, COPIED, OPEN_WALLET, NO_WALLET, LEGAL, DATA_SOURCES, PRIVACY_TITLE, LICENSES, CUSTOM_COLORS, CUSTOM_HINT, ROWS, KEYPAD, RESET, PICK_COLOR, APPLY, BANK_SUB, CRYPTO, PREFETCH, PREFETCH_SUB, QUICK_OPACITY, PICK_DATE, RESET_LAYOUT, RESET_LAYOUT_HINT, ABOUT, FEE, FEE_SHORT, TEXT_SIZE, THEME_EDIT, PREFETCH_ALL, PREFETCH_MOBILE, PREFETCH_CONTINUE, PREFETCH_DONE, WEEK_SHORT, MONTH_SHORT, ONE_DAY, ONE_WEEK, ONE_MONTH, ONE_YEAR, TEXT_COLOR, DISCLAIMER, PRIVACY_TEXT, CUSTOM, PICK_RANGE, FROM, TO, CHANGE, DATE_FORMAT, EARLIEST, RANGE_INVALID, LAST_YEAR, SINCE, COMPARE, COMPARE_VS, CHANGE_PCT, RANKING, CURRENCY, BG_SETTINGS, SYSTEM_SETTINGS, EXPORT_TITLE, EXPORT_SUB, PORTRAIT, LANDSCAPE, SHARE, SHARE_HINT, SAVE_GALLERY, SAVED, SAVE_FAILED, NO_WARRANTY, CARD_SETTINGS, CACHED, OFFLINE_SHORT, IMPRINT, PRIVACY_FULL, RATES_FROM, CHECKED_NOW, CHECKED_MIN, CHECKED_HOURS, CHECKED_DAYS, AFTER_FEE, FEE_OFF, FEE_TOGGLE, FEE_ON_SHORT, FEE_OFF_SHORT, REMOVED, UNDO, DONE, RESULTS_IN, CURRENCY_PAIR, MY_CURRENCIES, ALL_CURRENCIES, PAIR_TO, FEE_STEP_HINT, UPDATE_TO, UP_TO_DATE, UPDATE_TAP_INSTALL, UPDATE_LOADING, UPDATE_CANCEL_HINT, UPDATE_READY, UPDATE_FAILED, UPDATE_ALLOW, CRYPTO_LIVE, AGO_NOW, AGO_MIN, AGO_HOURS, AGO_DAYS, LIVE_RATES, TEMPLATES, TPL_STANDARD, TPL_NIGHT, TPL_SUNSET, TPL_FOREST, TPL_DESERT, TPL_LIGHT, ALERTS, ALERT, ALERT_ABOVE, ALERT_BELOW, ALERT_PCT, ALERT_IN_24H, ALERT_TARGET, ALERT_PCT_LABEL, ALERT_DIFF_HINT, ALERT_PCT_HINT, ALERT_INFO_FIAT, ALERT_INFO_CRYPTO, ALERT_ONCE, ALERT_DELETE, ALERT_ADD, ALERT_EMPTY, ALERT_CARD_HINT, ALERT_ACTIVE_ONCE, ALERT_ACTIVE_REPEAT, ALERT_OFF, ALERT_FIRED, ALERT_AT, ALERT_OPEN_CHART, ALERT_SNOOZE, ALERT_NO_PERMISSION, ALERT_MAX, ALERT_SAVED, MOVE_TOP, POSITION, EXPORT_CHART, ALERT_NOTIFY_OFF, ALERT_ALLOW, ALERT_WAITING, RATE_UNCHECKED, ALERT_PARSED, ALERT_ALREADY, ALERT_FAR, ALERT_STEP_DOWN, ALERT_STEP_UP, ALERT_EXISTING, ALERT_NEW, ALERT_EDIT, ALERT_ADD_NEW, ALERT_SAVE_CHANGE, ALERT_NEW_INSTEAD, WIDGET_TEXT_COLOR, WIDGET_COLOR_OFF, WIDGET_COLORS, WIDGET_ACCENT_COLOR, ALERT_SNOOZE_HOUR, ALERT_ACTIVE_EACH, ALERT_REPEAT_CRYPTO, WIDGET_ICONS, WIDGET_ICONS_HINT, SINGLE_DAY_HINT, ONE_RATE_PER_DAY, WHOLE_NO_COMMA, WHOLE_NO_COMMA_SUB, VERSION, RATE_STATE, CRYPTOCURRENCIES, LAST_FETCHED }
 
 object I18n {
     /** "system" oder Sprachcode */
@@ -150,8 +150,6 @@ object I18n {
         "Deckkraft des Hintergrundbildes",
         "Datenstand",
         "Quelle",
-        "Währungen vom",
-        "Abgerufen",
         "Währungen",
         "Wird aktualisiert …",
         "Bedienung",
@@ -341,6 +339,9 @@ object I18n {
         "Ganze Werte ohne Komma",
         "Komma und Nachkommastellen nur zeigen, wenn sie gebraucht werden (3 statt 3,00)",
         "Version",
+        "Kursstand",
+        "Kryptowährungen",
+        "Zuletzt abgerufen",
     )
 
     private fun en() = arrayOf(
@@ -387,8 +388,6 @@ object I18n {
         "Background image opacity",
         "Data status",
         "Source",
-        "Currencies as of",
-        "Fetched",
         "Currencies",
         "Updating …",
         "How to use",
@@ -578,6 +577,9 @@ object I18n {
         "Whole values without decimals",
         "Show decimals only when needed (3 instead of 3.00)",
         "Version",
+        "Rates as of",
+        "Cryptocurrencies",
+        "Last fetched",
     )
 
     private fun ru() = arrayOf(
@@ -624,8 +626,6 @@ object I18n {
         "Прозрачность фонового изображения",
         "Данные",
         "Источник",
-        "Валюты на",
-        "Получено",
         "Валют",
         "Обновление …",
         "Управление",
@@ -815,6 +815,9 @@ object I18n {
         "Целые значения без запятой",
         "Показывать запятую и дробную часть только при необходимости (3 вместо 3,00)",
         "Версия",
+        "Курсы на",
+        "Криптовалюты",
+        "Последнее обновление",
     )
 
     private fun be() = arrayOf(
@@ -861,8 +864,6 @@ object I18n {
         "Празрыстасць фонавай выявы",
         "Даныя",
         "Крыніца",
-        "Валюты на",
-        "Атрымана",
         "Валют",
         "Абнаўленне …",
         "Кіраванне",
@@ -1052,6 +1053,9 @@ object I18n {
         "Цэлыя значэнні без коскі",
         "Паказваць коску і дробную частку толькі калі трэба (3 замест 3,00)",
         "Версія",
+        "Курсы на",
+        "Крыптавалюты",
+        "Апошняе абнаўленне",
     )
 
     private fun uk() = arrayOf(
@@ -1098,8 +1102,6 @@ object I18n {
         "Прозорість фонового зображення",
         "Дані",
         "Джерело",
-        "Валюти на",
-        "Отримано",
         "Валют",
         "Оновлення …",
         "Керування",
@@ -1289,6 +1291,9 @@ object I18n {
         "Цілі значення без коми",
         "Показувати кому й дробову частину лише за потреби (3 замість 3,00)",
         "Версія",
+        "Курси на",
+        "Криптовалюти",
+        "Останнє оновлення",
     )
 
     private fun pl() = arrayOf(
@@ -1335,8 +1340,6 @@ object I18n {
         "Krycie obrazu tła",
         "Stan danych",
         "Źródło",
-        "Waluty z dnia",
-        "Pobrano",
         "Waluty",
         "Aktualizowanie …",
         "Obsługa",
@@ -1526,6 +1529,9 @@ object I18n {
         "Pełne wartości bez przecinka",
         "Pokazuj przecinek i miejsca po przecinku tylko w razie potrzeby (3 zamiast 3,00)",
         "Wersja",
+        "Kursy z dnia",
+        "Kryptowaluty",
+        "Ostatnio pobrano",
     )
 
     private fun lt() = arrayOf(
@@ -1572,8 +1578,6 @@ object I18n {
         "Fono paveikslėlio nepermatomumas",
         "Duomenys",
         "Šaltinis",
-        "Valiutos (data)",
-        "Gauta",
         "Valiutos",
         "Atnaujinama …",
         "Naudojimas",
@@ -1763,6 +1767,9 @@ object I18n {
         "Sveikos reikšmės be kablelio",
         "Kablelį ir dešimtaines rodyti tik kai reikia (3 vietoj 3,00)",
         "Versija",
+        "Kursų data",
+        "Kriptovaliutos",
+        "Paskutinį kartą gauta",
     )
 
     private fun lv() = arrayOf(
@@ -1809,8 +1816,6 @@ object I18n {
         "Fona attēla necaurredzamība",
         "Datu stāvoklis",
         "Avots",
-        "Valūtas uz",
-        "Iegūts",
         "Valūtas",
         "Atjaunina …",
         "Lietošana",
@@ -2000,6 +2005,9 @@ object I18n {
         "Veselas vērtības bez komata",
         "Rādīt komatu un decimāldaļu tikai, ja vajag (3, nevis 3,00)",
         "Versija",
+        "Kursi uz",
+        "Kriptovalūtas",
+        "Pēdējoreiz iegūts",
     )
 
     private fun et() = arrayOf(
@@ -2046,8 +2054,6 @@ object I18n {
         "Taustapildi läbipaistmatus",
         "Andmete seis",
         "Allikas",
-        "Valuutad seisuga",
-        "Laaditud",
         "Valuutad",
         "Uuendamine …",
         "Kasutamine",
@@ -2237,6 +2243,9 @@ object I18n {
         "Täisväärtused ilma komata",
         "Näita koma ja kümnendkohti ainult vajadusel (3, mitte 3,00)",
         "Versioon",
+        "Kursid seisuga",
+        "Krüptovaluutad",
+        "Viimati laaditud",
     )
 
     private fun fr() = arrayOf(
@@ -2283,8 +2292,6 @@ object I18n {
         "Opacité de l'image de fond",
         "Données",
         "Source",
-        "Devises du",
-        "Récupéré",
         "Devises",
         "Actualisation …",
         "Utilisation",
@@ -2474,6 +2481,9 @@ object I18n {
         "Valeurs entières sans virgule",
         "Afficher la virgule et les décimales seulement si nécessaire (3 au lieu de 3,00)",
         "Version",
+        "Cours au",
+        "Cryptomonnaies",
+        "Dernière récupération",
     )
 
     private fun es() = arrayOf(
@@ -2520,8 +2530,6 @@ object I18n {
         "Opacidad de la imagen de fondo",
         "Datos",
         "Fuente",
-        "Monedas del",
-        "Obtenido",
         "Monedas",
         "Actualizando …",
         "Uso",
@@ -2711,6 +2719,9 @@ object I18n {
         "Valores enteros sin coma",
         "Mostrar la coma y los decimales solo cuando hagan falta (3 en vez de 3,00)",
         "Versión",
+        "Tipos del",
+        "Criptomonedas",
+        "Última obtención",
     )
 
     private fun it() = arrayOf(
@@ -2757,8 +2768,6 @@ object I18n {
         "Opacità dell'immagine di sfondo",
         "Stato dei dati",
         "Fonte",
-        "Valute del",
-        "Scaricato",
         "Valute",
         "Aggiornamento …",
         "Utilizzo",
@@ -2948,6 +2957,9 @@ object I18n {
         "Valori interi senza virgola",
         "Mostra virgola e decimali solo se servono (3 invece di 3,00)",
         "Versione",
+        "Cambi del",
+        "Criptovalute",
+        "Ultimo aggiornamento",
     )
 
     private fun pt() = arrayOf(
@@ -2994,8 +3006,6 @@ object I18n {
         "Opacidade da imagem de fundo",
         "Estado dos dados",
         "Fonte",
-        "Moedas de",
-        "Obtido",
         "Moedas",
         "A atualizar …",
         "Utilização",
@@ -3185,6 +3195,9 @@ object I18n {
         "Valores inteiros sem vírgula",
         "Mostrar a vírgula e as casas decimais só quando necessário (3 em vez de 3,00)",
         "Versão",
+        "Taxas de",
+        "Criptomoedas",
+        "Última obtenção",
     )
 
     private fun nl() = arrayOf(
@@ -3231,8 +3244,6 @@ object I18n {
         "Dekking van de achtergrondafbeelding",
         "Gegevens",
         "Bron",
-        "Valuta van",
-        "Opgehaald",
         "Valuta's",
         "Bijwerken …",
         "Bediening",
@@ -3422,6 +3433,9 @@ object I18n {
         "Hele waarden zonder komma",
         "Komma en decimalen alleen tonen als ze nodig zijn (3 in plaats van 3,00)",
         "Versie",
+        "Koersen van",
+        "Cryptovaluta",
+        "Laatst opgehaald",
     )
 
     private fun tr() = arrayOf(
@@ -3468,8 +3482,6 @@ object I18n {
         "Arka plan resmi opaklığı",
         "Veri durumu",
         "Kaynak",
-        "Para birimleri tarihi",
-        "Alındı",
         "Para birimleri",
         "Güncelleniyor …",
         "Kullanım",
@@ -3659,6 +3671,9 @@ object I18n {
         "Tam değerler virgülsüz",
         "Virgül ve ondalıkları yalnızca gerektiğinde göster (3,00 yerine 3)",
         "Sürüm",
+        "Kur tarihi",
+        "Kripto paralar",
+        "Son alınma",
     )
 
     private fun cs() = arrayOf(
@@ -3705,8 +3720,6 @@ object I18n {
         "Krytí obrázku na pozadí",
         "Stav dat",
         "Zdroj",
-        "Měny k",
-        "Staženo",
         "Měny",
         "Aktualizace …",
         "Ovládání",
@@ -3896,6 +3909,9 @@ object I18n {
         "Celé hodnoty bez čárky",
         "Čárku a desetinná místa zobrazit jen v případě potřeby (3 místo 3,00)",
         "Verze",
+        "Kurzy k",
+        "Kryptoměny",
+        "Naposledy staženo",
     )
 
     private fun hu() = arrayOf(
@@ -3942,8 +3958,6 @@ object I18n {
         "Háttérkép átlátszatlansága",
         "Adatok",
         "Forrás",
-        "Pénznemek dátuma",
-        "Lekérve",
         "Pénznemek",
         "Frissítés …",
         "Használat",
@@ -4133,6 +4147,9 @@ object I18n {
         "Egész értékek vessző nélkül",
         "Vessző és tizedesjegyek csak ha szükséges (3,00 helyett 3)",
         "Verzió",
+        "Árfolyamok dátuma",
+        "Kriptovaluták",
+        "Utoljára lekérve",
     )
 
     private fun ro() = arrayOf(
@@ -4179,8 +4196,6 @@ object I18n {
         "Opacitatea imaginii de fundal",
         "Starea datelor",
         "Sursă",
-        "Monede din",
-        "Preluat",
         "Monede",
         "Se actualizează …",
         "Utilizare",
@@ -4370,6 +4385,9 @@ object I18n {
         "Valori întregi fără virgulă",
         "Afișează virgula și zecimalele doar când e nevoie (3 în loc de 3,00)",
         "Versiunea",
+        "Cursuri din",
+        "Criptomonede",
+        "Ultima preluare",
     )
 
     private fun bg() = arrayOf(
@@ -4416,8 +4434,6 @@ object I18n {
         "Плътност на фоновото изображение",
         "Данни",
         "Източник",
-        "Валути към",
-        "Изтеглено",
         "Валути",
         "Обновяване …",
         "Употреба",
@@ -4607,6 +4623,9 @@ object I18n {
         "Цели стойности без запетая",
         "Показвай запетая и десетични знаци само при нужда (3 вместо 3,00)",
         "Версия",
+        "Курсове към",
+        "Криптовалути",
+        "Последно изтегляне",
     )
 
     private fun el() = arrayOf(
@@ -4653,8 +4672,6 @@ object I18n {
         "Αδιαφάνεια εικόνας φόντου",
         "Δεδομένα",
         "Πηγή",
-        "Νομίσματα στις",
-        "Λήψη",
         "Νομίσματα",
         "Ενημέρωση …",
         "Χρήση",
@@ -4844,6 +4861,9 @@ object I18n {
         "Ακέραιες τιμές χωρίς υποδιαστολή",
         "Εμφάνιση δεκαδικών μόνο όταν χρειάζονται (3 αντί για 3,00)",
         "Έκδοση",
+        "Ισοτιμίες στις",
+        "Κρυπτονομίσματα",
+        "Τελευταία λήψη",
     )
 
     private fun sv() = arrayOf(
@@ -4890,8 +4910,6 @@ object I18n {
         "Bakgrundsbildens opacitet",
         "Datastatus",
         "Källa",
-        "Valutor från",
-        "Hämtad",
         "Valutor",
         "Uppdaterar …",
         "Användning",
@@ -5081,6 +5099,9 @@ object I18n {
         "Hela värden utan decimaltecken",
         "Visa decimaler bara när de behövs (3 i stället för 3,00)",
         "Version",
+        "Kurser från",
+        "Kryptovalutor",
+        "Senast hämtad",
     )
 
     private fun fi() = arrayOf(
@@ -5127,8 +5148,6 @@ object I18n {
         "Taustakuvan peittävyys",
         "Tietojen tila",
         "Lähde",
-        "Valuutat päivältä",
-        "Haettu",
         "Valuutat",
         "Päivitetään …",
         "Käyttö",
@@ -5318,6 +5337,9 @@ object I18n {
         "Kokonaisarvot ilman pilkkua",
         "Näytä pilkku ja desimaalit vain tarvittaessa (3 eikä 3,00)",
         "Versio",
+        "Kurssit päivältä",
+        "Kryptovaluutat",
+        "Viimeksi haettu",
     )
 
     private fun kk() = arrayOf(
@@ -5364,8 +5386,6 @@ object I18n {
         "Фондық сурет мөлдірсіздігі",
         "Деректер",
         "Дереккөз",
-        "Валюталар күні",
-        "Алынды",
         "Валюталар",
         "Жаңартылуда …",
         "Басқару",
@@ -5555,6 +5575,9 @@ object I18n {
         "Бүтін мәндер үтірсіз",
         "Үтір мен ондық бөлікті тек қажет болғанда көрсету (3,00 орнына 3)",
         "Нұсқа",
+        "Бағамдар күні",
+        "Криптовалюталар",
+        "Соңғы жаңарту",
     )
 
     private fun ka() = arrayOf(
@@ -5601,8 +5624,6 @@ object I18n {
         "ფონის სურათის გაუმჭვირვალობა",
         "მონაცემები",
         "წყარო",
-        "ვალუტები თარიღით",
-        "მიღებულია",
         "ვალუტები",
         "ახლდება …",
         "გამოყენება",
@@ -5792,6 +5813,9 @@ object I18n {
         "მთელი მნიშვნელობები მძიმის გარეშე",
         "მძიმე და ათწილადები მხოლოდ საჭიროებისას (3 და არა 3,00)",
         "ვერსია",
+        "კურსები თარიღით",
+        "კრიპტოვალუტები",
+        "ბოლოს მიღებულია",
     )
 
     private fun zh() = arrayOf(
@@ -5838,8 +5862,6 @@ object I18n {
         "背景图片不透明度",
         "数据状态",
         "来源",
-        "货币汇率日期",
-        "获取时间",
         "货币数量",
         "正在更新 …",
         "使用方法",
@@ -6029,6 +6051,9 @@ object I18n {
         "整数值不显示小数点",
         "仅在需要时显示小数位（3 而不是 3.00）",
         "版本",
+        "汇率日期",
+        "加密货币",
+        "最后获取",
     )
 
     private fun ja() = arrayOf(
@@ -6075,8 +6100,6 @@ object I18n {
         "背景画像の不透明度",
         "データの状態",
         "取得元",
-        "通貨の基準日",
-        "取得日時",
         "通貨数",
         "更新中 …",
         "使い方",
@@ -6266,6 +6289,9 @@ object I18n {
         "整数値は小数点なし",
         "必要なときだけ小数を表示（3.00 ではなく 3）",
         "バージョン",
+        "レート基準日",
+        "暗号資産",
+        "最終取得",
     )
 
     private fun ko() = arrayOf(
@@ -6312,8 +6338,6 @@ object I18n {
         "배경 이미지 불투명도",
         "데이터 상태",
         "출처",
-        "통화 기준일",
-        "가져온 시간",
         "통화 수",
         "업데이트 중 …",
         "사용법",
@@ -6503,6 +6527,9 @@ object I18n {
         "정수 값은 소수점 없이",
         "필요할 때만 소수 자릿수 표시 (3.00 대신 3)",
         "버전",
+        "환율 기준일",
+        "암호화폐",
+        "마지막 가져오기",
     )
 
     private fun ar() = arrayOf(
@@ -6549,8 +6576,6 @@ object I18n {
         "عتامة صورة الخلفية",
         "حالة البيانات",
         "المصدر",
-        "العملات بتاريخ",
-        "وقت الجلب",
         "العملات",
         "جارٍ التحديث …",
         "الاستخدام",
@@ -6740,6 +6765,9 @@ object I18n {
         "قيم صحيحة بدون فاصلة",
         "إظهار الفاصلة والكسور العشرية فقط عند الحاجة (3 بدلاً من 3.00)",
         "الإصدار",
+        "الأسعار بتاريخ",
+        "العملات المشفرة",
+        "آخر جلب",
     )
 
     private fun he() = arrayOf(
@@ -6786,8 +6814,6 @@ object I18n {
         "אטימות תמונת הרקע",
         "מצב הנתונים",
         "מקור",
-        "מטבעות מתאריך",
-        "התקבל",
         "מטבעות",
         "מעדכן …",
         "שימוש",
@@ -6977,6 +7003,9 @@ object I18n {
         "ערכים שלמים בלי נקודה עשרונית",
         "הצג ספרות אחרי הנקודה רק כשצריך (3 במקום 3.00)",
         "גרסה",
+        "שערים מתאריך",
+        "מטבעות קריפטו",
+        "התקבל לאחרונה",
     )
 
     private fun hi() = arrayOf(
@@ -7023,8 +7052,6 @@ object I18n {
         "पृष्ठभूमि चित्र की अपारदर्शिता",
         "डेटा स्थिति",
         "स्रोत",
-        "मुद्राएँ तिथि",
-        "प्राप्त",
         "मुद्राएँ",
         "अपडेट हो रहा है …",
         "उपयोग",
@@ -7214,6 +7241,9 @@ object I18n {
         "पूर्ण मान बिना दशमलव के",
         "दशमलव अंक केवल ज़रूरत होने पर दिखाएँ (3.00 के बजाय 3)",
         "संस्करण",
+        "दरें तिथि",
+        "क्रिप्टोकरेंसी",
+        "अंतिम बार प्राप्त",
     )
 
     private fun vi() = arrayOf(
@@ -7260,8 +7290,6 @@ object I18n {
         "Độ mờ đục của ảnh nền",
         "Trạng thái dữ liệu",
         "Nguồn",
-        "Tiền tệ ngày",
-        "Đã lấy",
         "Tiền tệ",
         "Đang cập nhật …",
         "Cách dùng",
@@ -7451,6 +7479,9 @@ object I18n {
         "Giá trị nguyên không có dấu thập phân",
         "Chỉ hiện phần thập phân khi cần (3 thay vì 3,00)",
         "Phiên bản",
+        "Tỷ giá ngày",
+        "Tiền mã hóa",
+        "Lấy lần cuối",
     )
 
 }
