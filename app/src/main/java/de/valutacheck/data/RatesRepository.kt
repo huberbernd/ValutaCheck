@@ -21,6 +21,15 @@ import java.util.Date
 import java.util.Locale
 
 /**
+ * v2.62: Verlauf eines Tages mit Uhrzeit je Punkt: [minutes] = Minuten seit 0 Uhr (Ortszeit, 0..1440),
+ * gleich lang wie [points]. Verhält sich sonst wie die normale Punkteliste.
+ */
+class DayCurve(
+    val points: List<Pair<LocalDate, Double>>,
+    val minutes: List<Int>,
+) : List<Pair<LocalDate, Double>> by points
+
+/**
  * Kurse immer als "Einheiten der Währung pro 1 EUR".
  */
 data class RateSnapshot(
@@ -319,6 +328,8 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
 
     // ---------- Verlauf ----------
 
+    /** v2.62: wann ein Tagesverlauf geladen wurde („heute“ wird danach neu geladen) */
+    private val dayLoadedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
     private val historyCache: MutableMap<String, List<Pair<LocalDate, Double>>> =
         java.util.Collections.synchronizedMap(HashMap())
 
@@ -442,19 +453,28 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
      * v2.58: Verlauf eines einzelnen Tages. Mit Krypto: Stundenkurse (Binance, Ortszeit 0–24 Uhr),
      * umgerechnet über den Tageskurs der Währung. Sonst (oder wenn keine Stundenkurse da sind):
      * der eine Tageskurs zweimal, damit Chart sowie Hoch/Tief/Schnitt funktionieren.
+     * v2.62: Stundenkurse als [DayCurve] mit Uhrzeit je Punkt; „heute“ wird nach [DAY_REFRESH_MS] neu geladen.
      */
     suspend fun dayCurve(base: String, target: String, date: LocalDate): List<Pair<LocalDate, Double>> =
         withContext(Dispatchers.IO) {
             val key = "day-$base-$target-$date-${LocalDate.now()}"
-            historyCache[key]?.let { return@withContext it }
+            val isToday = date == LocalDate.now()
+            historyCache[key]?.let { cached ->
+                val age = System.currentTimeMillis() - (dayLoadedAt[key] ?: 0L)
+                if (!isToday || age in 0 until DAY_REFRESH_MS) return@withContext cached
+            }
             val cb = Currencies.isCrypto(base) && base !in USD_STABLE
             val ct = Currencies.isCrypto(target) && target !in USD_STABLE
             var result: List<Pair<LocalDate, Double>> = emptyList()
             if (cb || ct) {
                 runCatching {
+                    // Gemeinsamer Zeitpunkt „jetzt“, damit die Zeitpunkte beider Kryptos zusammenpassen
+                    val now = System.currentTimeMillis()
+                    val zone = java.time.ZoneId.systemDefault()
+                    val start = date.atStartOfDay(zone).toInstant().toEpochMilli()
                     // USD-Wert von 1 Einheit; Fiat über den Tageskurs (USD je EUR / Code je EUR)
-                    val hb = if (cb) hourlyUsd(base, date) else null
-                    val ht = if (ct) hourlyUsd(target, date) else null
+                    val hb = if (cb) hourlyUsd(base, date, now) else null
+                    val ht = if (ct) hourlyUsd(target, date, now) else null
                     val usdB = if (cb) 0.0 else perEur(date, "USD") / perEur(date, base)
                     val usdT = if (ct) 0.0 else perEur(date, "USD") / perEur(date, target)
                     val times = when {
@@ -462,11 +482,17 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
                         hb != null -> hb.keys.toList()
                         else -> ht!!.keys.toList()
                     }.sorted()
-                    result = times.mapNotNull { ts ->
+                    val pts = ArrayList<Pair<LocalDate, Double>>()
+                    val mins = ArrayList<Int>()
+                    for (ts in times) {
                         val vb = hb?.get(ts) ?: usdB
                         val vt = ht?.get(ts) ?: usdT
-                        if (vb > 0 && vt > 0) date to vb / vt else null
+                        if (vb > 0 && vt > 0) {
+                            pts += date to vb / vt
+                            mins += ((ts - start) / 60_000L).toInt().coerceIn(0, 1440)
+                        }
                     }
+                    if (pts.size >= 2) result = DayCurve(pts, mins)
                 }
             }
             if (result.size < 2) {
@@ -474,12 +500,19 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
                 result = if (v != null) listOf(date to v, date to v) else emptyList()
             }
             store.save()
-            if (result.size >= 2) historyCache[key] = result
+            if (result.size >= 2) {
+                historyCache[key] = result
+                dayLoadedAt[key] = System.currentTimeMillis()
+            }
             result
         }
 
-    /** Stündliche Schlusskurse in USD für den Kalendertag [date] (Ortszeit), Schlüssel = Startzeit */
-    private fun hourlyUsd(code: String, date: LocalDate): Map<Long, Double> {
+    /**
+     * Stundenkurse in USD für den Kalendertag [date] (Ortszeit). Schlüssel = Zeitpunkt des Kurses:
+     * Tagesbeginn mit dem Eröffnungskurs, danach je Stunde der Schlusskurs am Ende der Stunde
+     * (laufende Stunde: [now] mit dem aktuellen Kurs).
+     */
+    private fun hourlyUsd(code: String, date: LocalDate, now: Long): Map<Long, Double> {
         val start = date.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
         val end = date.plusDays(1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli() - 1
         val hosts = listOf("https://data-api.binance.vision", "https://api.binance.com")
@@ -490,8 +523,10 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
                 val m = java.util.TreeMap<Long, Double>()
                 for (i in 0 until arr.length()) {
                     val k = arr.getJSONArray(i)
+                    val openAt = k.getLong(0)
+                    if (m.isEmpty()) k.getString(1).toDoubleOrNull()?.takeIf { it > 0 }?.let { m[openAt] = it }
                     val close = k.getString(4).toDoubleOrNull() ?: continue
-                    if (close > 0) m[k.getLong(0)] = close
+                    if (close > 0) m[minOf(openAt + 60 * 60 * 1000L, now)] = close
                 }
                 if (m.size >= 2) return m
             } catch (e: Exception) {
@@ -756,6 +791,8 @@ class RatesRepository(context: Context, private val fast: Boolean = false) {
         private val MAX_START: LocalDate = LocalDate.of(2000, 1, 3)
         /** CoinGecko höchstens alle 10 Minuten abfragen */
         private const val CRYPTO_MIN_INTERVAL = 10 * 60 * 1000L
+        /** v2.62: Tagesverlauf von heute höchstens so lange aus dem Speicher */
+        private const val DAY_REFRESH_MS = 10 * 60 * 1000L
         /** Pflicht-Namensnennung laut CoinGecko-Nutzungsbedingungen */
         const val COINGECKO_LABEL = "Powered by CoinGecko"
         private val FAWAZ_START: LocalDate = LocalDate.of(2024, 3, 3)
