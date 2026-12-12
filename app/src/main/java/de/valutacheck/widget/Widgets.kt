@@ -334,7 +334,7 @@ object Widgets {
 
     /** v2.53: Widget-Textfarbe (übrige Codes/Beträge, Schnellwahl-Zahlen), nur wenn „Eigene Widget-Farben“ an ist; sonst Weiß */
     private fun textColor(prefs: android.content.SharedPreferences): Int {
-        if (ownAccentOn(prefs)) AppColors.parseHex(prefs.getString("widgetText", "") ?: "")?.let { return it.toArgbInt() }
+        if (ownAccentOn(prefs)) AppColors.parseHex(prefs.getString("widgetText", "") ?: "")?.let { return readable(it) }
         return 0xFFFFFFFF.toInt()
     }
 
@@ -358,7 +358,7 @@ object Widgets {
 
     private fun accentColor(prefs: android.content.SharedPreferences): Int {
         // v2.52/v2.53: eigene Widget-Akzentfarbe, nur wenn der Schalter an ist
-        if (ownAccentOn(prefs)) AppColors.parseHex(prefs.getString("widgetAccent", "") ?: "")?.let { return it.toArgbInt() }
+        if (ownAccentOn(prefs)) AppColors.parseHex(prefs.getString("widgetAccent", "") ?: "")?.let { return readable(it) }
         val hex = prefs.getString("hexAccent", "") ?: ""
         AppColors.parseHex(hex)?.let { return it.toArgbInt() }
         val i = prefs.getInt("accent", DEFAULT_ACCENT)
@@ -366,6 +366,13 @@ object Widgets {
     }
 
     private fun androidx.compose.ui.graphics.Color.toArgbInt(): Int = toArgb()
+
+    /**
+     * v2.63: Eigene Widget-Farbe nur, wenn sie auf dem dunklen Widget-Hintergrund lesbar ist
+     * (Kontrast mindestens 3:1 wie in der App), sonst Weiß. Die gespeicherte Farbe bleibt unverändert.
+     */
+    private fun readable(c: androidx.compose.ui.graphics.Color): Int =
+        AppColors.readableOn(c, androidx.compose.ui.graphics.Color.Black, androidx.compose.ui.graphics.Color.White).toArgbInt()
 
     /** Runder Schnellwahl-Button: dunkle Fläche mit Ring in der Akzentfarbe */
     private fun ringBitmap(accent: Int): Bitmap {
