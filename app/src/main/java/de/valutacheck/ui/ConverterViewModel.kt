@@ -67,6 +67,8 @@ data class UiState(
     val hexSettingsBg: String = "",
     /** Eigene Kartenfarbe der Einstellungsseite */
     val hexCard: String = DEFAULT_CARD_HEX,
+    /** v2.77: Schalter „Eigene Farben (Hex)“ */
+    val hexOn: Boolean = false,
     val message: S? = null,
 ) {
     /** v2.43: Liste darf leer sein -> "" */
@@ -241,6 +243,7 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
             hexText = prefs.getString("hexText", "") ?: "",
             hexSettingsBg = prefs.getString("hexSettingsBg", "") ?: "",
             hexCard = prefs.getString("hexCard", "")?.ifEmpty { null } ?: DEFAULT_CARD_HEX,
+            hexOn = HexSwitch.isOn(prefs),
         )
     }
 
@@ -271,6 +274,7 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
         "hexText" to s.hexText,
         "hexSettingsBg" to s.hexSettingsBg,
         "hexCard" to s.hexCard,
+        HexSwitch.KEY to s.hexOn,
     )
 
     private fun persist() {
@@ -558,7 +562,8 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
     /** Vorausgewählte Akzentfarbe – hebt eine eigene Hex-Akzentfarbe auf */
     fun setAccent(i: Int) {
         AppColors.accentIndex = i
-        set { it.copy(accent = i, hexAccent = "") }
+        // v2.77: bei ausgeschaltetem Hex-Schalter bleibt die gespeicherte Hex-Akzentfarbe erhalten
+        set { if (it.hexOn) it.copy(accent = i, hexAccent = "") else it.copy(accent = i) }
         applyHex()
     }
 
@@ -578,7 +583,9 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
         set {
             it.copy(
                 accent = t.accent, bgStyle = t.bg, header = t.header,
-                hexAccent = "", hexText = "", hexBg = t.hexBg, hexRow = t.hexRow, hexKey = t.hexKey,
+                // v2.77: bei ausgeschaltetem Hex-Schalter bleiben eigene Akzent-/Textfarbe gespeichert
+                hexAccent = if (it.hexOn) "" else it.hexAccent, hexText = if (it.hexOn) "" else it.hexText,
+                hexBg = t.hexBg, hexRow = t.hexRow, hexKey = t.hexKey,
             )
         }
         applyHex()
@@ -610,7 +617,8 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
         set {
             it.copy(
                 accent = DEFAULT_ACCENT, bgStyle = DEFAULT_BG,
-                hexAccent = "", hexBg = "", hexRow = "", hexKey = "", hexText = "", hexSettingsBg = "", hexCard = DEFAULT_CARD_HEX
+                hexAccent = "", hexBg = "", hexRow = "", hexKey = "", hexText = "", hexSettingsBg = "", hexCard = DEFAULT_CARD_HEX,
+                hexOn = false,
             )
         }
         applyHex()
@@ -653,7 +661,13 @@ class ConverterViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun applyHex() {
         val s = _state.value
-        AppColors.applyCustom(s.hexAccent, s.hexBg, s.hexRow, s.hexKey, s.hexText, s.hexSettingsBg, s.hexCard)
+        HexSwitch.apply(s.hexOn, s.hexAccent, s.hexBg, s.hexRow, s.hexKey, s.hexText, s.hexSettingsBg, s.hexCard)
+    }
+
+    /** v2.77: Schalter „Eigene Farben (Hex)“ – Werte bleiben beim Ausschalten gespeichert */
+    fun setHexOn(on: Boolean) {
+        set { it.copy(hexOn = on) }
+        applyHex()
     }
 
     fun setHeaderAlpha(a: Float) = set { it.copy(headerAlpha = a.coerceIn(0f, 1f)) }

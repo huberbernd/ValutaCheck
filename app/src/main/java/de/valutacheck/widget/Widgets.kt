@@ -360,7 +360,8 @@ object Widgets {
     private fun accentColor(prefs: android.content.SharedPreferences): Int {
         // v2.52/v2.53: eigene Widget-Akzentfarbe, nur wenn der Schalter an ist
         if (ownAccentOn(prefs)) AppColors.parseHex(prefs.getString("widgetAccent", "") ?: "")?.let { return readable(it) }
-        val hex = prefs.getString("hexAccent", "") ?: ""
+        // v2.77: eigene Hex-Akzentfarbe der App nur bei eingeschaltetem Schalter „Eigene Farben (Hex)“
+        val hex = if (de.valutacheck.ui.HexSwitch.isOn(prefs)) prefs.getString("hexAccent", "") ?: "" else ""
         AppColors.parseHex(hex)?.let { return it.toArgbInt() }
         val i = prefs.getInt("accent", DEFAULT_ACCENT)
         return ThemeOptions.accents.getOrElse(i) { ThemeOptions.accents[DEFAULT_ACCENT] }.second.toArgbInt()
