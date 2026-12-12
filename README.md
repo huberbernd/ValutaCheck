@@ -3,32 +3,33 @@
 Werbefreier Währungsumrechner für Android – Kotlin + Jetpack Compose.
 
 ## Funktionen
-- Beliebig viele Währungen in einer Liste (Standard: BTC, EUR, USD, GBP, RUB, CNY, CHF), über 150 Währungen mit Flaggen
+- Beliebig viele Währungen in einer Liste, über 150 Währungen mit Flaggen; beim ersten Start passend zum Land des Geräts vorausgewählt (BTC zuerst)
 - Zeile antippen → Betrag in dieser Währung eingeben, alle anderen rechnen live um
-- Währungscode antippen → Währung wechseln; **+** oben → Währung hinzufügen
+- Währungscode, ▾ oder **+** oben antippen → Mehrfachauswahl: Währungen hinzufügen oder entfernen (Tabs Währungen/Krypto mit Anzahl)
+- Nach links wischen → Chart (BTC → USD), nach rechts wischen oder ⚙ → Einstellungen; Chart-Symbol in einer Zeile → Kursverlauf dieser Währung
 - Zeile lange drücken und ziehen → sortieren; auf den Papierkorb ziehen → entfernen
 - TalkBack: im Aktionsmenü jeder Zeile Nach oben, Nach unten, An den Anfang, Entfernen, Kursverlauf
 - Rechnermodus (+ − × ÷, Punkt vor Strich), „=“ übernimmt das Ergebnis
 - %-Taste (Gebühr an/aus), Tastatur ausblenden, Löschtaste (lange drücken = alles löschen)
-- Kursverlauf-Diagramm mit festen Zeiträumen bis Max (ab 2000) und eigenem Zeitraum (Von/Bis), Hoch/Tief/Schnitt und Kurs an einem Stichtag – Quellen: fawazahmed0, EZB (Frankfurter), Nationalbank Belarus, für Krypto Binance/Kraken
-- „Vergleichen“: bis zu 6 Währungen als %-Verlauf mit Rangliste, Ergebnis als Bild teilen oder speichern
-- 3 Startbildschirm-Widgets (Liste, Schnellrechner, Kompakt), Aktualisierung etwa alle 30 Minuten
+- Kursverlauf-Diagramm mit festen Zeiträumen bis Max (ab 2000) und eigenem Zeitraum (Von/Bis), Hoch/Tief/Schnitt; nur „Von“ = ein einzelner Tag mit Tagesverlauf (heute mit Uhrzeit, Krypto stündlich); Währungspaar über ▾ wählen, ⇄ tauscht die Richtung – Quellen: fawazahmed0, EZB (Frankfurter), Nationalbank Belarus, für Krypto Binance/Kraken
+- „Vergleichen“ (im Chart nach links wischen): bis zu 6 Währungen als %-Verlauf mit Rangliste, auch für einen einzelnen Tag; Chart und Vergleich als Bild teilen oder speichern
+- 3 Startbildschirm-Widgets (Liste, Schnellrechner, Kompakt), Aktualisierung etwa alle 30 Minuten; unter „Theme bearbeiten“ eigene Widget-Farben (Text, Akzent) und Icons an/aus
 - Plausibilitätsprüfung: weicht ein neuer Kurs stark ab (Währungen > 20 %, Krypto > 40 %), muss eine zweite Quelle ihn bestätigen, sonst bleibt der alte Kurs mit dem Hinweis „Kurs ungeprüft“
-- Kursalarm: im Chart über die Glocke anlegen (steigt über, fällt unter, ± % in 24 Std.), Übersicht unter Einstellungen → Kursalarme, Prüfung etwa alle 30 Minuten im Hintergrund
+- Kursalarme: im Chart über die Glocke anlegen (steigt über, fällt unter, ± % in 24 Std.), mehrere pro Paar, Übersicht unter Einstellungen → Kursalarme, Prüfung etwa alle 30 Minuten im Hintergrund; Krypto-Alarme melden bei jedem neuen Erreichen, „Erneut in 1 Std.“ (Währungen: „Erneut in 1 Tag“)
 - Kursquellen:
   - **Marktkurs** (Mittelkurs) – fawazahmed0 currency-api, Fallback open.er-api.com
   - **Notenbanken (Auswahlliste)** – offizielle Tageskurse von EZB, NBRB, Bank of Russia, NBP, NBU, ČNB, BNR, TCMB, NBK, NBG, CBU, CBAR, BNM, NBKR, Bank of Canada, Bank of Israel, Bank Negara Malaysia, Reserve Bank of Australia, Bank Indonesia sowie über Frankfurter CFETS (China), FBIL (Indien) und Bank of Thailand; fehlende Währungen per Marktkurs, Fallback auf gespeicherte Notenbankkurse bzw. Marktkurs
 - Offline-Modus mit zuletzt gespeicherten Kursen, Nachkommastellen einstellbar (0/2/3/4/5/6)
 - 4 runde Schnellwahl-Buttons oben (z. B. 10/25/50/100): Antippen übernimmt den Wert in die aktive Währung, lange drücken = Wert ändern
-- Aussehen einstellbar: 8 Akzentfarben, 7 Landschaftsbilder, einfarbig oder eigenes Foto
-- Tastenfeld mit je 5 % Abstand links und rechts
+- Kopfzeile mit zwei Blasen: „Währungen vom …“ / „Krypto Livekurse · vor X Min.“ (antippen = aktualisieren) und Gebühr (Menü mit 0/1/1,5/2/3 % und −/+ in 0,1-%-Schritten)
+- Aussehen einstellbar: 6 Theme-Vorlagen, 8 Akzentfarben, Landschaftsbilder, einfarbig oder eigenes Foto, Schriftgröße 70–115 %
 - Liste herunterziehen = Kurse aktualisieren
 - 30 Kryptowährungen (BTC, ETH, USDT, SOL, XRP, DOGE, TON …) mit Live-Kursen (Powered by CoinGecko, höchstens alle 10 Minuten; Ausweichquelle Binance)
-- Eigene Hex-Farben für Akzent, Hintergrund, Zeilen und Tastenfeld mit Farbwähler (Textfarbe passt sich automatisch an)
-- Deckkraft des Hintergrundbilds und der Schnellwahl-Buttons einstellbar
+- Eigene Hex-Farben für Akzent, Hintergrund, Zeilen, Tastenfeld, Text sowie Hintergrund und Karten der Einstellungsseite, mit Farbwähler
+- Deckkraft des Hintergrundbildes sowie der Buttons und Blasen einstellbar; „Theme/Widget zurücksetzen“ stellt alles davon wieder auf Standard
 - App-Sprache wählbar: 31 Sprachen (Deutsch, English, Русский, Беларуская, Українська, Polski, Lietuvių, Latviešu, Eesti, Français, Español, Italiano, Português, Nederlands, Türkçe, Čeština, Magyar, Română, Български, Ελληνικά, Svenska, Suomi, Қазақша, ქართული, 中文, 日本語, 한국어, العربية, עברית, हिन्दी, Tiếng Việt) – Währungsnamen erscheinen automatisch in der gewählten Sprache
-- Immer 5 Währungen gleichzeitig sichtbar
 - Freiwillige Bitcoin-Spende mit QR-Code, Kopieren und „In Wallet öffnen“ (nur GitHub-Version)
+- Update-Karte in den Einstellungen (nur GitHub-Version): „Update auf vX.YY verfügbar“, Antippen lädt und installiert die neue Version
 - Rechtliches in den Einstellungen: Datenquellen mit Namensnennung, Haftungsausschluss, Datenschutz, Impressum/Kontakt (Angaben in `ui/Contact.kt`), Open-Source-Lizenzen
 - Keine Werbung, kein Tracking, keine Google-Dienste
 
